@@ -46,9 +46,10 @@ const settingsData = {
 
 // Publicaciones oficiales de Instagram para la pestaña Social (de más reciente a más antigua)
 const instagramLatestPost =
-  'https://www.instagram.com/reel/DgFNaLzN_dg/?utm_source=ig_embed&utm_campaign=loading';
+  'https://www.instagram.com/p/DgTM28DtucZ/?utm_source=ig_embed&utm_campaign=loading';
 
 const instagramGalleryPosts = [
+  'https://www.instagram.com/reel/DgFNaLzN_dg/?utm_source=ig_embed&utm_campaign=loading',
   'https://www.instagram.com/p/DgCYqOwN2bf/?utm_source=ig_embed&utm_campaign=loading',
   'https://www.instagram.com/reel/DfzSBN3t9lr/?utm_source=ig_embed&utm_campaign=loading',
   'https://www.instagram.com/p/DfwLBwcNazL/?utm_source=ig_embed&utm_campaign=loading',
@@ -3365,7 +3366,7 @@ export default function App() {
                     </h4>
                   </div>
                   <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-600/15 text-red-400 border border-red-500/30">
-                    Reel Destacado
+                    Publicación Destacada
                   </span>
                 </div>
 
