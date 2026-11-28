@@ -744,6 +744,7 @@ export default function App() {
 
   const [selectedPlayerModal, setSelectedPlayerModal] = useState(null);
   const [selectedMatchModal, setSelectedMatchModal] = useState(null);
+  const [selectedTeamModalId, setSelectedTeamModalId] = useState(null);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState('Todos');
@@ -857,6 +858,35 @@ export default function App() {
     () => getTeamPlayedMatches(nextRivalId),
     [nextRivalId]
   );
+
+  const selectedTeamEvolutionMatches = useMemo(
+    () => getTeamPlayedMatches(selectedTeamEvolutionId),
+    [selectedTeamEvolutionId]
+  );
+
+  const selectedTeamModalData = useMemo(() => {
+    if (!selectedTeamModalId) return null;
+    const standing = standings.find((t) => t.id === selectedTeamModalId);
+    if (!standing) return null;
+    const played = getTeamPlayedMatches(selectedTeamModalId);
+    const upcoming = matchesData
+      .filter((m) => !m.played && (m.homeId === selectedTeamModalId || m.awayId === selectedTeamModalId))
+      .sort((a, b) => a.matchday - b.matchday);
+    const streak = computeStreakMetrics(standing.form);
+    const avgFor = standing.pj > 0 ? (standing.tf / standing.pj).toFixed(2) : '0.00';
+    const avgAgainst = standing.pj > 0 ? (standing.tc / standing.pj).toFixed(2) : '0.00';
+    const pointsPct = standing.pj > 0 ? Math.round((standing.puntos / (standing.pj * 3)) * 100) : 0;
+
+    return {
+      standing,
+      played,
+      upcoming,
+      streak,
+      avgFor,
+      avgAgainst,
+      pointsPct,
+    };
+  }, [selectedTeamModalId, standings]);
 
   const buildTeamHistorySeries = (teamId) => {
     return historicalStandingsByMatchday.map(({ matchday, table }) => {
@@ -2754,7 +2784,7 @@ export default function App() {
                           Tabla Clasificatoria Oficial IMD
                         </h4>
                         <p className="text-xs text-zinc-400">
-                          Reconstruida automáticamente a partir de los resultados disputados
+                          Pulsa sobre cualquier equipo para abrir su ficha completa con desglose y análisis
                         </p>
                       </div>
                       <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
@@ -2783,11 +2813,12 @@ export default function App() {
                           {standings.map((team, index) => (
                             <tr
                               key={team.id}
-                              className={
+                              onClick={() => setSelectedTeamModalId(team.id)}
+                              className={`cursor-pointer transition-colors ${
                                 team.isOurs
-                                  ? 'bg-red-600/20 text-white font-bold'
-                                  : 'text-zinc-300 hover:bg-zinc-900/50'
-                              }
+                                  ? 'bg-red-600/20 hover:bg-red-600/30 text-white font-bold'
+                                  : 'text-zinc-300 hover:bg-zinc-900/70'
+                              }`}
                             >
                               <td className="py-3 pl-3">
                                 <span
@@ -2804,6 +2835,7 @@ export default function App() {
                                 <div className="flex items-center gap-2.5">
                                   {team.isOurs && <LosTiosCrest className="w-6 h-6" />}
                                   <span>{team.name}</span>
+                                  <span className="text-[10px] text-zinc-500 font-semibold">↗</span>
                                 </div>
                               </td>
                               <td className="py-3 text-center">{team.pj}</td>
@@ -2886,6 +2918,94 @@ export default function App() {
                         },
                       ]}
                     />
+
+                    {/* Listado de partidos disputados del equipo seleccionado */}
+                    <div className="pt-2 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h5 className="text-sm font-bold text-white">
+                            Partidos Disputados · {getTeamName(selectedTeamEvolutionId)}
+                          </h5>
+                          <p className="text-xs text-zinc-400">
+                            Historial completo de encuentros jugados hasta la fecha ({selectedTeamEvolutionMatches.length} PJ)
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedTeamModalId(selectedTeamEvolutionId)}
+                          className="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-xs font-bold transition-all cursor-pointer"
+                        >
+                          Ver ficha completa del equipo →
+                        </button>
+                      </div>
+
+                      {selectedTeamEvolutionMatches.length === 0 ? (
+                        <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-center text-xs text-zinc-400">
+                          Este equipo aún no ha disputado partidos oficiales.
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {selectedTeamEvolutionMatches.map((m) => (
+                            <div
+                              key={m.id}
+                              onClick={() =>
+                                (m.homeId === 't1' || m.awayId === 't1') && setSelectedMatchModal(m)
+                              }
+                              className={`bg-zinc-950/90 border border-zinc-800/90 rounded-xl p-3.5 flex flex-col justify-between gap-2 ${
+                                m.homeId === 't1' || m.awayId === 't1'
+                                  ? 'hover:border-red-500/50 cursor-pointer'
+                                  : ''
+                              }`}
+                            >
+                              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                                <span className="font-semibold text-zinc-300">
+                                  Jornada {m.matchday} · {m.obs} {m.date}
+                                </span>
+                                <div className="flex items-center gap-1.5">
+                                  <span className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[10px] font-bold text-zinc-400">
+                                    {m.isHome ? 'Local' : 'Visitante'}
+                                  </span>
+                                  {renderFormPill(m.result, m.matchday)}
+                                </div>
+                              </div>
+
+                              <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                                <span
+                                  className={`flex-1 truncate ${
+                                    m.homeId === selectedTeamEvolutionId
+                                      ? 'font-black text-sky-300'
+                                      : m.homeId === 't1'
+                                      ? 'font-bold text-red-400'
+                                      : 'text-zinc-200 font-semibold'
+                                  }`}
+                                >
+                                  {getTeamName(m.homeId)}
+                                </span>
+                                <span className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 font-black text-white shrink-0">
+                                  {m.homeGoals} - {m.awayGoals}
+                                </span>
+                                <span
+                                  className={`flex-1 text-right truncate ${
+                                    m.awayId === selectedTeamEvolutionId
+                                      ? 'font-black text-sky-300'
+                                      : m.awayId === 't1'
+                                      ? 'font-bold text-red-400'
+                                      : 'text-zinc-200 font-semibold'
+                                  }`}
+                                >
+                                  {getTeamName(m.awayId)}
+                                </span>
+                              </div>
+
+                              <div className="text-[10px] text-zinc-500 flex items-center gap-1 truncate pt-1 border-t border-zinc-800/60">
+                                <MapPin className="w-3 h-3 text-red-500/80 shrink-0" />
+                                <span className="truncate">{m.venue}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -3629,6 +3749,226 @@ export default function App() {
                     </div>
                   );
                 })}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================
+          MODAL FICHA COMPLETA DE EQUIPO (DESDE TABLA CLASIFICATORIA)
+      ==================================================================== */}
+      {selectedTeamModalData && (
+        <div
+          onClick={() => setSelectedTeamModalId(null)}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[#121215] border border-zinc-800 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
+          >
+            {/* Cabecera del equipo */}
+            <div className="flex items-start justify-between gap-3 border-b border-zinc-800 pb-4">
+              <div className="flex items-center gap-3 min-w-0">
+                {selectedTeamModalData.standing.isOurs ? (
+                  <LosTiosCrest className="w-12 h-12" />
+                ) : (
+                  <div className="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-base text-white shrink-0">
+                    {selectedTeamModalData.standing.position}º
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-red-600/20 text-red-400 border border-red-500/30">
+                      {selectedTeamModalData.standing.position}º Clasificado ·{' '}
+                      {selectedTeamModalData.standing.puntos} PTS
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-zinc-900 border border-zinc-700 text-zinc-300">
+                      Efectividad: {selectedTeamModalData.pointsPct}%
+                    </span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-black text-white mt-1 truncate">
+                    {selectedTeamModalData.standing.name}
+                  </h3>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedTeamModalId(null)}
+                className="p-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white shrink-0 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Balance numérico principal */}
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] uppercase text-zinc-500 block">PJ</span>
+                <span className="text-base font-black text-white">
+                  {selectedTeamModalData.standing.pj}
+                </span>
+              </div>
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] uppercase text-zinc-500 block">PG</span>
+                <span className="text-base font-black text-emerald-400">
+                  {selectedTeamModalData.standing.pg}
+                </span>
+              </div>
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] uppercase text-zinc-500 block">PE</span>
+                <span className="text-base font-black text-zinc-300">
+                  {selectedTeamModalData.standing.pe}
+                </span>
+              </div>
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] uppercase text-zinc-500 block">PP</span>
+                <span className="text-base font-black text-red-400">
+                  {selectedTeamModalData.standing.pp}
+                </span>
+              </div>
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] uppercase text-zinc-500 block">TF / TC</span>
+                <span className="text-sm font-black text-white">
+                  {selectedTeamModalData.standing.tf}:{selectedTeamModalData.standing.tc}
+                </span>
+              </div>
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] uppercase text-zinc-500 block">DG</span>
+                <span className="text-base font-black text-white">
+                  {selectedTeamModalData.standing.dg > 0
+                    ? `+${selectedTeamModalData.standing.dg}`
+                    : selectedTeamModalData.standing.dg}
+                </span>
+              </div>
+            </div>
+
+            {/* Desglose Local vs Visitante + Análisis Estadístico */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3.5 space-y-1.5">
+                <span className="text-[11px] font-black uppercase text-zinc-400 block">
+                  Desglose como Local
+                </span>
+                <p className="text-base font-black text-white">
+                  {selectedTeamModalData.standing.homeRecord.pts} pts{' '}
+                  <span className="text-xs font-normal text-zinc-400">
+                    ({selectedTeamModalData.standing.homeRecord.pj} PJ)
+                  </span>
+                </p>
+                <p className="text-zinc-400">
+                  {selectedTeamModalData.standing.homeRecord.pg}PG ·{' '}
+                  {selectedTeamModalData.standing.homeRecord.pe}PE ·{' '}
+                  {selectedTeamModalData.standing.homeRecord.pp}PP ·{' '}
+                  {selectedTeamModalData.standing.homeRecord.tf} TF /{' '}
+                  {selectedTeamModalData.standing.homeRecord.tc} TC
+                </p>
+              </div>
+
+              <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3.5 space-y-1.5">
+                <span className="text-[11px] font-black uppercase text-zinc-400 block">
+                  Desglose como Visitante
+                </span>
+                <p className="text-base font-black text-white">
+                  {selectedTeamModalData.standing.awayRecord.pts} pts{' '}
+                  <span className="text-xs font-normal text-zinc-400">
+                    ({selectedTeamModalData.standing.awayRecord.pj} PJ)
+                  </span>
+                </p>
+                <p className="text-zinc-400">
+                  {selectedTeamModalData.standing.awayRecord.pg}PG ·{' '}
+                  {selectedTeamModalData.standing.awayRecord.pe}PE ·{' '}
+                  {selectedTeamModalData.standing.awayRecord.pp}PP ·{' '}
+                  {selectedTeamModalData.standing.awayRecord.tf} TF /{' '}
+                  {selectedTeamModalData.standing.awayRecord.tc} TC
+                </p>
+              </div>
+            </div>
+
+            {/* Análisis y métricas por partido */}
+            <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-black uppercase text-red-400">
+                  Análisis y Métricas por Partido
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] text-zinc-400 mr-1">Forma:</span>
+                  {selectedTeamModalData.standing.form.map((res, idx) =>
+                    renderFormPill(res, idx)
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs pt-1">
+                <div className="bg-zinc-900/70 border border-zinc-800/80 rounded-lg p-2.5">
+                  <span className="text-[10px] text-zinc-500 block">Media TF / PJ</span>
+                  <span className="text-sm font-black text-emerald-400">
+                    {selectedTeamModalData.avgFor}
+                  </span>
+                </div>
+                <div className="bg-zinc-900/70 border border-zinc-800/80 rounded-lg p-2.5">
+                  <span className="text-[10px] text-zinc-500 block">Media TC / PJ</span>
+                  <span className="text-sm font-black text-red-400">
+                    {selectedTeamModalData.avgAgainst}
+                  </span>
+                </div>
+                <div className="bg-zinc-900/70 border border-zinc-800/80 rounded-lg p-2.5">
+                  <span className="text-[10px] text-zinc-500 block">Racha actual</span>
+                  <span className="text-sm font-black text-white">
+                    {selectedTeamModalData.streak.currentLabel}
+                  </span>
+                </div>
+                <div className="bg-zinc-900/70 border border-zinc-800/80 rounded-lg p-2.5">
+                  <span className="text-[10px] text-zinc-500 block">Mejor racha V</span>
+                  <span className="text-sm font-black text-amber-400">
+                    {selectedTeamModalData.streak.maxWinStreak}V
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Partidos disputados */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs text-zinc-400">
+                <span className="font-bold uppercase tracking-wider">
+                  Partidos Disputados ({selectedTeamModalData.played.length})
+                </span>
+                {selectedTeamModalData.upcoming[0] && (
+                  <span className="text-[11px] text-zinc-400">
+                    Próximo: J{selectedTeamModalData.upcoming[0].matchday} vs{' '}
+                    <strong className="text-zinc-200">
+                      {selectedTeamModalData.upcoming[0].homeId === selectedTeamModalData.standing.id
+                        ? getTeamName(selectedTeamModalData.upcoming[0].awayId)
+                        : getTeamName(selectedTeamModalData.upcoming[0].homeId)}
+                    </strong>
+                  </span>
+                )}
+              </div>
+
+              <div className="space-y-1.5">
+                {selectedTeamModalData.played.map((m) => (
+                  <div
+                    key={m.id}
+                    className="bg-zinc-950 border border-zinc-800/80 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <span className="text-[10px] text-zinc-500 block">
+                        J{m.matchday} · {m.obs} {m.date} · {m.isHome ? 'Local' : 'Visitante'}
+                      </span>
+                      <span className="font-bold text-zinc-200 truncate block">
+                        {m.isHome
+                          ? `${selectedTeamModalData.standing.name} vs ${m.rivalName}`
+                          : `${m.rivalName} vs ${selectedTeamModalData.standing.name}`}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="font-black text-white px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800">
+                        {m.homeGoals} - {m.awayGoals}
+                      </span>
+                      {renderFormPill(m.result, m.matchday)}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
