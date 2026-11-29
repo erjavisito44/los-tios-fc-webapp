@@ -91,7 +91,7 @@ const matchesData = [
   { id: 'j3-orden-bdp', matchday: 3, date: '22/11/2026', time: '10:00', homeId: 't3', awayId: 't4', homeGoals: 1, awayGoals: 1, played: true, venue: 'CD. VEGA DE TRIANA FS PISTA-1-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
 
   // Jornada 4
-  { id: 'j4-balompedica-triana', matchday: 4, date: '29/11/2026', time: '12:00', homeId: 't2', awayId: 't7', homeGoals: null, awayGoals: null, played: false, venue: 'CD. VEGA DE TRIANA FS PISTA-1-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
+  { id: 'j4-balompedica-triana', matchday: 4, date: '29/11/2026', time: '12:00', homeId: 't2', awayId: 't7', homeGoals: 4, awayGoals: 4, played: true, venue: 'CD. VEGA DE TRIANA FS PISTA-1-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
   { id: 'j4-tios-orden', matchday: 4, date: '29/11/2026', time: '11:00', homeId: 't1', awayId: 't3', homeGoals: 2, awayGoals: 2, played: true, venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
   { id: 'j4-iss-goat', matchday: 4, date: '28/11/2026', time: '18:30', homeId: 't8', awayId: 't5', homeGoals: 1, awayGoals: 7, played: true, venue: 'CD. TIRO DE LINEA PABELLON-C/ LORA DEL RIO, S/N', obs: 'SABADO' },
   { id: 'j4-bdp-batmovil', matchday: 4, date: '30/11/2026', time: '21:30', homeId: 't4', awayId: 't6', homeGoals: null, awayGoals: null, played: false, venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'LUNES' },
