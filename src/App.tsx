@@ -47,9 +47,10 @@ const settingsData = {
 
 // Publicaciones oficiales de Instagram para la pestaña Social (de más reciente a más antigua)
 const instagramLatestPost =
-  'https://www.instagram.com/p/DgTM28DtucZ/?utm_source=ig_embed&utm_campaign=loading';
+  'https://www.instagram.com/p/DgVMsX7oWBX/?utm_source=ig_embed&utm_campaign=loading';
 
 const instagramGalleryPosts = [
+  'https://www.instagram.com/p/DgTM28DtucZ/?utm_source=ig_embed&utm_campaign=loading',
   'https://www.instagram.com/reel/DgFNaLzN_dg/?utm_source=ig_embed&utm_campaign=loading',
   'https://www.instagram.com/p/DgCYqOwN2bf/?utm_source=ig_embed&utm_campaign=loading',
   'https://www.instagram.com/reel/DfzSBN3t9lr/?utm_source=ig_embed&utm_campaign=loading',
