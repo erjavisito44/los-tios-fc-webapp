@@ -28,6 +28,8 @@ import {
   Sparkles,
   Instagram,
   ClipboardCheck,
+  Mic,
+  Quote,
 } from 'lucide-react';
 
 // ============================================================================
@@ -36,6 +38,7 @@ import {
 
 const settingsData = {
   displayName: 'LOS TIOS FC',
+  coachName: 'Antonio Mayo',
   division: 'IMD SEVILLA · FÚTBOL SALA (CET)',
   onzegolUrl: 'https://onzegol.com/e/los-tios',
   imdUrl: 'https://imd.sevilla.org/apps/jjddmm_resultados/#',
@@ -286,7 +289,9 @@ const preMatchReportsData = {
   },
 };
 
-// Informes POSTPARTIDO vinculados a matchId
+// ============================================================================
+// INFORMES POSTPARTIDO Y LA PIZARRA DEL MÍSTER (100% FIELES A ANTONIO MAYO)
+// ============================================================================
 const postMatchReportsData = {
   'j1-iss-tios': {
     matchId: 'j1-iss-tios',
@@ -296,12 +301,34 @@ const postMatchReportsData = {
     mvpStatus: 'Decidido: Isra',
     standingsConsequence: 'LOS TIOS FC inicia la liga con 3 puntos y 0 tantos encajados.',
     automaticConclusion:
-      'LOS TIOS FC cumplió con solvencia en su estreno (0-2), dejando la portería a cero y superando la previsión inicial equilibrada.',
+      'Victoria justa y muy trabajada en el debut (0-2) ante un rival fuerte y bien organizado en bloque bajo, sostenida en el orden defensivo, los cuatro cambios de jugadores de campo, la elasticidad entre bloque bajo y presión alta, y el disparo desde tres cuartos.',
+    chronicle:
+      'Estreno liguero de LOS TIOS FC en el Pabellón CD Tiro de Línea con triunfo por 0-2 ante ISS PRO 2027 (goles de Isra y Antonio, con asistencia de Esteban). Tal como analizó el entrenador Antonio Mayo tras el encuentro, el partido planteó la complicación de llevar el peso del ataque frente a un rival bien organizado, con gente fuerte y corto de banquillo que defendió en bloque bajo —el escenario que más cuesta al equipo al necesitar mayor consistencia y fluidez en el manejo del balón—. Pese a la falta de acierto puntual y a una gran intervención del guardameta local, el equipo aplicó la consigna de acabar jugada y disparar desde tres cuartos sin pensarlo. Atrás, el bloque trabajó muy organizado y agrupado, concediendo pocos disparos para que José resolviera con soltura sus cuatro intervenciones sin especial dificultad, con el único temor de que pescaran algún balón suelto en los minutos finales sin tiempo para reaccionar. Además, el equipo mostró mucha elasticidad para intercalar en los momentos indicados el bloque bajo con la presión alta —cogiendo muy bien el uno contra uno tras las órdenes desde la banda para impedir al rival dar dos pases, y reorganizándose rápido en bloque bajo cuando superaban tres cuartos— y versatilidad con el balón en juego mediante salidas sobre un costado, aclarados a Isra y balones largos hacia el pívot, quedando el balón parado (falta frontal y córneres resueltos de forma inocente) como principal margen de mejora.',
     tacticalNotes: [
-      'Portería a cero en el debut liguero a domicilio con 4 intervenciones de mérito de José.',
-      'Eficacia ofensiva repartida entre Isra y Antonio para cerrar el 0-2.',
-      'Dos amonestaciones (Alejandro y Esteban) bien gestionadas sin comprometer el control del partido.',
+      'Acabar jugada y tirar desde tres cuartos sin pensarlo ante defensas cerradas en bloque bajo, donde se necesita más consistencia y fluidez en el manejo del balón.',
+      'Solidez y organización defensiva atrás: bloque muy agrupado concediendo pocos disparos y solvencia de José bajo palos.',
+      'Elasticidad táctica: alternancia medida entre bloque bajo y presión alta con gran ajuste en el uno contra uno para impedir al rival dar dos pases, y rápida reorganización atrás si superaban tres cuartos.',
+      'Versatilidad con el balón en juego: salida sobre un costado, aclarados a Isra y balón largo hacia el pívot, respaldado por cuatro cambios de jugadores de campo.',
+      'Campo de mejora señalado por Antonio Mayo: ser más sofisticados y trabajar jugadas preparadas a balón parado (falta frontal y córneres).',
     ],
+    misterBoard: {
+      coach: 'Antonio Mayo',
+      headline:
+        '«Si somos fuertes atrás y aprovechamos lo que tengamos alante, podemos ganar todos los partidos o por lo menos disputar el campeonato»',
+      quotes: [
+        '«Trabajamos muy bien, muy bien organizados, muy bien agrupados atrás; concedimos pocos disparos y José lo paró todo con bastante soltura.»',
+        '«Tuvimos mucha elasticidad: supimos en los momentos indicados intercalar el bloque bajo con la presión alta, cogíais muy bien el uno contra uno y para nada conseguían dar dos pases.»',
+        '«Por ponerle un campo de mejora, el balón parado: tuvimos una falta frontal y muchos córneres que resolvimos de una manera muy inocente; tenemos que ser un poquito más sofisticados.»',
+        '«Lo que estamos trabajando con el balón en juego —salida sobre un costado, aclarados a Isra y balón más largo hacia el pívot— lo hemos hecho muy bien y hemos conseguido ser bastante versátiles.»',
+      ],
+      keyTakeaways: [
+        'Acabar jugada y disparar desde tres cuartos sin pensarlo ante rivales cerrados en bloque bajo.',
+        'Elasticidad táctica: alternar presión alta con ajuste rápido al uno contra uno y repliegue ordenado al bloque bajo.',
+        'Solidez defensiva como base y aprovechamiento arriba (juego de pívot y remate de Esteban, acierto de las alas, magia de Isra y disparos de Ale o Raúl).',
+        'Contar con banquillo (cuatro cambios de jugadores de campo) para sostener el ritmo en una liga muy pareja.',
+        'Trabajar jugadas más sofisticadas a balón parado (córneres y faltas frontales).',
+      ],
+    },
   },
   'j2-tios-goat': {
     matchId: 'j2-tios-goat',
@@ -311,12 +338,33 @@ const postMatchReportsData = {
     mvpStatus: 'Decidido: Esteban',
     standingsConsequence: 'LOS TIOS FC alcanza 6 puntos (2/2 victorias).',
     automaticConclusion:
-      'Victoria ajustada (3-2) con 5 goles totales (por encima de los 4.4 xG combinados previstos), confirmando la tendencia favorable estimada.',
+      'Victoria muy disputada (3-2) sacada adelante sin un juego vistoso gracias a la reacción, la fe, la lucha, la confianza y el último gran chicharrazo de Isra, aprendiendo a ganar también a base de empuje.',
+    chronicle:
+      'Segunda victoria consecutiva de LOS TIOS FC en la Pista 4 de Vega de Triana (3-2 frente a GOAT F.C., con goles de Esteban, Antonio e Isra, asistencias de Esteban y Raúl, y cuatro paradas de José). Según valoró el entrenador Antonio Mayo, no fue un buen encuentro en cuanto a juego en sí mismo frente a un rival que apenas generó ocasiones y en el que únicamente destacaba por su juego con los pies su dorsal 11 junto a algunos jugadores que sabían moverse. El equipo arrancó bien con presión alta, mordiendo, rebañando balones, generando oportunidades y adelantándose en el marcador, pero el empate visitante al coger al equipo desprevenido o mal cobijado provocó dudas y desconfianza, llevando a jugar muy desordenados y a perseguir marcas individuales en lugar de moverse de forma coral en bloque bajo. Pese a no hacer un partido vistoso, el equipo reaccionó con fe, lucha y confianza: buscó el espacio, mordió arriba, recurrió al juego de cinco —con el que metió miedo al rival más allá del movimiento de balón—, se encerró bien atrás en el tramo final y decidió el duelo por eficacia y por el último gran chicharrazo de Isra.',
     tacticalNotes: [
-      'Esteban lideró el triunfo con gol, asistencia y premio MVP del encuentro.',
-      'Aportación goleadora coral con tantos de Esteban, Antonio e Isra.',
-      'Cero tarjetas en todo el encuentro y 4 paradas clave de José en el tramo final.',
+      'Arranque positivo con presión alta mordiendo y rebañando balones, pero pérdida de orden tras el 1-1 al encajar desprevenidos.',
+      'Autocrítica de Antonio Mayo: el equipo está cómodo en bloque bajo cubriendo su zona y moviéndose de manera coral, no persiguiendo marcas individuales.',
+      'Reacción competitiva sin juego vistoso: fe, lucha, confianza, búsqueda del espacio y eficacia culminada con el último gran chicharrazo de Isra.',
+      'Uso del juego de cinco para intimidar al rival y buen cierre defensivo atrás en los minutos finales.',
+      'Reflexión táctica del míster: valorar en futuros partidos si salir mordiendo desde el inicio o arrancar más ordenados y equilibrados para reducir el desgaste físico y psicológico.',
     ],
+    misterBoard: {
+      coach: 'Antonio Mayo',
+      headline:
+        '«Esta vez nos ha tocado jugar mal y ganar; lo importante es que estamos aprendiendo a ganar o bien jugando o bien a base de empuje»',
+      quotes: [
+        '«No me ha gustado el partido que hemos hecho en cuanto a juego en sí mismo; hemos jugado muy desordenados, sobre todo a raíz del uno a uno.»',
+        '«Donde estamos cómodos es en el bloque bajo y cubriendo bien nuestra zona; ahí somos muy difíciles, moviéndonos de manera coral y no persiguiendo marcas.»',
+        '«La parte que sí me ha gustado ha sido la reacción, la fe y la confianza; hemos sido eficaces gracias a la lucha, a los aciertos y al último gran chicharrazos de Isra.»',
+        '«Todos los partidos van a ser así, con pocas diferencias, muy disputados y competidos hasta el último minuto; difícilmente vamos a tener partidos cómodos.»',
+      ],
+      keyTakeaways: [
+        'Mantener el orden coral en bloque bajo tras encajar gol, evitando perseguir marcas individuales.',
+        'Fe, lucha y eficacia competitiva para sacar adelante partidos cerrados incluso sin juego vistoso.',
+        'Uso puntual del juego de cinco para intimidar al rival y capacidad para encerrarse bien atrás al final.',
+        'Valorar en próximos encuentros si salir mordiendo desde el inicio o arrancar más ordenados y equilibrados para dosificar piernas y desgaste psicológico.',
+      ],
+    },
   },
   'j3-triana-tios': {
     matchId: 'j3-triana-tios',
@@ -326,12 +374,32 @@ const postMatchReportsData = {
     mvpStatus: 'Decidido: José',
     standingsConsequence: 'LOS TIOS FC suma 9 puntos (3/3 victorias, +4 DG).',
     automaticConclusion:
-      'Triunfo visitante (1-2) respaldado por las 10 paradas de José (MVP) y un marcador total de 3 tantos (por debajo de los 4.4 xG estimados).',
+      'Tercer triunfo consecutivo (1-2) en un partido trabajado atrás con recursos limitados pero suficientes, en el que fue clave igualar antes del descanso con gol de Esteban para activar el plan B, con Héctor contundente en el cierre y José decisivo como MVP.',
+    chronicle:
+      'LOS TIOS FC sumó su tercera victoria consecutiva (1-2 frente a DEPORTIVO DE TRIANA, tantos de Javier y Esteban con asistencia de Antonio) en un encuentro desarrollado exactamente como había previsto el míster Antonio Mayo: ante chavales con mucho potencial y movilidad que buscaban el lado débil con facilidad pero todavía por trabajar y propensos a desordenarse, y afrontado por el equipo con recursos limitados pero suficientes. Tras adelantarse el conjunto local —lo que generó inquietud por las limitaciones en las fórmulas de juego para alcanzar la portería contraria—, resultó determinante el gol de Esteban en la primera parte para marcharse al descanso en empate, dosificar los pulmones y poner en marcha el plan B en la reanudación. Aunque el rival logró superar la presión en salida de balón más de lo esperado, el equipo aprovechó sus oportunidades y en la segunda parte estuvo absolutamente serio atrás, sosteniendo el trabajo colectivo y solidario en el repliegue con un partido superserio y supercontundente de Héctor en el cierre, las diez paradas decisivas de José bajo palos (MVP tal como había anticipado el entrenador) y una gran versatilidad posicional con Antonio y Esteban actuando en tres posiciones y Rafa tanto de ala como de pívot.',
     tacticalNotes: [
-      'Actuación sobresaliente de José bajo palos con 10 paradas que sostuvieron la ventaja.',
-      'Goles de Javier y Esteban (con asistencia de Antonio) para firmar el pleno de 9 puntos.',
-      'Convocatoria corta de 7 jugadores gestionada con alta disciplina táctica (solo 1 amarilla a Mario).',
+      'Plan de partido cumplido: trabajarlo mucho atrás con recursos limitados pero suficientes ante un rival con movilidad que buscaba el lado débil con facilidad.',
+      'Punto de inflexión: el gol de Esteban en la primera parte permitió llegar en empate al descanso, dosificar pulmones y activar el plan B en la segunda mitad.',
+      'Segunda parte absolutamente seria atrás: trabajo colectivo y solidario en la vuelta atrás, partido superserio y contundente de Héctor en el cierre y recital de José (MVP con 10 paradas).',
+      'Versatilidad posicional en pista: Antonio jugó en tres posiciones, Esteban en tres posiciones y Rafa se desempeñó tanto de ala como de pívot.',
     ],
+    misterBoard: {
+      coach: 'Antonio Mayo',
+      headline:
+        '«Tenía claro que hoy era el partido de trabajarlo mucho atrás, de que Jose nos sacara de los apuros y fuera el MVP, y así ha sido»',
+      quotes: [
+        '«Fue clave el gol de Esteban en la primera parte para irnos en empate, dosificar los pulmones y poner en marcha el plan B en la segunda parte.»',
+        '«En la segunda parte hemos estado absolutamente serios atrás y, en las que se nos han podido ir, ahí Jose ha resuelto.»',
+        '«Destaco el trabajo colectivo y solidario en la vuelta atrás para resistir sus ataques, y a Héctor, que ha hecho un partido superserio y supercontundente en el cierre.»',
+        '«Hemos sido muy versátiles en muchas posiciones: Antonio ha jugado en tres posiciones, Esteban igual, y Rafa tanto de ala como de pívot.»',
+      ],
+      keyTakeaways: [
+        'Trabajo colectivo y solidario en el repliegue para frenar a un rival con mucha movilidad que buscaba el lado débil.',
+        'Solidez defensiva en la segunda mitad liderada por Héctor en el cierre y recital de José bajo palos (MVP con 10 paradas).',
+        'Gestión de tiempos y plan B tras igualar antes del descanso con el tanto de Esteban.',
+        'Polivalencia de la plantilla para adaptarse a múltiples demarcaciones (Antonio, Esteban y Rafa) ante recursos limitados.',
+      ],
+    },
   },
   'j4-tios-orden': {
     matchId: 'j4-tios-orden',
@@ -341,12 +409,33 @@ const postMatchReportsData = {
     mvpStatus: 'MVP pendiente de decisión (en un par de días)',
     standingsConsequence: 'LOS TIOS FC mantiene el invicto y alcanza 10 puntos (3V, 1E, 0D, +4 DG).',
     automaticConclusion:
-      'Empate competitivo (2-2) con doblete de Isra y sin asistencias registradas, en un duelo directo frente a LA ORDEN F. S. con 4 tantos reales totales (por debajo de los 5.4 xG combinados previstos).',
+      'Buen empate (2-2) ante un rival directo de la zona alta (3º clasificado) pese a acudir con siete jugadores y dos relevos y con Esteban y Antonio mermados, sostenido en un gran orden defensivo, Héctor infranqueable, Javi muy sacrificado y dos jugadas individuales de Isra.',
+    chronicle:
+      'Valioso empate (2-2 frente a LA ORDEN F. S., terceros en la clasificación) que mantiene invicto a LOS TIOS FC en un encuentro condicionado por las mermas en las convocatorias de ambos conjuntos. Como explicó el entrenador Antonio Mayo, el equipo acudió con solo siete jugadores —únicamente dos relevos— y con dos piezas importantes limitadas en su despliegue físico: Esteban, que evitó forzar tras un problema en el cuádriceps el día anterior, y Antonio, que arrastraba molestias en el tobillo durante toda la semana. En el plano ofensivo faltó fluidez, asociación y movimiento atacando los espacios libres al no contar con más jugadores especialistas en el manejo del balón, por lo que Isra —sin socios con quienes asociarse— resolvió el ataque firmando los dos tantos en sendas jugadas individuales. En cambio, a nivel defensivo el bloque firmó un partido muy ordenado y solidario en el que los dos goles encajados respondieron más a la mala suerte que a aciertos del rival, sobresaliendo de nuevo Héctor —infranqueable en el cuerpo a cuerpo y en gestiones de velocidad— y el enorme sacrificio táctico y coordinación de Javi, sumando un punto clave en una jornada en la que pinchó el otro colíder ante un colista.',
     tacticalNotes: [
-      'Isra firmó los dos tantos del equipo (4 goles en 3 partidos disputados) en acciones individuales sin asistencia.',
-      'Igualdad máxima ante un rival directo que llegaba con 14 goles a favor en 3 jornadas, limitado a 2 tantos.',
-      'Convocatoria de 7 efectivos (José, Javier, Mario, Esteban, Isra, Héctor y Antonio) con amarillas para Esteban y Mario.',
+      'Gestión de convocatoria corta y mermas físicas: siete jugadores (dos relevos), con Esteban tocado del cuádriceps y Antonio con molestias en el tobillo toda la semana.',
+      'Falta de fluidez y asociación en ataque por ausencia de más jugadores con manejo de balón y poco movimiento hacia los espacios libres; Isra generó y marcó los dos goles en jugadas individuales.',
+      'Muy buen partido defensivo, ordenado y solidario (los dos goles rivales llegaron más por mala suerte que por acierto contrario).',
+      'Actuaciones defensivas destacadas de Héctor (infranqueable en el cuerpo a cuerpo y en velocidad) y de Javi (muy sacrificado y coordinado sin balón).',
+      'Lectura competitiva de Antonio Mayo: salvar puntos ante equipos de detrás y en duelos directos tras el pinchazo del otro colíder con un colista.',
     ],
+    misterBoard: {
+      coach: 'Antonio Mayo',
+      headline:
+        '«Obtenemos un buen resultado teniendo en cuenta los recursos que teníamos; en defensa hemos estado muy ordenados y muy solidarios»',
+      quotes: [
+        '«En ataque no hemos estado nada acertados ni fluidos: ha faltado movimiento y asociación, e Isra no ha tenido más que la posibilidad de hacer alguna jugada individual, y así han sido los dos goles.»',
+        '«Hemos acudido con siete, con solo dos relevos, y con Esteban mermado del cuádriceps y Antonio con molestias en el tobillo toda la semana.»',
+        '«Destaco de nuevo mucho a Héctor: hoy en día es infranqueable, combate bien en el cuerpo a cuerpo y en velocidad; y Javi ha estado muy sacrificado y coordinado.»',
+        '«Es muy importante seguir salvando los partidos ante los de atrás para que en los enfrentamientos directos los tres de arriba no sean tan decisivos.»',
+      ],
+      keyTakeaways: [
+        'Resiliencia con convocatoria corta (7 jugadores, 2 relevos) y con Esteban y Antonio mermados físicamente.',
+        'Rigor defensivo y solidaridad colectiva: Héctor infranqueable atrás y gran sacrificio táctico de Javi.',
+        'Pegada individual de Isra (doblete) para sostener al equipo en un día sin fluidez asociativa ni ruptura a los espacios.',
+        'Valor del empate ante un rival directo de la zona alta (3º clasificado) en una liga donde todos se dejan puntos ante equipos de abajo.',
+      ],
+    },
   },
 };
 
@@ -1148,7 +1237,7 @@ export default function App() {
 
     return {
       matchId: nextMatch?.id || 'upcoming',
-      matchday: nextMatch?.matchday || 4,
+      matchday: nextMatch?.matchday || 5,
       generatedAt: '29/11/2026',
       status: 'PREPARTIDO',
       rivalId: nextRivalId,
@@ -1246,7 +1335,7 @@ export default function App() {
       topScorers: [...enriched].sort((a, b) => b.tf - a.tf),
       bestDefenses: [...enriched].sort((a, b) => a.tc - b.tc),
       bestStreaks: [...enriched].sort(
-        (a, b) => b.streak.maxWinStreak - a.streak.maxWinStreak || b.puntos - a.puntos
+        (a, b) => b.streak.maxWinStreak - a.streak.maxWinStreak || b.puntos - b.puntos
       ),
       worstStreaks: [...enriched].sort(
         (a, b) => b.streak.maxLossStreak - a.streak.maxLossStreak || a.puntos - b.puntos
@@ -1638,7 +1727,7 @@ export default function App() {
                         <span>{latestOurPlayedMatch.venue}</span>
                       </span>
                       <span className="text-emerald-400 font-bold">
-                        ⚽ Isra (×2) · 🟨 Esteban, Mario · Pulsa para ver acta completa →
+                        ⚽ Isra (×2 en jugadas individuales) · 🟨 Esteban, Mario · Pulsa para ver crónica y pizarra →
                       </span>
                     </div>
                   </div>
@@ -1754,7 +1843,7 @@ export default function App() {
                       <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">
                         Partidos disputados (pulsa en uno para ver ficha e informe POSTPARTIDO)
                       </p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {recentOurMatches.map((rm) => {
                           const isHome = rm.homeId === 't1';
                           const rivalName = isHome ? getTeamName(rm.awayId) : getTeamName(rm.homeId);
@@ -1972,7 +2061,7 @@ export default function App() {
           )}
 
           {/* ==============================================================
-              2. POSTPARTIDO (ESTADÍSTICAS COMPLETAS Y ANÁLISIS POR ENCUENTRO)
+              2. POSTPARTIDO (CRÓNICA, LA PIZARRA DEL MÍSTER Y ESTADÍSTICAS)
           ============================================================== */}
           {activeTab === 'postmatch' && activePostMatchAnalysis && (
             <div className="space-y-6">
@@ -1989,11 +2078,11 @@ export default function App() {
                       </span>
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-white">
-                      Evaluación Oficial y Estadísticas del Encuentro
+                      Crónica, La Pizarra del Míster y Acta del Encuentro
                     </h3>
                     <p className="text-xs text-zinc-400 mt-1">
-                      Selecciona cualquiera de los encuentros disputados por LOS TIOS FC para auditar
-                      el acta, la comparativa frente al prepartido y el rendimiento individual.
+                      Selecciona cualquiera de los encuentros disputados por LOS TIOS FC para leer
+                      la crónica completa, la valoración del entrenador Antonio Mayo y el acta individual.
                     </p>
                   </div>
 
@@ -2155,12 +2244,103 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Lectura táctica + Prepartido vs Realidad */}
+              {/* ============================================================
+                  BLOQUE DESTACADO: 🎙️ LA PIZARRA DEL MÍSTER (ANTONIO MAYO)
+              ============================================================ */}
+              {activePostMatchAnalysis.postReport?.misterBoard && (
+                <div className="bg-gradient-to-br from-[#181316] via-[#121215] to-[#141418] border border-red-500/45 rounded-2xl p-5 sm:p-6 space-y-5 relative overflow-hidden shadow-xl shadow-red-950/15">
+                  <div className="absolute -top-20 -right-20 w-72 h-72 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/90 pb-4 relative">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400 shrink-0">
+                        <Mic className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h4 className="text-base sm:text-lg font-black text-white tracking-tight">
+                            🎙️ La Pizarra del Míster
+                          </h4>
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-red-600 text-white">
+                            {activePostMatchAnalysis.postReport.misterBoard.coach ||
+                              settingsData.coachName}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-red-600/20 text-red-300 border border-red-500/30">
+                            Jornada {activePostMatchAnalysis.matchObj.matchday}
+                          </span>
+                        </div>
+                        <p className="text-xs text-zinc-400 mt-0.5">
+                          Análisis postpartido y claves tácticas de{' '}
+                          {activePostMatchAnalysis.postReport.misterBoard.coach ||
+                            settingsData.coachName}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Titular principal del entrenador */}
+                  <div className="bg-zinc-950/90 border-l-4 border-red-500 rounded-r-xl p-4 relative">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-red-400 block mb-1">
+                      Mensaje principal ·{' '}
+                      {activePostMatchAnalysis.postReport.misterBoard.coach ||
+                        settingsData.coachName}
+                    </span>
+                    <p className="text-sm sm:text-base font-black text-white leading-snug italic">
+                      {activePostMatchAnalysis.postReport.misterBoard.headline}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 relative">
+                    {/* Declaraciones textuales */}
+                    <div className="lg:col-span-7 space-y-2.5">
+                      <span className="text-[11px] font-black uppercase tracking-wider text-red-400 flex items-center gap-1.5">
+                        <Quote className="w-3.5 h-3.5" />
+                        <span>
+                          Declaraciones de{' '}
+                          {activePostMatchAnalysis.postReport.misterBoard.coach ||
+                            settingsData.coachName}
+                        </span>
+                      </span>
+                      <div className="space-y-2.5">
+                        {activePostMatchAnalysis.postReport.misterBoard.quotes.map((q, i) => (
+                          <div
+                            key={i}
+                            className="bg-zinc-950/85 border border-zinc-800/90 rounded-xl p-3.5 text-xs sm:text-[13px] text-zinc-200 leading-relaxed"
+                          >
+                            {q}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Puntos clave de pizarra */}
+                    <div className="lg:col-span-5 space-y-2.5">
+                      <span className="text-[11px] font-black uppercase tracking-wider text-amber-400 block">
+                        Puntos clave tácticos de la jornada
+                      </span>
+                      <div className="bg-zinc-950/85 border border-zinc-800/90 rounded-xl p-4 space-y-3">
+                        {activePostMatchAnalysis.postReport.misterBoard.keyTakeaways.map(
+                          (point, idx) => (
+                            <div key={idx} className="flex items-start gap-2.5 text-xs text-zinc-200">
+                              <span className="w-5 h-5 rounded-md bg-red-600/20 border border-red-500/40 text-red-400 font-black text-[11px] inline-flex items-center justify-center shrink-0 mt-0.5">
+                                {idx + 1}
+                              </span>
+                              <span className="leading-relaxed">{point}</span>
+                            </div>
+                          )
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Crónica Postpartido + Auditoría Prepartido vs Realidad */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 <div className="lg:col-span-7 bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 space-y-4">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h4 className="text-base font-bold text-white">
-                      Conclusión y Claves Postpartido
+                      Crónica Oficial y Claves Postpartido
                     </h4>
                     {activePostMatchAnalysis.ourTableRowAtMd && (
                       <span className="px-2.5 py-1 rounded-lg bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-black">
@@ -2170,6 +2350,17 @@ export default function App() {
                       </span>
                     )}
                   </div>
+
+                  {activePostMatchAnalysis.postReport?.chronicle && (
+                    <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-4 space-y-2.5">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-zinc-400 block">
+                        Crónica del encuentro · Jornada {activePostMatchAnalysis.matchObj.matchday}
+                      </span>
+                      <p className="text-xs sm:text-[13px] text-zinc-200 leading-relaxed">
+                        {activePostMatchAnalysis.postReport.chronicle}
+                      </p>
+                    </div>
+                  )}
 
                   {activePostMatchAnalysis.postReport && (
                     <div className="bg-zinc-950/90 border border-emerald-500/30 rounded-xl p-4 space-y-2 text-xs">
@@ -2185,7 +2376,7 @@ export default function App() {
                   {activePostMatchAnalysis.postReport?.tacticalNotes && (
                     <div className="space-y-2">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block">
-                        Desglose analítico del encuentro
+                        Desglose táctico del encuentro
                       </span>
                       <ul className="space-y-2 text-xs text-zinc-200">
                         {activePostMatchAnalysis.postReport.tacticalNotes.map((note, idx) => (
@@ -4045,7 +4236,7 @@ export default function App() {
       </nav>
 
       {/* ====================================================================
-          MODAL FICHA DE PARTIDO (ORDEN ESTRICTO SOLICITADO)
+          MODAL FICHA DE PARTIDO (CON CRÓNICA, LA PIZARRA DEL MÍSTER Y ACTA)
       ==================================================================== */}
       {selectedMatchModal && (
         <div
@@ -4054,7 +4245,7 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#121215] border border-zinc-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
+            className="bg-[#121215] border border-zinc-800 rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -4083,21 +4274,49 @@ export default function App() {
             </div>
 
             {postMatchReportsData[selectedMatchModal.id] && (
-              <div className="bg-zinc-950 border border-emerald-500/30 rounded-xl p-3.5 space-y-1.5 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 font-black uppercase text-emerald-400 text-[11px]">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Informe POSTPARTIDO</span>
+              <div className="space-y-3">
+                <div className="bg-zinc-950 border border-emerald-500/30 rounded-xl p-3.5 space-y-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 font-black uppercase text-emerald-400 text-[11px]">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>Crónica Oficial POSTPARTIDO</span>
+                    </div>
+                    {postMatchReportsData[selectedMatchModal.id].mvpStatus && (
+                      <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold">
+                        {postMatchReportsData[selectedMatchModal.id].mvpStatus}
+                      </span>
+                    )}
                   </div>
-                  {postMatchReportsData[selectedMatchModal.id].mvpStatus && (
-                    <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold">
-                      {postMatchReportsData[selectedMatchModal.id].mvpStatus}
-                    </span>
-                  )}
+                  <p className="text-zinc-200 leading-relaxed">
+                    {postMatchReportsData[selectedMatchModal.id].chronicle ||
+                      postMatchReportsData[selectedMatchModal.id].automaticConclusion}
+                  </p>
                 </div>
-                <p className="text-zinc-200">
-                  {postMatchReportsData[selectedMatchModal.id].automaticConclusion}
-                </p>
+
+                {postMatchReportsData[selectedMatchModal.id].misterBoard && (
+                  <div className="bg-gradient-to-br from-[#191316] to-zinc-950 border border-red-500/40 rounded-xl p-3.5 space-y-2 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 font-black uppercase text-red-400 text-[11px]">
+                        <Mic className="w-3.5 h-3.5" />
+                        <span>🎙️ La Pizarra del Míster</span>
+                      </div>
+                      <span className="px-2 py-0.5 rounded bg-red-600/20 border border-red-500/30 text-red-300 text-[10px] font-black">
+                        {postMatchReportsData[selectedMatchModal.id].misterBoard.coach ||
+                          settingsData.coachName}
+                      </span>
+                    </div>
+                    <p className="font-bold text-white italic">
+                      {postMatchReportsData[selectedMatchModal.id].misterBoard.headline}
+                    </p>
+                    <ul className="space-y-1 text-[11px] text-zinc-300 pt-1">
+                      {postMatchReportsData[selectedMatchModal.id].misterBoard.keyTakeaways.map(
+                        (tk, idx) => (
+                          <li key={idx}>• {tk}</li>
+                        )
+                      )}
+                    </ul>
+                  </div>
+                )}
               </div>
             )}
 
@@ -4242,7 +4461,7 @@ export default function App() {
                           }}
                           className="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-black tracking-wide transition-colors cursor-pointer"
                         >
-                          Abrir análisis completo en Postpartido →
+                          Abrir crónica completa y La Pizarra de Antonio Mayo en Postpartido →
                         </button>
                       </div>
                     </>
@@ -4334,67 +4553,84 @@ export default function App() {
             </div>
 
             <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                Actuaciones por partido
-              </p>
-              <div className="space-y-1.5">
-                {['j1-iss-tios', 'j2-tios-goat', 'j3-triana-tios', 'j4-tios-orden'].map((mId) => {
-                  const matchObj = matchesData.find((m) => m.id === mId);
-                  const stat = playerMatchStatsData[mId]?.find(
-                    (s) => s.playerId === selectedPlayerModal.id
-                  );
-                  if (!matchObj) return null;
-                  const rival =
-                    matchObj.homeId === 't1'
-                      ? getTeamName(matchObj.awayId)
-                      : getTeamName(matchObj.homeId);
+              <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                Desglose por Partido Disputado
+              </h4>
+              {(() => {
+                const playerMatches = recentOurMatches
+                  .map((m) => {
+                    const entry = (playerMatchStatsData[m.id] || []).find(
+                      (e) => e.playerId === selectedPlayerModal.id
+                    );
+                    if (!entry) return null;
+                    const isHome = m.homeId === 't1';
+                    const rivalName = isHome ? getTeamName(m.awayId) : getTeamName(m.homeId);
+                    return { match: m, entry, rivalName };
+                  })
+                  .filter(Boolean);
 
+                if (playerMatches.length === 0) {
                   return (
-                    <div
-                      key={mId}
-                      className="bg-zinc-950 border border-zinc-800/80 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs"
-                    >
-                      <div className="min-w-0">
-                        <span className="text-[10px] text-zinc-500 block">
-                          Jornada {matchObj.matchday} ({matchObj.homeGoals}-{matchObj.awayGoals})
-                        </span>
-                        <span className="text-zinc-200 font-semibold truncate block">vs {rival}</span>
-                      </div>
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs text-zinc-500 text-center">
+                      Sin partidos disputados registrados todavía esta temporada.
+                    </div>
+                  );
+                }
 
-                      {stat ? (
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          {stat.mvp && (
-                            <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">
+                return (
+                  <div className="space-y-2">
+                    {playerMatches.map(({ match, entry, rivalName }) => (
+                      <div
+                        key={match.id}
+                        className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-3 flex items-center justify-between gap-2 text-xs"
+                      >
+                        <div className="min-w-0">
+                          <span className="font-bold text-white block truncate">
+                            J{match.matchday} vs {rivalName}
+                          </span>
+                          <span className="text-[11px] text-zinc-500">
+                            Resultado: {match.homeGoals}-{match.awayGoals}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                          {entry.mvp && (
+                            <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black text-[10px]">
                               ★ MVP
                             </span>
                           )}
-                          {stat.goals > 0 && (
-                            <span className="font-bold text-emerald-400">
-                              ⚽{stat.goals > 1 ? `×${stat.goals}` : ''}
+                          {entry.goals > 0 && (
+                            <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold">
+                              ⚽ {entry.goals}
                             </span>
                           )}
-                          {stat.assists > 0 && (
-                            <span className="w-4 h-4 rounded-full bg-sky-500 text-white text-[10px] font-black inline-flex items-center justify-center">
-                              A
+                          {entry.assists > 0 && (
+                            <span className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-bold">
+                              A {entry.assists}
                             </span>
                           )}
-                          {stat.yellow > 0 && <span>🟨</span>}
-                          {stat.saves > 0 && (
-                            <span className="text-[11px] text-zinc-400">🧤{stat.saves}</span>
+                          {entry.yellow > 0 && (
+                            <span className="px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 font-bold">
+                              🟨 {entry.yellow}
+                            </span>
                           )}
-                          {!stat.mvp &&
-                            !stat.goals &&
-                            !stat.assists &&
-                            !stat.yellow &&
-                            !stat.saves && <span className="text-zinc-500 text-[11px]">Jugó</span>}
+                          {entry.saves > 0 && (
+                            <span className="px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 font-semibold">
+                              🧤 {entry.saves}
+                            </span>
+                          )}
+                          {!entry.mvp &&
+                            !entry.goals &&
+                            !entry.assists &&
+                            !entry.yellow &&
+                            !entry.saves && (
+                              <span className="text-zinc-500 text-[11px]">Convocado</span>
+                            )}
                         </div>
-                      ) : (
-                        <span className="text-zinc-600 text-[11px] shrink-0">No convocado</span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
           </div>
         </div>
@@ -4412,11 +4648,11 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
             className="bg-[#121215] border border-zinc-800 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
           >
-            {/* Cabecera del equipo */}
-            <div className="flex items-start justify-between gap-3 border-b border-zinc-800 pb-4">
+            {/* Cabecera Equipo */}
+            <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
               <div className="flex items-center gap-3 min-w-0">
                 {selectedTeamModalData.standing.isOurs ? (
-                  <LosTiosCrest className="w-12 h-12" />
+                  <LosTiosCrest className="w-12 h-12 shrink-0" />
                 ) : (
                   <div className="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-base text-white shrink-0">
                     {selectedTeamModalData.standing.position}º
@@ -4425,58 +4661,47 @@ export default function App() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-red-600/20 text-red-400 border border-red-500/30">
-                      {selectedTeamModalData.standing.position}º Clasificado ·{' '}
+                      Posición {selectedTeamModalData.standing.position}º ·{' '}
                       {selectedTeamModalData.standing.puntos} PTS
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-zinc-900 border border-zinc-700 text-zinc-300">
-                      Efectividad: {selectedTeamModalData.pointsPct}%
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-zinc-900 text-zinc-300 border border-zinc-700">
+                      Racha: {selectedTeamModalData.streak.currentLabel}
                     </span>
                   </div>
                   <h3 className="text-lg sm:text-xl font-black text-white mt-1 truncate">
                     {selectedTeamModalData.standing.name}
                   </h3>
+                  <p className="text-xs text-zinc-400">
+                    Efectividad de puntos: {selectedTeamModalData.pointsPct}% ({selectedTeamModalData.standing.puntos} de {selectedTeamModalData.standing.pj * 3} posibles)
+                  </p>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => setSelectedTeamModalId(null)}
-                className="p-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white shrink-0 cursor-pointer"
+                className="p-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Balance numérico principal */}
+            {/* Balance General y Goles */}
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
               <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
                 <span className="text-[10px] uppercase text-zinc-500 block">PJ</span>
-                <span className="text-base font-black text-white">
-                  {selectedTeamModalData.standing.pj}
-                </span>
+                <span className="text-base font-black text-white">{selectedTeamModalData.standing.pj}</span>
               </div>
               <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] uppercase text-zinc-500 block">PG</span>
-                <span className="text-base font-black text-emerald-400">
-                  {selectedTeamModalData.standing.pg}
-                </span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] uppercase text-zinc-500 block">PE</span>
-                <span className="text-base font-black text-zinc-300">
-                  {selectedTeamModalData.standing.pe}
-                </span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] uppercase text-zinc-500 block">PP</span>
-                <span className="text-base font-black text-red-400">
-                  {selectedTeamModalData.standing.pp}
+                <span className="text-[10px] uppercase text-zinc-500 block">PG / PE / PP</span>
+                <span className="text-xs font-black text-emerald-400">
+                  {selectedTeamModalData.standing.pg}-{selectedTeamModalData.standing.pe}-{selectedTeamModalData.standing.pp}
                 </span>
               </div>
               <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
                 <span className="text-[10px] uppercase text-zinc-500 block">TF / TC</span>
-                <span className="text-sm font-black text-white">
-                  {selectedTeamModalData.standing.tf}:{selectedTeamModalData.standing.tc}
+                <span className="text-xs font-black text-white">
+                  {selectedTeamModalData.standing.tf} / {selectedTeamModalData.standing.tc}
                 </span>
               </div>
               <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
@@ -4487,19 +4712,25 @@ export default function App() {
                     : selectedTeamModalData.standing.dg}
                 </span>
               </div>
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] uppercase text-zinc-500 block">Media TF</span>
+                <span className="text-sm font-black text-sky-400">{selectedTeamModalData.avgFor}</span>
+              </div>
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] uppercase text-zinc-500 block">Media TC</span>
+                <span className="text-sm font-black text-amber-300">{selectedTeamModalData.avgAgainst}</span>
+              </div>
             </div>
 
-            {/* Desglose Local vs Visitante + Análisis Estadístico */}
+            {/* Desglose Local vs Visitante + Forma */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3.5 space-y-1.5">
-                <span className="text-[11px] font-black uppercase text-zinc-400 block">
-                  Desglose como Local
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1">
+                <span className="text-[10px] font-bold uppercase text-zinc-400 block">
+                  Rendimiento como Local
                 </span>
-                <p className="text-base font-black text-white">
-                  {selectedTeamModalData.standing.homeRecord.pts} pts{' '}
-                  <span className="text-xs font-normal text-zinc-400">
-                    ({selectedTeamModalData.standing.homeRecord.pj} PJ)
-                  </span>
+                <p className="text-sm font-black text-white">
+                  {selectedTeamModalData.standing.homeRecord.pts} pts en{' '}
+                  {selectedTeamModalData.standing.homeRecord.pj} PJ
                 </p>
                 <p className="text-zinc-400">
                   {selectedTeamModalData.standing.homeRecord.pg}PG ·{' '}
@@ -4510,15 +4741,13 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3.5 space-y-1.5">
-                <span className="text-[11px] font-black uppercase text-zinc-400 block">
-                  Desglose como Visitante
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1">
+                <span className="text-[10px] font-bold uppercase text-zinc-400 block">
+                  Rendimiento como Visitante
                 </span>
-                <p className="text-base font-black text-white">
-                  {selectedTeamModalData.standing.awayRecord.pts} pts{' '}
-                  <span className="text-xs font-normal text-zinc-400">
-                    ({selectedTeamModalData.standing.awayRecord.pj} PJ)
-                  </span>
+                <p className="text-sm font-black text-white">
+                  {selectedTeamModalData.standing.awayRecord.pts} pts en{' '}
+                  {selectedTeamModalData.standing.awayRecord.pj} PJ
                 </p>
                 <p className="text-zinc-400">
                   {selectedTeamModalData.standing.awayRecord.pg}PG ·{' '}
@@ -4530,84 +4759,35 @@ export default function App() {
               </div>
             </div>
 
-            {/* Análisis y métricas por partido */}
-            <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-4 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-black uppercase text-red-400">
-                  Análisis y Métricas por Partido
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] text-zinc-400 mr-1">Forma:</span>
-                  {selectedTeamModalData.standing.form.map((res, idx) =>
-                    renderFormPill(res, idx)
-                  )}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs pt-1">
-                <div className="bg-zinc-900/70 border border-zinc-800/80 rounded-lg p-2.5">
-                  <span className="text-[10px] text-zinc-500 block">Media TF / PJ</span>
-                  <span className="text-sm font-black text-emerald-400">
-                    {selectedTeamModalData.avgFor}
-                  </span>
-                </div>
-                <div className="bg-zinc-900/70 border border-zinc-800/80 rounded-lg p-2.5">
-                  <span className="text-[10px] text-zinc-500 block">Media TC / PJ</span>
-                  <span className="text-sm font-black text-red-400">
-                    {selectedTeamModalData.avgAgainst}
-                  </span>
-                </div>
-                <div className="bg-zinc-900/70 border border-zinc-800/80 rounded-lg p-2.5">
-                  <span className="text-[10px] text-zinc-500 block">Racha actual</span>
-                  <span className="text-sm font-black text-white">
-                    {selectedTeamModalData.streak.currentLabel}
-                  </span>
-                </div>
-                <div className="bg-zinc-900/70 border border-zinc-800/80 rounded-lg p-2.5">
-                  <span className="text-[10px] text-zinc-500 block">Mejor racha V</span>
-                  <span className="text-sm font-black text-amber-400">
-                    {selectedTeamModalData.streak.maxWinStreak}V
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Partidos disputados */}
+            {/* Todos sus partidos disputados */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs text-zinc-400">
-                <span className="font-bold uppercase tracking-wider">
-                  Partidos Disputados ({selectedTeamModalData.played.length})
-                </span>
-                {selectedTeamModalData.upcoming[0] && (
-                  <span className="text-[11px] text-zinc-400">
-                    Próximo: J{selectedTeamModalData.upcoming[0].matchday} vs{' '}
-                    <strong className="text-zinc-200">
-                      {selectedTeamModalData.upcoming[0].homeId === selectedTeamModalData.standing.id
-                        ? getTeamName(selectedTeamModalData.upcoming[0].awayId)
-                        : getTeamName(selectedTeamModalData.upcoming[0].homeId)}
-                    </strong>
-                  </span>
-                )}
+              <div className="flex items-center justify-between">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  Resultados Disputados ({selectedTeamModalData.played.length} PJ)
+                </h4>
+                <div className="flex items-center gap-1">
+                  {selectedTeamModalData.standing.form.map((res, idx) => renderFormPill(res, idx))}
+                </div>
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {selectedTeamModalData.played.map((m) => (
                   <div
                     key={m.id}
-                    className="bg-zinc-950 border border-zinc-800/80 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 text-xs"
+                    className="bg-zinc-950 border border-zinc-800/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0">
-                      <span className="text-[10px] text-zinc-500 block">
-                        J{m.matchday} · {m.obs} {m.date} · {m.isHome ? 'Local' : 'Visitante'}
+                      <span className="text-zinc-500 font-semibold mr-2">
+                        J{m.matchday} ({m.isHome ? 'Local' : 'Visit.'})
                       </span>
-                      <span className="font-bold text-zinc-200 truncate block">
+                      <span className="font-bold text-white">
                         {m.isHome
                           ? `${selectedTeamModalData.standing.name} vs ${m.rivalName}`
                           : `${m.rivalName} vs ${selectedTeamModalData.standing.name}`}
                       </span>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-black text-white px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800">
+                      <span className="font-black text-white">
                         {m.homeGoals} - {m.awayGoals}
                       </span>
                       {renderFormPill(m.result, m.matchday)}
@@ -4616,6 +4796,35 @@ export default function App() {
                 ))}
               </div>
             </div>
+
+            {/* Próximos 3 compromisos */}
+            {selectedTeamModalData.upcoming.length > 0 && (
+              <div className="space-y-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  Próximos Compromisos en Calendario
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {selectedTeamModalData.upcoming.slice(0, 3).map((up) => {
+                    const isHome = up.homeId === selectedTeamModalData.standing.id;
+                    const rivalName = isHome ? getTeamName(up.awayId) : getTeamName(up.homeId);
+                    return (
+                      <div
+                        key={up.id}
+                        className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs"
+                      >
+                        <span className="text-[10px] font-bold text-red-400 block">
+                          J{up.matchday} · {up.date}
+                        </span>
+                        <span className="font-bold text-zinc-200 truncate block mt-0.5">
+                          {isHome ? 'vs ' : '@ '}
+                          {rivalName}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
