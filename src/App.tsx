@@ -1632,16 +1632,20 @@ export default function App() {
           ============================================================== */}
           {activeTab === 'dashboard' && (
             <div className="space-y-6">
-              {/* Tarjeta destacada en primera plana: Último Partido Disputado (pulsable a ficha) */}
+              {/* Tarjeta destacada en primera plana: Último Partido Disputado (enlaza directo a Postpartido) */}
               {latestOurPlayedMatch && (
                 <div
-                  onClick={() => setSelectedMatchModal(latestOurPlayedMatch)}
+                  onClick={() => {
+                    setSelectedPostMatchId(latestOurPlayedMatch.id);
+                    setActiveTab('postmatch');
+                  }}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      setSelectedMatchModal(latestOurPlayedMatch);
+                      setSelectedPostMatchId(latestOurPlayedMatch.id);
+                      setActiveTab('postmatch');
                     }
                   }}
                   className="bg-[#121215] hover:bg-zinc-900/90 border border-emerald-500/40 hover:border-emerald-400 rounded-2xl p-5 sm:p-6 relative overflow-hidden transition-all cursor-pointer group"
@@ -1665,7 +1669,7 @@ export default function App() {
                         {latestOurPlayedMatch.obs} {latestOurPlayedMatch.date} · {latestOurPlayedMatch.time}
                       </span>
                       <span className="px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 group-hover:bg-emerald-500 group-hover:text-zinc-950 transition-colors">
-                        Ver ficha ↗
+                        Ver postpartido →
                       </span>
                     </div>
                   </div>
@@ -1727,7 +1731,7 @@ export default function App() {
                         <span>{latestOurPlayedMatch.venue}</span>
                       </span>
                       <span className="text-emerald-400 font-bold">
-                        ⚽ Isra (×2 en jugadas individuales) · 🟨 Esteban, Mario · Pulsa para ver crónica y pizarra →
+                        ⚽ Isra (×2 en jugadas individuales) · 🟨 Esteban, Mario · Ir directo al postpartido →
                       </span>
                     </div>
                   </div>
