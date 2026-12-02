@@ -161,12 +161,12 @@ const matchesData = [
   { id: 'j14-balompedica-tios', matchday: 14, date: '14/03/2027', time: '12:00', homeId: 't2', awayId: 't1', homeGoals: null, awayGoals: null, played: false, venue: 'CD. VEGA DE TRIANA FS PISTA-1-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
 ];
 
-// 12 jugadores reales con posiciones exactas y estadísticas reales (MVP J4 aún pendiente de decisión)
+// 12 jugadores reales con posiciones exactas y estadísticas reales
 const playersData = [
   { id: 'p1', name: 'José', role: 'Portero', pj: 4, goals: 0, assists: 0, mvp: 1, yellowCards: 0, conceded: 5 },
   { id: 'p2', name: 'Esteban', role: 'Delantero', pj: 4, goals: 2, assists: 2, mvp: 1, yellowCards: 2, conceded: 0 },
   { id: 'p3', name: 'Antonio', role: 'Medio', pj: 4, goals: 2, assists: 1, mvp: 0, yellowCards: 0, conceded: 0 },
-  { id: 'p4', name: 'Isra', role: 'Delantero', pj: 3, goals: 4, assists: 0, mvp: 1, yellowCards: 0, conceded: 0 },
+  { id: 'p4', name: 'Isra', role: 'Delantero', pj: 3, goals: 4, assists: 0, mvp: 2, yellowCards: 0, conceded: 0 },
   { id: 'p5', name: 'Héctor', role: 'Defensa', pj: 4, goals: 0, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 },
   { id: 'p6', name: 'Javier', role: 'Medio', pj: 4, goals: 1, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 },
   { id: 'p7', name: 'Alejandro', role: 'Defensa', pj: 2, goals: 0, assists: 0, mvp: 0, yellowCards: 1, conceded: 0 },
@@ -211,7 +211,7 @@ const playerMatchStatsData = {
     { playerId: 'p8', goals: 0, assists: 0, yellow: 1, mvp: false },
   ],
   'j4-tios-orden': [
-    { playerId: 'p4', goals: 2, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p4', goals: 2, assists: 0, yellow: 0, mvp: true },
     { playerId: 'p2', goals: 0, assists: 0, yellow: 1, mvp: false },
     { playerId: 'p8', goals: 0, assists: 0, yellow: 1, mvp: false },
     { playerId: 'p1', goals: 0, assists: 0, yellow: 0, mvp: false },
@@ -406,7 +406,7 @@ const postMatchReportsData = {
     matchday: 4,
     recordedAt: '29/11/2026',
     finalScore: { home: 2, away: 2 },
-    mvpStatus: 'MVP pendiente de decisión (en un par de días)',
+    mvpStatus: 'Decidido: Isra',
     standingsConsequence: 'LOS TIOS FC mantiene el invicto y alcanza 10 puntos (3V, 1E, 0D, +4 DG).',
     automaticConclusion:
       'Buen empate (2-2) ante un rival directo de la zona alta (3º clasificado) pese a acudir con siete jugadores y dos relevos y con Esteban y Antonio mermados, sostenido en un gran orden defensivo, Héctor infranqueable, Javi muy sacrificado y dos jugadas individuales de Isra.',
@@ -969,6 +969,14 @@ export default function App() {
       ? recentOurMatches[recentOurMatches.length - 1]
       : null;
   }, [recentOurMatches]);
+
+  const latestOurPlayedMatchMvp = useMemo(() => {
+    if (!latestOurPlayedMatch) return null;
+    const stats = playerMatchStatsData[latestOurPlayedMatch.id] || [];
+    const mvpEntry = stats.find((s) => s.mvp);
+    if (!mvpEntry) return null;
+    return playersData.find((p) => p.id === mvpEntry.playerId) || null;
+  }, [latestOurPlayedMatch]);
 
   const getTeamPlayedMatches = (teamId) => {
     return matchesData
@@ -1658,8 +1666,10 @@ export default function App() {
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Jornada {latestOurPlayedMatch.matchday} · ÚLTIMO RESULTADO
                       </span>
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-zinc-900 text-amber-300 border border-zinc-700">
-                        MVP pendiente de decisión (en un par de días)
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                        {latestOurPlayedMatchMvp
+                          ? `★ MVP: ${latestOurPlayedMatchMvp.name}`
+                          : 'MVP pendiente de decisión'}
                       </span>
                     </div>
 
@@ -1962,8 +1972,12 @@ export default function App() {
 
                   <div className="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400">
                     <span>
-                      MVP Jornada {latestPlayedMatchday}:{' '}
-                      <strong className="text-amber-300">Pendiente (en un par de días)</strong>
+                      MVP Jornada {latestOurPlayedMatch?.matchday ?? latestPlayedMatchday}:{' '}
+                      <strong className="text-amber-300">
+                        {latestOurPlayedMatchMvp
+                          ? `★ ${latestOurPlayedMatchMvp.name}`
+                          : 'Pendiente de decisión'}
+                      </strong>
                     </span>
                     <span className="text-emerald-400 font-semibold">
                       Invictos ({ourRow?.pg}V · {ourRow?.pe}E)
@@ -3960,9 +3974,6 @@ export default function App() {
                   </span>
                   <span className="text-2xl font-black text-amber-400 mt-1 block">
                     {squadTotals.mvp}
-                  </span>
-                  <span className="text-[10px] text-zinc-500 block mt-0.5">
-                    J4 pendiente de decisión
                   </span>
                 </div>
                 <div className="col-span-2 sm:col-span-1 bg-[#121215] border border-zinc-800/90 rounded-2xl p-4">
