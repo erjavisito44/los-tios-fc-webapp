@@ -1528,8 +1528,8 @@ export default function App() {
 
   const navItems = [
     { id: 'dashboard', label: 'Inicio', icon: LayoutDashboard },
-    { id: 'postmatch', label: 'Postpartido', icon: ClipboardCheck },
-    { id: 'dossier', label: 'Dossier Rival', icon: Crosshair },
+    { id: 'postmatch', label: 'PostPartido', icon: ClipboardCheck },
+    { id: 'dossier', label: 'Próximo Rival', icon: Crosshair },
     { id: 'league', label: 'Liga IMD', icon: Trophy },
     { id: 'squad', label: 'Plantilla', icon: Users },
     { id: 'social', label: 'Social', icon: Instagram },
@@ -1640,114 +1640,6 @@ export default function App() {
           ============================================================== */}
           {activeTab === 'dashboard' && (
             <div className="space-y-6">
-              {/* Tarjeta destacada en primera plana: Último Partido Disputado (enlaza directo a Postpartido) */}
-              {latestOurPlayedMatch && (
-                <div
-                  onClick={() => {
-                    setSelectedPostMatchId(latestOurPlayedMatch.id);
-                    setActiveTab('postmatch');
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setSelectedPostMatchId(latestOurPlayedMatch.id);
-                      setActiveTab('postmatch');
-                    }
-                  }}
-                  className="bg-[#121215] hover:bg-zinc-900/90 border border-emerald-500/40 hover:border-emerald-400 rounded-2xl p-5 sm:p-6 relative overflow-hidden transition-all cursor-pointer group"
-                >
-                  <div className="absolute -top-14 -right-14 w-60 h-60 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        Jornada {latestOurPlayedMatch.matchday} · ÚLTIMO RESULTADO
-                      </span>
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                        {latestOurPlayedMatchMvp
-                          ? `★ MVP: ${latestOurPlayedMatchMvp.name}`
-                          : 'MVP pendiente de decisión'}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-300 bg-zinc-900/90 border border-zinc-800 px-3 py-1 rounded-full">
-                        <Clock className="w-3.5 h-3.5 text-emerald-400" />
-                        {latestOurPlayedMatch.obs} {latestOurPlayedMatch.date} · {latestOurPlayedMatch.time}
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 group-hover:bg-emerald-500 group-hover:text-zinc-950 transition-colors">
-                        Ver postpartido →
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="bg-zinc-950/90 border border-zinc-800/80 rounded-2xl p-5">
-                    <div className="flex items-center justify-between gap-3 text-center">
-                      <div className="flex-1 flex flex-col items-center gap-2">
-                        {latestOurPlayedMatch.homeId === 't1' ? (
-                          <LosTiosCrest className="w-14 h-14" />
-                        ) : (
-                          <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-300 text-xs">
-                            {getTeamPosition(latestOurPlayedMatch.homeId)}º
-                          </div>
-                        )}
-                        <div>
-                          <p
-                            className={`text-sm sm:text-base font-black ${
-                              latestOurPlayedMatch.homeId === 't1' ? 'text-red-400' : 'text-white'
-                            }`}
-                          >
-                            {getTeamName(latestOurPlayedMatch.homeId)}
-                          </p>
-                          <span className="text-[11px] text-zinc-500 uppercase tracking-wider">
-                            Local ({getTeamPosition(latestOurPlayedMatch.homeId)}º)
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="px-4 py-2.5 rounded-xl bg-zinc-900 border border-emerald-500/40 font-black text-xl sm:text-2xl text-white tracking-wider">
-                        {latestOurPlayedMatch.homeGoals} - {latestOurPlayedMatch.awayGoals}
-                      </div>
-
-                      <div className="flex-1 flex flex-col items-center gap-2">
-                        {latestOurPlayedMatch.awayId === 't1' ? (
-                          <LosTiosCrest className="w-14 h-14" />
-                        ) : (
-                          <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-300 text-xs">
-                            {getTeamPosition(latestOurPlayedMatch.awayId)}º
-                          </div>
-                        )}
-                        <div>
-                          <p
-                            className={`text-sm sm:text-base font-black ${
-                              latestOurPlayedMatch.awayId === 't1' ? 'text-red-400' : 'text-white'
-                            }`}
-                          >
-                            {getTeamName(latestOurPlayedMatch.awayId)}
-                          </p>
-                          <span className="text-[11px] text-zinc-500 uppercase tracking-wider">
-                            Visitante ({getTeamPosition(latestOurPlayedMatch.awayId)}º)
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mt-4 pt-3 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-300">
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="w-4 h-4 text-emerald-400 shrink-0" />
-                        <span>{latestOurPlayedMatch.venue}</span>
-                      </span>
-                      <span className="text-emerald-400 font-bold">
-                        ⚽ Isra (×2 en jugadas individuales) · 🟨 Esteban, Mario · Ir directo al postpartido →
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              )}
-
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 {/* Tarjeta Próximo Partido */}
                 <div className="lg:col-span-7 bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between">
@@ -1848,7 +1740,7 @@ export default function App() {
                         className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-black tracking-wide shadow-lg shadow-red-600/25 transition-all shrink-0 cursor-pointer"
                       >
                         <Crosshair className="w-4 h-4" />
-                        <span>ANALIZAR RIVAL · DOSSIER</span>
+                        <span>ANALIZAR PRÓXIMO RIVAL</span>
                       </button>
                     </div>
 
@@ -4476,7 +4368,7 @@ export default function App() {
                           }}
                           className="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-black tracking-wide transition-colors cursor-pointer"
                         >
-                          Abrir crónica completa y La Pizarra de Antonio Mayo en Postpartido →
+                          Abrir crónica completa y La Pizarra de Antonio Mayo en PostPartido →
                         </button>
                       </div>
                     </>
