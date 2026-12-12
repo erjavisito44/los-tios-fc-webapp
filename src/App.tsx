@@ -175,6 +175,8 @@ const playersData = [
   { id: 'p10', name: 'Raúl', role: 'Defensa', pj: 1, goals: 0, assists: 1, mvp: 0, yellowCards: 0, conceded: 0 },
   { id: 'p11', name: 'Rafa', role: 'Delantero', pj: 1, goals: 0, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 },
   { id: 'p12', name: 'Iván', role: 'Portero', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 },
+  { id: 'p13', name: 'Silva', role: 'Sin definir', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 },
+  { id: 'p14', name: 'Dani', role: 'Sin definir', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 },
 ];
 
 // Estadísticas reales por partido (J1, J2, J3, J4 - sin MVP decidido aún en J4)
@@ -1889,7 +1891,7 @@ export default function App() {
                     onClick={() => setActiveTab('squad')}
                     className="text-xs font-semibold text-red-400 hover:text-red-300"
                   >
-                    Ver los 12 jugadores →
+                    Ver los {playersData.length} jugadores →
                   </button>
                 </div>
 
@@ -3885,7 +3887,7 @@ export default function App() {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Buscar jugador de la plantilla (12)..."
+                    placeholder={`Buscar jugador de la plantilla (${playersData.length})...`}
                     className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500"
                   />
                 </div>
