@@ -105,7 +105,7 @@ const matchesData = [
   { id: 'j5-orden-balompedica', matchday: 5, date: '13/12/2026', time: '10:00', homeId: 't3', awayId: 't2', homeGoals: 3, awayGoals: 3, played: true, venue: 'CD. VEGA DE TRIANA FS PISTA-1-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
   { id: 'j5-triana-iss', matchday: 5, date: '13/12/2026', time: '12:00', homeId: 't7', awayId: 't8', homeGoals: 0, awayGoals: 1, played: true, venue: 'CD. VEGA DE TRIANA FS PISTA-1-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
   { id: 'j5-batmovil-goat', matchday: 5, date: '13/12/2026', time: '09:00', homeId: 't6', awayId: 't5', homeGoals: 1, awayGoals: 12, played: true, venue: 'CD. TIRO DE LINEA PABELLON-C/ LORA DEL RIO, S/N', obs: 'DOMINGO' },
-  { id: 'j5-bdp-tios', matchday: 5, date: '14/12/2026', time: '21:30', homeId: 't4', awayId: 't1', homeGoals: null, awayGoals: null, played: false, venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'LUNES' },
+  { id: 'j5-bdp-tios', matchday: 5, date: '14/12/2026', time: '21:30', homeId: 't4', awayId: 't1', homeGoals: 4, awayGoals: 0, played: true, venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'LUNES' },
 
   // Jornada 6
   { id: 'j6-batmovil-tios', matchday: 6, date: '20/12/2026', time: '10:00', homeId: 't6', awayId: 't1', homeGoals: null, awayGoals: null, played: false, venue: 'CD. TIRO DE LINEA PABELLON-C/ LORA DEL RIO, S/N', obs: 'DOMINGO' },
@@ -162,25 +162,25 @@ const matchesData = [
   { id: 'j14-balompedica-tios', matchday: 14, date: '14/03/2027', time: '12:00', homeId: 't2', awayId: 't1', homeGoals: null, awayGoals: null, played: false, venue: 'CD. VEGA DE TRIANA FS PISTA-1-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
 ];
 
-// 12 jugadores reales con posiciones exactas y estadísticas reales
+// 14 jugadores reales con posiciones exactas y estadísticas reales
 const playersData = [
-  { id: 'p1', name: 'José', role: 'Portero', pj: 4, goals: 0, assists: 0, mvp: 1, yellowCards: 0, conceded: 5 },
-  { id: 'p2', name: 'Esteban', role: 'Delantero', pj: 4, goals: 2, assists: 2, mvp: 1, yellowCards: 3, conceded: 0 },
-  { id: 'p3', name: 'Antonio', role: 'Medio', pj: 4, goals: 2, assists: 1, mvp: 0, yellowCards: 1, conceded: 0 },
-  { id: 'p4', name: 'Isra', role: 'Delantero', pj: 3, goals: 4, assists: 0, mvp: 2, yellowCards: 0, conceded: 0 },
-  { id: 'p5', name: 'Héctor', role: 'Defensa', pj: 4, goals: 0, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 },
-  { id: 'p6', name: 'Javier', role: 'Medio', pj: 4, goals: 1, assists: 0, mvp: 0, yellowCards: 1, conceded: 0 },
-  { id: 'p7', name: 'Alejandro', role: 'Defensa', pj: 2, goals: 0, assists: 0, mvp: 0, yellowCards: 2, conceded: 0 },
-  { id: 'p8', name: 'Mario', role: 'Medio', pj: 4, goals: 0, assists: 0, mvp: 0, yellowCards: 2, conceded: 0 },
-  { id: 'p9', name: 'David', role: 'Defensa', pj: 1, goals: 0, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 },
-  { id: 'p10', name: 'Raúl', role: 'Defensa', pj: 1, goals: 0, assists: 1, mvp: 0, yellowCards: 0, conceded: 0 },
-  { id: 'p11', name: 'Rafa', role: 'Delantero', pj: 1, goals: 0, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 },
-  { id: 'p12', name: 'Iván', role: 'Portero', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 },
-  { id: 'p13', name: 'Silva', role: 'Medio', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 },
-  { id: 'p14', name: 'Dani', role: 'Medio', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 },
+  { id: 'p1', name: 'José', role: 'Portero', pj: 4, goals: 0, assists: 0, mvp: 1, yellowCards: 0, redCards: 0, conceded: 5 },
+  { id: 'p2', name: 'Esteban', role: 'Delantero', pj: 5, goals: 2, assists: 2, mvp: 1, yellowCards: 5, redCards: 1, conceded: 0 },
+  { id: 'p3', name: 'Antonio', role: 'Medio', pj: 5, goals: 2, assists: 1, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
+  { id: 'p4', name: 'Isra', role: 'Delantero', pj: 4, goals: 4, assists: 0, mvp: 2, yellowCards: 1, redCards: 0, conceded: 0 },
+  { id: 'p5', name: 'Héctor', role: 'Defensa', pj: 4, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
+  { id: 'p6', name: 'Javier', role: 'Medio', pj: 5, goals: 1, assists: 0, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
+  { id: 'p7', name: 'Alejandro', role: 'Defensa', pj: 3, goals: 0, assists: 0, mvp: 0, yellowCards: 2, redCards: 0, conceded: 0 },
+  { id: 'p8', name: 'Mario', role: 'Medio', pj: 5, goals: 0, assists: 0, mvp: 0, yellowCards: 2, redCards: 0, conceded: 0 },
+  { id: 'p9', name: 'David', role: 'Defensa', pj: 1, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
+  { id: 'p10', name: 'Raúl', role: 'Defensa', pj: 2, goals: 0, assists: 1, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
+  { id: 'p11', name: 'Rafa', role: 'Delantero', pj: 2, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
+  { id: 'p12', name: 'Iván', role: 'Portero', pj: 1, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 4 },
+  { id: 'p13', name: 'Silva', role: 'Medio', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
+  { id: 'p14', name: 'Dani', role: 'Medio', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
 ];
 
-// Estadísticas reales por partido (J1, J2, J3, J4 - sin MVP decidido aún en J4)
+// Estadísticas reales por partido (J1, J2, J3, J4, J5 - sin MVP decidido aún en J5)
 const playerMatchStatsData = {
   'j1-iss-tios': [
     { playerId: 'p4', goals: 1, assists: 0, yellow: 0, mvp: true },
@@ -220,6 +220,17 @@ const playerMatchStatsData = {
     { playerId: 'p1', goals: 0, assists: 0, yellow: 0, mvp: false },
     { playerId: 'p6', goals: 0, assists: 0, yellow: 0, mvp: false },
     { playerId: 'p5', goals: 0, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p3', goals: 0, assists: 0, yellow: 0, mvp: false },
+  ],
+  'j5-bdp-tios': [
+    { playerId: 'p4', goals: 0, assists: 0, yellow: 1, mvp: false },
+    { playerId: 'p2', goals: 0, assists: 0, yellow: 2, red: true, mvp: false },
+    { playerId: 'p12', goals: 0, assists: 0, yellow: 0, mvp: false, conceded: 4 },
+    { playerId: 'p6', goals: 0, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p8', goals: 0, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p10', goals: 0, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p7', goals: 0, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p11', goals: 0, assists: 0, yellow: 0, mvp: false },
     { playerId: 'p3', goals: 0, assists: 0, yellow: 0, mvp: false },
   ],
 };
@@ -289,6 +300,22 @@ const preMatchReportsData = {
     probabilities: { win: 44, draw: 25, loss: 31 },
     expectedGoals: { home: 2.6, away: 2.8 },
     keyContext: 'Duelo directo en la zona alta: LOS TIOS FC (9 pts, 7 TF, 3 TC) ante LA ORDEN F. S. (7 pts, 14 TF, 4 TC).',
+  },
+  'j5-bdp-tios': {
+    matchId: 'j5-bdp-tios',
+    matchday: 5,
+    generatedAt: '13/12/2026',
+    status: 'PREPARTIDO',
+    rivalId: 't4',
+    rivalName: 'BDP POST PARTIDO',
+    rivalPosBefore: 6,
+    rivalPtsBefore: 4,
+    ourPosBefore: 2,
+    ourPtsBefore: 10,
+    sampleNotice: 'Muestra reducida (4 jornadas disputadas por equipo). Probabilidades y xG orientativos.',
+    probabilities: { win: 54, draw: 23, loss: 23 },
+    expectedGoals: { home: 1.9, away: 2.7 },
+    keyContext: 'LOS TIOS FC (10 pts, 9 TF, 5 TC) visita a BDP POST PARTIDO (4 pts, 12 TF, 12 TC) en la Pista 4 de Vega de Triana.',
   },
 };
 
@@ -865,11 +892,11 @@ function MatchdayEvolutionChart({
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard' | 'postmatch' | 'dossier' | 'league' | 'squad' | 'social'
-  const [selectedPostMatchId, setSelectedPostMatchId] = useState('j4-tios-orden');
+  const [selectedPostMatchId, setSelectedPostMatchId] = useState('j5-bdp-tios');
   const [dossierSection, setDossierSection] = useState('overview'); // 'overview' | 'common' | 'compare' | 'profile' | 'simulator' | 'reports'
   const [leagueSection, setLeagueSection] = useState('fixtures'); // 'fixtures' | 'global'
 
-  const [selectedMatchday, setSelectedMatchday] = useState(5);
+  const [selectedMatchday, setSelectedMatchday] = useState(6);
   const [onlyOurMatches, setOnlyOurMatches] = useState(false);
 
   const [selectedTeamEvolutionId, setSelectedTeamEvolutionId] = useState('t3');
@@ -1394,9 +1421,10 @@ export default function App() {
         assists: acc.assists + p.assists,
         mvp: acc.mvp + p.mvp,
         yellowCards: acc.yellowCards + p.yellowCards,
+        redCards: acc.redCards + (p.redCards || 0),
         conceded: acc.conceded + p.conceded,
       }),
-      { goals: 0, assists: 0, mvp: 0, yellowCards: 0, conceded: 0 }
+      { goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 }
     );
   }, []);
 
@@ -1452,6 +1480,7 @@ export default function App() {
     const totalMatchGoals = rawStats.reduce((sum, s) => sum + s.goals, 0);
     const totalMatchAssists = rawStats.reduce((sum, s) => sum + s.assists, 0);
     const totalMatchYellows = rawStats.reduce((sum, s) => sum + s.yellow, 0);
+    const totalMatchReds = rawStats.reduce((sum, s) => sum + (s.red ? 1 : 0), 0);
     const totalMatchSaves = rawStats.reduce((sum, s) => sum + (s.saves || 0), 0);
 
     const preReport = preMatchReportsData[matchObj.id] || null;
@@ -1477,6 +1506,7 @@ export default function App() {
       totalMatchGoals,
       totalMatchAssists,
       totalMatchYellows,
+      totalMatchReds,
       totalMatchSaves,
       preReport,
       postReport,
@@ -1643,6 +1673,144 @@ export default function App() {
           ============================================================== */}
           {activeTab === 'dashboard' && (
             <div className="space-y-6">
+              {/* Tarjeta destacada en primera plana del Último Resultado (J5) */}
+              {latestOurPlayedMatch && (() => {
+                const lastStats = playerMatchStatsData[latestOurPlayedMatch.id] || [];
+                const goalEvents = lastStats
+                  .filter((s) => s.goals > 0)
+                  .map((s) => {
+                    const pl = playersData.find((p) => p.id === s.playerId);
+                    return pl ? `⚽ ${pl.name}${s.goals > 1 ? ` (${s.goals})` : ''}` : null;
+                  })
+                  .filter(Boolean);
+                const cardEvents = lastStats
+                  .filter((s) => s.yellow > 0 || s.red)
+                  .map((s) => {
+                    const pl = playersData.find((p) => p.id === s.playerId);
+                    if (!pl) return null;
+                    return s.red
+                      ? `🟨🟨🟥 ${pl.name} (doble amarilla)`
+                      : `🟨 ${pl.name}`;
+                  })
+                  .filter(Boolean);
+                const incidentsSummary = [...goalEvents, ...cardEvents];
+
+                return (
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => {
+                      setSelectedPostMatchId(latestOurPlayedMatch.id);
+                      setActiveTab('postmatch');
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedPostMatchId(latestOurPlayedMatch.id);
+                        setActiveTab('postmatch');
+                      }
+                    }}
+                    className="w-full bg-gradient-to-br from-[#171316] via-[#121215] to-[#141418] hover:border-red-500/70 border border-zinc-800/90 rounded-2xl p-5 sm:p-6 relative overflow-hidden transition-all cursor-pointer group shadow-xl shadow-black/40"
+                  >
+                    <div className="absolute -top-16 -right-16 w-64 h-64 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4 relative">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-red-600/20 text-red-400 border border-red-500/35">
+                          <ClipboardCheck className="w-3.5 h-3.5" />
+                          Jornada {latestOurPlayedMatch.matchday} · ÚLTIMO RESULTADO
+                        </span>
+                        {latestOurPlayedMatchMvp ? (
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                            ★ MVP: {latestOurPlayedMatchMvp.name}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-zinc-900 text-zinc-300 border border-zinc-700">
+                            Acta oficial registrada
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-300 bg-zinc-900/90 border border-zinc-800 px-3 py-1 rounded-full">
+                          <Clock className="w-3.5 h-3.5 text-red-500" />
+                          {latestOurPlayedMatch.obs} {latestOurPlayedMatch.date} ·{' '}
+                          {latestOurPlayedMatch.time}
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-red-600/15 group-hover:bg-red-600 text-red-400 group-hover:text-white border border-red-500/30 transition-colors">
+                          Ver postpartido ↗
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="bg-zinc-950/90 border border-zinc-800/80 rounded-2xl p-4 sm:p-5 relative">
+                      <div className="flex items-center justify-between gap-3 text-center">
+                        <div className="flex-1 flex flex-col items-center gap-2">
+                          {latestOurPlayedMatch.homeId === 't1' ? (
+                            <LosTiosCrest className="w-14 h-14" />
+                          ) : (
+                            <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-300 text-xs">
+                              {getTeamPosition(latestOurPlayedMatch.homeId)}º
+                            </div>
+                          )}
+                          <div>
+                            <p
+                              className={`text-sm sm:text-base font-black ${
+                                latestOurPlayedMatch.homeId === 't1' ? 'text-red-400' : 'text-white'
+                              }`}
+                            >
+                              {getTeamName(latestOurPlayedMatch.homeId)}
+                            </p>
+                            <span className="text-[11px] text-zinc-500 uppercase tracking-wider">
+                              Local ({getTeamPosition(latestOurPlayedMatch.homeId)}º)
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="px-4 sm:px-5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 font-black text-2xl sm:text-3xl text-white">
+                          {latestOurPlayedMatch.homeGoals} - {latestOurPlayedMatch.awayGoals}
+                        </div>
+
+                        <div className="flex-1 flex flex-col items-center gap-2">
+                          {latestOurPlayedMatch.awayId === 't1' ? (
+                            <LosTiosCrest className="w-14 h-14" />
+                          ) : (
+                            <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-300 text-xs">
+                              {getTeamPosition(latestOurPlayedMatch.awayId)}º
+                            </div>
+                          )}
+                          <div>
+                            <p
+                              className={`text-sm sm:text-base font-black ${
+                                latestOurPlayedMatch.awayId === 't1' ? 'text-red-400' : 'text-white'
+                              }`}
+                            >
+                              {getTeamName(latestOurPlayedMatch.awayId)}
+                            </p>
+                            <span className="text-[11px] text-zinc-500 uppercase tracking-wider">
+                              Visitante ({getTeamPosition(latestOurPlayedMatch.awayId)}º)
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-center gap-1.5 text-xs text-zinc-400 text-center">
+                        <MapPin className="w-4 h-4 text-red-500 shrink-0" />
+                        <span>{latestOurPlayedMatch.venue}</span>
+                      </div>
+                    </div>
+
+                    <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-300 relative">
+                      <span>
+                        {incidentsSummary.length > 0
+                          ? `${incidentsSummary.join(' · ')} · Pulsa para ver acta y postpartido →`
+                          : 'Pulsa para ver acta y postpartido →'}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })()}
+
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 {/* Tarjeta Próximo Partido */}
                 <div className="lg:col-span-7 bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between">
@@ -1756,6 +1924,14 @@ export default function App() {
                         {recentOurMatches.map((rm) => {
                           const isHome = rm.homeId === 't1';
                           const rivalName = isHome ? getTeamName(rm.awayId) : getTeamName(rm.homeId);
+                          const ourG = isHome ? rm.homeGoals : rm.awayGoals;
+                          const rivG = isHome ? rm.awayGoals : rm.homeGoals;
+                          const badgeStyle =
+                            ourG > rivG
+                              ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                              : ourG === rivG
+                              ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                              : 'bg-red-500/15 text-red-400 border-red-500/30';
                           return (
                             <button
                               key={rm.id}
@@ -1771,7 +1947,9 @@ export default function App() {
                                   {rivalName}
                                 </span>
                               </div>
-                              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-black shrink-0">
+                              <span
+                                className={`px-2 py-0.5 rounded border font-black shrink-0 ${badgeStyle}`}
+                              >
                                 {rm.homeGoals}-{rm.awayGoals}
                               </span>
                             </button>
@@ -1874,8 +2052,8 @@ export default function App() {
                           : 'Pendiente de decisión'}
                       </strong>
                     </span>
-                    <span className="text-emerald-400 font-semibold">
-                      Invictos ({ourRow?.pg}V · {ourRow?.pe}E)
+                    <span className="text-zinc-300 font-semibold">
+                      {ourRow?.pg}V · {ourRow?.pe}E · {ourRow?.pp}D
                     </span>
                   </div>
                 </div>
@@ -2140,10 +2318,15 @@ export default function App() {
                   </div>
                   <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5">
                     <span className="text-[10px] font-bold uppercase text-zinc-500 block">
-                      Amarillas
+                      Tarjetas / Exp.
                     </span>
                     <span className="text-2xl font-black text-amber-300 mt-0.5 block">
                       {activePostMatchAnalysis.totalMatchYellows}
+                      {activePostMatchAnalysis.totalMatchReds > 0 && (
+                        <span className="text-sm font-black text-red-400 ml-1.5">
+                          ({activePostMatchAnalysis.totalMatchReds} 🟥)
+                        </span>
+                      )}
                     </span>
                   </div>
                   <div className="col-span-2 sm:col-span-1 bg-zinc-950 border border-zinc-800 rounded-xl p-3.5">
@@ -2160,7 +2343,7 @@ export default function App() {
               {/* ============================================================
                   BLOQUE DESTACADO: 🎙️ LA PIZARRA DEL MÍSTER (ANTONIO MAYO)
               ============================================================ */}
-              {activePostMatchAnalysis.postReport?.misterBoard && (
+              {activePostMatchAnalysis.postReport?.misterBoard ? (
                 <div className="bg-gradient-to-br from-[#181316] via-[#121215] to-[#141418] border border-red-500/45 rounded-2xl p-5 sm:p-6 space-y-5 relative overflow-hidden shadow-xl shadow-red-950/15">
                   <div className="absolute -top-20 -right-20 w-72 h-72 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -2246,6 +2429,27 @@ export default function App() {
                     </div>
                   </div>
                 </div>
+              ) : (
+                <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 shrink-0">
+                      <Mic className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-sm sm:text-base font-black text-white">
+                        🎙️ La Pizarra del Míster · Jornada {activePostMatchAnalysis.matchObj.matchday}
+                      </h4>
+                      <p className="text-xs text-zinc-400 mt-1">
+                        Aún no se han recibido los audios ni la crónica postpartido de{' '}
+                        <strong className="text-zinc-200">{settingsData.coachName}</strong> para
+                        este encuentro. Se publicarán aquí en cuanto estén disponibles.
+                      </p>
+                    </div>
+                  </div>
+                  <span className="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold shrink-0 self-start sm:self-auto">
+                    Pendiente de audios del míster
+                  </span>
+                </div>
               )}
 
               {/* Crónica Postpartido + Auditoría Prepartido vs Realidad */}
@@ -2263,6 +2467,19 @@ export default function App() {
                       </span>
                     )}
                   </div>
+
+                  {!activePostMatchAnalysis.postReport && (
+                    <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-4 text-xs text-zinc-400 space-y-1.5">
+                      <p className="font-bold text-zinc-200">
+                        Crónica pendiente de redacción tras los audios de {settingsData.coachName}
+                      </p>
+                      <p>
+                        El acta oficial con los convocados, los 4 goles encajados por Iván, la
+                        amarilla de Isra y la expulsión por doble amarilla de Esteban ya está
+                        registrada abajo.
+                      </p>
+                    </div>
+                  )}
 
                   {activePostMatchAnalysis.postReport?.chronicle && (
                     <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-4 space-y-2.5">
@@ -2413,8 +2630,8 @@ export default function App() {
                         <th className="py-2.5">Demarcación</th>
                         <th className="py-2.5 text-center">Goles</th>
                         <th className="py-2.5 text-center">Asist.</th>
-                        <th className="py-2.5 text-center">Amarillas</th>
-                        <th className="py-2.5 text-center">Paradas</th>
+                        <th className="py-2.5 text-center">Tarjetas</th>
+                        <th className="py-2.5 text-center">Paradas / Enc.</th>
                         <th className="py-2.5 pr-3 text-right">Estado / MVP</th>
                       </tr>
                     </thead>
@@ -2442,7 +2659,11 @@ export default function App() {
                             {item.assists > 0 ? item.assists : '0'}
                           </td>
                           <td className="py-3 text-center">
-                            {item.yellow > 0 ? (
+                            {item.red ? (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-black">
+                                🟨🟨🟥 Doble amarilla
+                              </span>
+                            ) : item.yellow > 0 ? (
                               <span className="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 text-xs font-bold">
                                 🟨 {item.yellow}
                               </span>
@@ -2451,13 +2672,19 @@ export default function App() {
                             )}
                           </td>
                           <td className="py-3 text-center text-zinc-300">
-                            {item.saves > 0 ? `🧤 ${item.saves}` : '–'}
+                            {item.saves > 0
+                              ? `🧤 ${item.saves}`
+                              : item.conceded > 0
+                              ? `${item.conceded} enc.`
+                              : '–'}
                           </td>
                           <td className="py-3 pr-3 text-right">
                             {item.mvp ? (
                               <span className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-black">
                                 ★ MVP
                               </span>
+                            ) : item.red ? (
+                              <span className="text-xs font-bold text-red-400">Expulsado</span>
                             ) : !activePostMatchAnalysis.mvpPlayer ? (
                               <span className="text-xs text-zinc-400">Jugó (MVP pend.)</span>
                             ) : (
@@ -3873,11 +4100,18 @@ export default function App() {
                 </div>
                 <div className="col-span-2 sm:col-span-1 bg-[#121215] border border-zinc-800/90 rounded-2xl p-4">
                   <span className="text-[11px] font-bold uppercase text-zinc-500 block">
-                    Amarillas
+                    Tarjetas
                   </span>
-                  <span className="text-2xl font-black text-amber-300 mt-1 block">
-                    {squadTotals.yellowCards}
-                  </span>
+                  <div className="flex items-baseline gap-2 mt-1">
+                    <span className="text-2xl font-black text-amber-300">
+                      {squadTotals.yellowCards} 🟨
+                    </span>
+                    {squadTotals.redCards > 0 && (
+                      <span className="text-base font-black text-red-400">
+                        · {squadTotals.redCards} 🟥
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -4015,10 +4249,19 @@ export default function App() {
                             )}
                           </td>
                           <td className="py-3.5 text-center">
-                            {player.yellowCards > 0 ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold text-xs">
-                                🟨 {player.yellowCards}
-                              </span>
+                            {player.yellowCards > 0 || (player.redCards || 0) > 0 ? (
+                              <div className="inline-flex items-center gap-1">
+                                {player.yellowCards > 0 && (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold text-xs">
+                                    🟨 {player.yellowCards}
+                                  </span>
+                                )}
+                                {(player.redCards || 0) > 0 && (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-300 font-bold text-xs">
+                                    🟥 {player.redCards}
+                                  </span>
+                                )}
+                              </div>
                             ) : (
                               <span className="text-zinc-600">–</span>
                             )}
@@ -4252,20 +4495,25 @@ export default function App() {
                       return b.assists - a.assists;
                     });
 
-                  // 3. Asistentes sin gol
+                  // 3. Resto que hayan dado asistencia sin marcar
                   const assistersList = afterMvp
                     .filter((item) => item.goals === 0 && item.assists > 0)
                     .sort((a, b) => b.assists - a.assists);
 
-                  // 4. Jugadores con amarilla sin MVP/gol/asistencia
+                  // 4. Jugadores con tarjeta (roja o amarilla) sin MVP/gol/asistencia
                   const yellowList = afterMvp.filter(
-                    (item) => item.goals === 0 && item.assists === 0 && item.yellow > 0
+                    (item) =>
+                      item.goals === 0 && item.assists === 0 && (item.yellow > 0 || item.red)
                   );
 
                   // 5. Resto de convocatoria (portero primero si no fue MVP)
                   const squadRestList = afterMvp
                     .filter(
-                      (item) => item.goals === 0 && item.assists === 0 && item.yellow === 0
+                      (item) =>
+                        item.goals === 0 &&
+                        item.assists === 0 &&
+                        item.yellow === 0 &&
+                        !item.red
                     )
                     .sort((a, b) => {
                       const aGk = a.player.role === 'Portero' ? 0 : 1;
@@ -4301,30 +4549,41 @@ export default function App() {
                         <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
                           {item.goals > 0 && (
                             <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
-                              ⚽ {item.goals > 1 ? `×${item.goals}` : 'Gol'}
+                              ⚽ {item.goals} {item.goals === 1 ? 'gol' : 'goles'}
                             </span>
                           )}
                           {item.assists > 0 && (
                             <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-bold">
-                              <span className="w-4 h-4 rounded-full bg-sky-500 text-white text-[10px] font-black inline-flex items-center justify-center">
-                                A
-                              </span>
-                              {item.assists > 1 ? `×${item.assists}` : 'Asist.'}
+                              👟 {item.assists} {item.assists === 1 ? 'asist.' : 'asist.'}
                             </span>
                           )}
-                          {item.yellow > 0 && (
+                          {item.red ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-black">
+                              🟨🟨🟥 Expulsado (doble amarilla)
+                            </span>
+                          ) : item.yellow > 0 ? (
                             <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
                               🟨 Amarilla
                             </span>
-                          )}
+                          ) : null}
                           {item.saves > 0 && (
                             <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-semibold">
                               🧤 {item.saves} paradas
                             </span>
                           )}
-                          {!item.goals && !item.assists && !item.yellow && !item.saves && (
-                            <span className="text-[11px] text-zinc-500">Jugado</span>
+                          {item.conceded > 0 && (
+                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs font-semibold">
+                              {item.conceded} encajados
+                            </span>
                           )}
+                          {!item.goals &&
+                            !item.assists &&
+                            !item.yellow &&
+                            !item.red &&
+                            !item.saves &&
+                            !item.conceded && (
+                              <span className="text-[11px] text-zinc-500">Jugado</span>
+                            )}
                         </div>
                       </div>
                     );
@@ -4371,7 +4630,7 @@ export default function App() {
                           }}
                           className="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-black tracking-wide transition-colors cursor-pointer"
                         >
-                          Abrir crónica completa y La Pizarra de Antonio Mayo en PostPartido →
+                          Abrir vista PostPartido de este encuentro →
                         </button>
                       </div>
                     </>
@@ -4452,11 +4711,13 @@ export default function App() {
               </div>
               <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-3">
                 <span className="text-[10px] uppercase text-zinc-500 block">
-                  {selectedPlayerModal.role === 'Portero' ? 'Goles Enc.' : 'Tarj. Amarillas'}
+                  {selectedPlayerModal.role === 'Portero' ? 'Goles Enc.' : 'Tarjetas'}
                 </span>
                 <span className="text-lg font-black text-zinc-200">
                   {selectedPlayerModal.role === 'Portero'
                     ? selectedPlayerModal.conceded
+                    : (selectedPlayerModal.redCards || 0) > 0
+                    ? `${selectedPlayerModal.yellowCards}🟨 ${selectedPlayerModal.redCards}🟥`
                     : selectedPlayerModal.yellowCards}
                 </span>
               </div>
@@ -4515,24 +4776,35 @@ export default function App() {
                           )}
                           {entry.assists > 0 && (
                             <span className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-bold">
-                              A {entry.assists}
+                              👟 {entry.assists}
                             </span>
                           )}
-                          {entry.yellow > 0 && (
+                          {entry.red ? (
+                            <span className="px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-300 font-black">
+                              🟨🟨🟥 Doble amarilla
+                            </span>
+                          ) : entry.yellow > 0 ? (
                             <span className="px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 font-bold">
                               🟨 {entry.yellow}
                             </span>
-                          )}
+                          ) : null}
                           {entry.saves > 0 && (
                             <span className="px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 font-semibold">
                               🧤 {entry.saves}
+                            </span>
+                          )}
+                          {entry.conceded > 0 && (
+                            <span className="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 font-semibold">
+                              {entry.conceded} enc.
                             </span>
                           )}
                           {!entry.mvp &&
                             !entry.goals &&
                             !entry.assists &&
                             !entry.yellow &&
-                            !entry.saves && (
+                            !entry.red &&
+                            !entry.saves &&
+                            !entry.conceded && (
                               <span className="text-zinc-500 text-[11px]">Convocado</span>
                             )}
                         </div>
