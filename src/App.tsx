@@ -467,6 +467,40 @@ const postMatchReportsData = {
       ],
     },
   },
+  'j5-bdp-tios': {
+    matchId: 'j5-bdp-tios',
+    matchday: 5,
+    recordedAt: '15/12/2026',
+    finalScore: { home: 4, away: 0 },
+    mvpStatus: 'Sin MVP asignado en esta jornada',
+    standingsConsequence:
+      'Primera derrota de la temporada (4-0); LOS TIOS FC se mantiene con 10 puntos (3V, 1E, 1D, 0 DG).',
+    automaticConclusion:
+      'Primera derrota del curso (4-0) ante BDP POST PARTIDO en un encuentro marcado por el estreno del sistema en caja (dejando atrás el rombo en bloque bajo), la falta de ritmo y autocrítica tanto en pista como en el banquillo, además de la polémica arbitral con la expulsión por doble amarilla de Esteban.',
+    chronicle:
+      'Derrota por 4-0 de LOS TIOS FC ante BDP POST PARTIDO en la Jornada 5, en un partido donde el equipo acusó la falta de ritmo y no logró desplegar su juego habitual ni desde la pista ni desde el banquillo. El encuentro estuvo marcado en el plano táctico por el estreno por primera vez del sistema en caja —abandonando el habitual rombo defendiendo en bloque bajo—, una disposición en la que los dos jugadores más adelantados asumen la presión arriba pero son también los mismos dos que quedan atrás cuando el rival ataca en posicional. El choque dejó además malestar en el vestuario por una actuación arbitral muy cuestionada, especialmente por la expulsión por doble amarilla de Esteban (junto a la amonestación vista por Isra), aunque dentro del propio grupo se asumió con autocrítica que el resultado fue merecido por el rendimiento ofrecido. En esta ocasión no hubo audio postpartido del entrenador Antonio Mayo, pero el míster envió mensajes de ánimo y autocrítica constructiva al grupo asumiendo el cambio de sistema como causa principal y llamando a aprender juntos para seguir creciendo.',
+    tacticalNotes: [
+      'Cambio de sistema (de rombo a caja): por primera vez se dejó el rombo defendiendo en bloque bajo para jugar en caja, donde los dos de arriba presionan y son también los mismos dos que quedan atrás cuando toca defender el ataque posicional rival.',
+      'Autocrítica del vestuario y ritmo de partido: el equipo coincidió en que faltó ritmo y en que el resultado fue merecido por no haber jugado como se debía tanto en el campo como en el banquillo.',
+      'Incidencias arbitrales: el grupo señaló un arbitraje malo y cuestionó especialmente la expulsión por doble amarilla de Esteban, en un partido en el que Isra también vio amarilla.',
+    ],
+    misterBoard: {
+      coach: 'Antonio Mayo',
+      sourceNote: 'Mensajes escritos del míster (sin audio en esta jornada)',
+      headline:
+        '«Chavales, cabeza arriba, aprendemos y seguimos; a veces el deporte es así de injusto y tenemos que saber convivir con ello, esto es parte de nuestro proceso de crecimiento gracias a lo cual estamos aquí»',
+      quotes: [
+        '«Chavales, cabeza arriba, aprendemos y seguimos, a veces el deporte es así de injusto y tenemos que saber convivir con ello, esto es parte de nuestro proceso de crecimiento gracias a lo cual estamos aquí.»',
+        '«Admito que se debe a una causa: el cambio de sistema.»',
+        '«Sí, señores, sí... aprendamos todos para seguir creciendo como equipo.»',
+      ],
+      keyTakeaways: [
+        'Autocrítica del míster sobre el dibujo táctico: Antonio Mayo asumió que el tropiezo responde al cambio de sistema aplicado por primera vez (pasar del rombo en bloque bajo a jugar en caja, con los dos puntas presionando y siendo los mismos dos que quedan atrás en defensa posicional).',
+        'Lectura colectiva del vestuario: el grupo reconoció falta de ritmo y que el marcador fue merecido al no haber rendido como tocaba tanto en la pista como en el banquillo, señalando además un mal arbitraje y cuestionando la roja a Esteban.',
+        'Mensaje de calma y crecimiento: mantener la cabeza arriba y convertir la derrota en aprendizaje común dentro del proceso de evolución del equipo.',
+      ],
+    },
+  },
 };
 
 // ============================================================================
@@ -2362,13 +2396,21 @@ export default function App() {
                               settingsData.coachName}
                           </span>
                           <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-red-600/20 text-red-300 border border-red-500/30">
-                            Jornada {activePostMatchAnalysis.matchObj.matchday}
+                            {activePostMatchAnalysis.postReport.misterBoard.sourceNote
+                              ? `Mensajes escritos del míster · Jornada ${activePostMatchAnalysis.matchObj.matchday}`
+                              : `Audio del entrenador · Jornada ${activePostMatchAnalysis.matchObj.matchday}`}
                           </span>
                         </div>
                         <p className="text-xs text-zinc-400 mt-0.5">
-                          Análisis postpartido y claves tácticas de{' '}
-                          {activePostMatchAnalysis.postReport.misterBoard.coach ||
-                            settingsData.coachName}
+                          {activePostMatchAnalysis.postReport.misterBoard.sourceNote
+                            ? `${activePostMatchAnalysis.postReport.misterBoard.sourceNote} · ${
+                                activePostMatchAnalysis.postReport.misterBoard.coach ||
+                                settingsData.coachName
+                              }`
+                            : `Análisis postpartido y claves tácticas de ${
+                                activePostMatchAnalysis.postReport.misterBoard.coach ||
+                                settingsData.coachName
+                              }`}
                         </p>
                       </div>
                     </div>
