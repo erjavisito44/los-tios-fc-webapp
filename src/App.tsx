@@ -167,7 +167,7 @@ const playersData = [
   { id: 'p1', name: 'José', role: 'Portero', pj: 4, goals: 0, assists: 0, mvp: 1, yellowCards: 0, redCards: 0, conceded: 5 },
   { id: 'p2', name: 'Esteban', role: 'Delantero', pj: 5, goals: 2, assists: 2, mvp: 1, yellowCards: 5, redCards: 1, conceded: 0 },
   { id: 'p3', name: 'Antonio', role: 'Medio', pj: 5, goals: 2, assists: 1, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
-  { id: 'p4', name: 'Isra', role: 'Delantero', pj: 4, goals: 4, assists: 0, mvp: 2, yellowCards: 1, redCards: 0, conceded: 0 },
+  { id: 'p4', name: 'Isra', role: 'Delantero', pj: 4, goals: 4, assists: 0, mvp: 3, yellowCards: 1, redCards: 0, conceded: 0 },
   { id: 'p5', name: 'Héctor', role: 'Defensa', pj: 4, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
   { id: 'p6', name: 'Javier', role: 'Medio', pj: 5, goals: 1, assists: 0, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
   { id: 'p7', name: 'Alejandro', role: 'Defensa', pj: 3, goals: 0, assists: 0, mvp: 0, yellowCards: 2, redCards: 0, conceded: 0 },
@@ -223,7 +223,7 @@ const playerMatchStatsData = {
     { playerId: 'p3', goals: 0, assists: 0, yellow: 0, mvp: false },
   ],
   'j5-bdp-tios': [
-    { playerId: 'p4', goals: 0, assists: 0, yellow: 1, mvp: false },
+    { playerId: 'p4', goals: 0, assists: 0, yellow: 1, mvp: true },
     { playerId: 'p2', goals: 0, assists: 0, yellow: 2, red: true, mvp: false },
     { playerId: 'p12', goals: 0, assists: 0, yellow: 0, mvp: false, conceded: 4 },
     { playerId: 'p6', goals: 0, assists: 0, yellow: 0, mvp: false },
@@ -472,7 +472,7 @@ const postMatchReportsData = {
     matchday: 5,
     recordedAt: '15/12/2026',
     finalScore: { home: 4, away: 0 },
-    mvpStatus: 'Sin MVP asignado en esta jornada',
+    mvpStatus: 'Decidido: Isra',
     standingsConsequence:
       'Primera derrota de la temporada (4-0); LOS TIOS FC se mantiene con 10 puntos (3V, 1E, 1D, 0 DG).',
     automaticConclusion:
