@@ -503,6 +503,72 @@ const postMatchReportsData = {
   },
 };
 
+// Apuntes de scouting cruzado opcionales por matchId (solo se renderizan si existen para ese partido)
+const scoutingNotesData = {
+  'j6-batmovil-tios': {
+    badge: 'Informe cruzado puntual · J6',
+    externalSource: {
+      origin: 'Míster de LA ORDEN F. S.',
+      label: 'Scouting rival (terceros)',
+      highlights: [
+        {
+          title: 'Físico y edad',
+          detail: 'Chavales de 25–27 años, grandes y con mucho cuerpo.',
+          tag: 'Referencia externa',
+        },
+        {
+          title: 'Defensa',
+          detail:
+            'Dejan muchos huecos al abrirse; "defender no saben defender" (referencia del 10-1 de La Orden).',
+          tag: 'Referencia externa',
+        },
+        {
+          title: 'Pívot',
+          detail:
+            'Muy grande, aguanta muy bien la pelota y le pega fuerte, aunque limitado técnicamente.',
+          tag: 'Referencia externa',
+        },
+        {
+          title: 'Portería',
+          detail:
+            'Posible ausencia de portero fijo; suele colocarse un jugador de campo.',
+          tag: 'Hipótesis por confirmar',
+        },
+      ],
+      quote:
+        'Si juegan en bloque bajo, bien, contundente, y hacen las contras muy ligero, con un cierre, las dos alas y el pívot… le puedes meter unos pocos.',
+    },
+    misterNote: {
+      author: 'Antonio Mayo',
+      label: 'Ratificación Míster (Antonio Mayo)',
+      text: 'Me ratifica el perfil de equipo nuevo, de reciente constitución y sin referencia en redes sociales. Lo tienen todo por hacer; lo que vayan ajustando será, si acaso, para la segunda mitad. Tenemos que tener claras nuestras limitaciones para mañana y nuestros puntos fuertes.',
+    },
+    actionPlan: [
+      {
+        title: 'Cómo hacerles daño',
+        items: [
+          'Salir a la contra con rapidez: conducción del cierre y amplitud con las dos alas.',
+          'Atacar los huecos que dejan cuando se abren en repliegue.',
+        ],
+      },
+      {
+        title: 'Qué vigilar',
+        items: [
+          'Protección y contundencia en bloque bajo frente a su pívot de espaldas.',
+          'Bloquear líneas de disparo y segundas jugadas tras sus golpeos lejanos.',
+        ],
+      },
+      {
+        title: 'Regla de oro',
+        items: [
+          'No dar el partido por hecho por el scouting externo.',
+          'Mantener el foco en nuestras limitaciones y leer posibles ajustes en la segunda mitad.',
+        ],
+      },
+    ],
+  },
+};
+
 // ============================================================================
 // 2. FUNCIONES DE CÁLCULO Y RECONSTRUCCIÓN HISTÓRICA
 // ============================================================================
@@ -1811,6 +1877,22 @@ export default function App() {
                       </button>
                     </div>
 
+                    {scoutingNotesData[nextMatch?.id] && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDossierSection('profile');
+                          setActiveTab('dossier');
+                        }}
+                        className="w-full mb-4 rounded-xl border border-amber-500/35 bg-amber-500/10 hover:bg-amber-500/15 px-3.5 py-2.5 text-left text-xs font-bold text-amber-200 flex items-center justify-between gap-2 transition-all cursor-pointer"
+                      >
+                        <span className="truncate">
+                          📡 Informe cruzado disponible ({scoutingNotesData[nextMatch.id].externalSource.origin}): avisos en defensa rival y portería
+                        </span>
+                        <span className="shrink-0 text-amber-300">Ver →</span>
+                      </button>
+                    )}
+
                     {/* Partidos disputados pulsables */}
                     <div>
                       <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">
@@ -3076,114 +3158,209 @@ export default function App() {
               )}
 
               {dossierSection === 'profile' && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                  <div className="lg:col-span-7 bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 space-y-4">
-                    <h4 className="text-base font-bold text-white">
-                      Perfil Estadístico del Rival · {rivalRow.name}
-                    </h4>
-                    <p className="text-xs text-zinc-400">
-                      Basado exclusivamente en datos oficiales de competición (sin datos
-                      individuales de jugadores rivales).
-                    </p>
-
-                    <ul className="space-y-2.5 text-sm text-zinc-200">
-                      {rivalProfile.traits.map((trait, idx) => (
-                        <li
-                          key={idx}
-                          className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-3 flex items-start gap-2.5"
-                        >
-                          <span className="w-2 h-2 rounded-full bg-red-500 mt-1.5 shrink-0" />
-                          <span>{trait}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                      <div className="bg-emerald-950/20 border border-emerald-500/30 rounded-xl p-3.5">
-                        <span className="text-xs font-black uppercase text-emerald-400 block mb-1.5">
-                          Fortalezas en datos
-                        </span>
-                        <ul className="space-y-1 text-xs text-zinc-200">
-                          {rivalProfile.strengths.map((s, i) => (
-                            <li key={i}>• {s}</li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="bg-red-950/20 border border-red-500/30 rounded-xl p-3.5">
-                        <span className="text-xs font-black uppercase text-red-400 block mb-1.5">
-                          Aspectos a vigilar
-                        </span>
-                        <ul className="space-y-1 text-xs text-zinc-200">
-                          {rivalProfile.weaknesses.map((w, i) => (
-                            <li key={i}>• {w}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-5 bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 space-y-4">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-base font-bold text-white">Estimación Estadística</h4>
-                      <span className="text-[11px] font-bold text-zinc-400">
-                        Archivada ({statisticalForecast.generatedAt})
-                      </span>
-                    </div>
-
-                    <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-200 flex items-start gap-2">
-                      <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                      <span>{statisticalForecast.sampleNotice}</span>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-2.5 text-center">
-                      <div className="bg-zinc-950 border border-emerald-500/30 rounded-xl p-3">
-                        <span className="text-[10px] uppercase text-zinc-400 block">
-                          Victoria LOS TIOS
-                        </span>
-                        <span className="text-2xl font-black text-emerald-400">
-                          {statisticalForecast.probabilities.win}%
-                        </span>
-                      </div>
-                      <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3">
-                        <span className="text-[10px] uppercase text-zinc-400 block">Empate</span>
-                        <span className="text-2xl font-black text-zinc-200">
-                          {statisticalForecast.probabilities.draw}%
-                        </span>
-                      </div>
-                      <div className="bg-zinc-950 border border-red-500/30 rounded-xl p-3">
-                        <span className="text-[10px] uppercase text-zinc-400 block">
-                          Victoria Rival
-                        </span>
-                        <span className="text-2xl font-black text-red-400">
-                          {statisticalForecast.probabilities.loss}%
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2">
-                      <span className="text-xs font-bold uppercase text-zinc-400 block">
-                        Goles Esperados (xG orientativo)
-                      </span>
-                      <div className="flex items-center justify-between text-sm font-black">
-                        <span className="text-white">
-                          {getTeamName(nextMatch?.homeId)}:{' '}
-                          <span className="text-red-400">
-                            {statisticalForecast.expectedGoals.home}
-                          </span>
-                        </span>
-                        <span className="text-white">
-                          {getTeamName(nextMatch?.awayId)}:{' '}
-                          <span className="text-amber-400">
-                            {statisticalForecast.expectedGoals.away}
-                          </span>
-                        </span>
-                      </div>
-                      <p className="text-xs text-zinc-400 pt-1">
-                        {statisticalForecast.keyContext}
+                <div className="space-y-5">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div className="lg:col-span-7 bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 space-y-4">
+                      <h4 className="text-base font-bold text-white">
+                        Perfil Estadístico del Rival · {rivalRow.name}
+                      </h4>
+                      <p className="text-xs text-zinc-400">
+                        Basado exclusivamente en datos oficiales de competición (sin datos
+                        individuales de jugadores rivales).
                       </p>
+
+                      <ul className="space-y-2.5 text-sm text-zinc-200">
+                        {rivalProfile.traits.map((trait, idx) => (
+                          <li
+                            key={idx}
+                            className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-3 flex items-start gap-2.5"
+                          >
+                            <span className="w-2 h-2 rounded-full bg-red-500 mt-1.5 shrink-0" />
+                            <span>{trait}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <div className="bg-emerald-950/20 border border-emerald-500/30 rounded-xl p-3.5">
+                          <span className="text-xs font-black uppercase text-emerald-400 block mb-1.5">
+                            Fortalezas en datos
+                          </span>
+                          <ul className="space-y-1 text-xs text-zinc-200">
+                            {rivalProfile.strengths.map((s, i) => (
+                              <li key={i}>• {s}</li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="bg-red-950/20 border border-red-500/30 rounded-xl p-3.5">
+                          <span className="text-xs font-black uppercase text-red-400 block mb-1.5">
+                            Aspectos a vigilar
+                          </span>
+                          <ul className="space-y-1 text-xs text-zinc-200">
+                            {rivalProfile.weaknesses.map((w, i) => (
+                              <li key={i}>• {w}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-5 bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 space-y-4">
+                      <div className="flex items-center justify-between">
+                        <h4 className="text-base font-bold text-white">Estimación Estadística</h4>
+                        <span className="text-[11px] font-bold text-zinc-400">
+                          Archivada ({statisticalForecast.generatedAt})
+                        </span>
+                      </div>
+
+                      <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-200 flex items-start gap-2">
+                        <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                        <span>{statisticalForecast.sampleNotice}</span>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2.5 text-center">
+                        <div className="bg-zinc-950 border border-emerald-500/30 rounded-xl p-3">
+                          <span className="text-[10px] uppercase text-zinc-400 block">
+                            Victoria LOS TIOS
+                          </span>
+                          <span className="text-2xl font-black text-emerald-400">
+                            {statisticalForecast.probabilities.win}%
+                          </span>
+                        </div>
+                        <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3">
+                          <span className="text-[10px] uppercase text-zinc-400 block">Empate</span>
+                          <span className="text-2xl font-black text-zinc-200">
+                            {statisticalForecast.probabilities.draw}%
+                          </span>
+                        </div>
+                        <div className="bg-zinc-950 border border-red-500/30 rounded-xl p-3">
+                          <span className="text-[10px] uppercase text-zinc-400 block">
+                            Victoria Rival
+                          </span>
+                          <span className="text-2xl font-black text-red-400">
+                            {statisticalForecast.probabilities.loss}%
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2">
+                        <span className="text-xs font-bold uppercase text-zinc-400 block">
+                          Goles Esperados (xG orientativo)
+                        </span>
+                        <div className="flex items-center justify-between text-sm font-black">
+                          <span className="text-white">
+                            {getTeamName(nextMatch?.homeId)}:{' '}
+                            <span className="text-red-400">
+                              {statisticalForecast.expectedGoals.home}
+                            </span>
+                          </span>
+                          <span className="text-white">
+                            {getTeamName(nextMatch?.awayId)}:{' '}
+                            <span className="text-amber-400">
+                              {statisticalForecast.expectedGoals.away}
+                            </span>
+                          </span>
+                        </div>
+                        <p className="text-xs text-zinc-400 pt-1">
+                          {statisticalForecast.keyContext}
+                        </p>
+                      </div>
                     </div>
                   </div>
+
+                  {/* Mas Detalles (exclusivo para partidos con scoutingNotesData) */}
+                  {scoutingNotesData[nextMatch?.id] && (() => {
+                    const currentScouting = scoutingNotesData[nextMatch.id];
+                    return (
+                      <section className="rounded-2xl border border-amber-500/35 bg-[#121215] p-5 sm:p-6 space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <p className="text-[11px] font-black uppercase tracking-wider text-amber-400">
+                              {currentScouting.badge}
+                            </p>
+                            <h3 className="text-base sm:text-lg font-black text-white">
+                              Mas Detalles
+                            </h3>
+                          </div>
+                          <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-[11px] font-bold text-amber-300">
+                            {currentScouting.externalSource.label}
+                          </span>
+                        </div>
+
+                        {/* Capa 1: Fuente externa (Míster de LA ORDEN F. S.) */}
+                        <div className="rounded-xl border border-zinc-800 bg-zinc-950/90 p-4 space-y-3">
+                          <span className="text-xs font-bold text-zinc-200 block">
+                            Fuente externa: {currentScouting.externalSource.origin}
+                          </span>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {currentScouting.externalSource.highlights.map((item, idx) => (
+                              <div
+                                key={idx}
+                                className="rounded-xl border border-zinc-800/90 bg-zinc-900/70 p-3 space-y-1.5"
+                              >
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <span className="text-xs font-black text-white">{item.title}</span>
+                                  <span
+                                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${
+                                      item.tag === 'Hipótesis por confirmar'
+                                        ? 'bg-red-500/15 text-red-300 border-red-500/30'
+                                        : 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+                                    }`}
+                                  >
+                                    {item.tag}
+                                  </span>
+                                </div>
+                                <p className="text-xs text-zinc-300 leading-relaxed">{item.detail}</p>
+                              </div>
+                            ))}
+                          </div>
+
+                          <blockquote className="border-l-2 border-amber-400/70 pl-3 text-xs italic text-zinc-300 leading-relaxed">
+                            «{currentScouting.externalSource.quote}»
+                          </blockquote>
+                        </div>
+
+                        {/* Capa 2: Lectura de Antonio Mayo */}
+                        <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-4 space-y-1.5">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs font-black text-emerald-300">
+                              🎙️ Lectura de nuestro míster · {currentScouting.misterNote.author}
+                            </span>
+                            <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">
+                              {currentScouting.misterNote.label}
+                            </span>
+                          </div>
+                          <p className="text-xs text-zinc-200 leading-relaxed">
+                            {currentScouting.misterNote.text}
+                          </p>
+                        </div>
+
+                        {/* Capa 3: Mini-Pizarra de Plan de Partido */}
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                          {currentScouting.actionPlan.map((col, idx) => (
+                            <div
+                              key={idx}
+                              className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-3.5 space-y-2"
+                            >
+                              <h5 className="text-xs font-black uppercase tracking-wide text-white">
+                                {col.title}
+                              </h5>
+                              <ul className="space-y-1.5 text-xs text-zinc-300">
+                                {col.items.map((point, pIdx) => (
+                                  <li key={pIdx} className="flex items-start gap-1.5">
+                                    <span className="text-amber-400 font-bold">•</span>
+                                    <span>{point}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    );
+                  })()}
                 </div>
               )}
 
