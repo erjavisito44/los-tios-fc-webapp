@@ -351,211 +351,25 @@ const preMatchReportsData = {
     expectedGoals: { home: 1.9, away: 2.7 },
     keyContext: 'LOS TIOS FC (10 pts, 9 TF, 5 TC) visita a BDP POST PARTIDO (4 pts, 12 TF, 12 TC) en la Pista 4 de Vega de Triana.',
   },
-};
-
-// ============================================================================
-// INFORMES POSTPARTIDO Y LA PIZARRA DEL MÍSTER (100% FIELES A ANTONIO MAYO)
-// ============================================================================
-const postMatchReportsData = {
-  'j1-iss-tios': {
-    matchId: 'j1-iss-tios',
-    matchday: 1,
-    recordedAt: '08/11/2026',
-    finalScore: { home: 0, away: 2 },
-    mvpStatus: 'Decidido: Isra',
-    standingsConsequence: 'LOS TIOS FC inicia la liga con 3 puntos y 0 tantos encajados.',
-    automaticConclusion:
-      'Victoria justa y muy trabajada en el debut (0-2) ante un rival fuerte y bien organizado en bloque bajo, sostenida en el orden defensivo, los cuatro cambios de jugadores de campo, la elasticidad entre bloque bajo y presión alta, y el disparo desde tres cuartos.',
-    chronicle:
-      'Estreno liguero de LOS TIOS FC en el Pabellón CD Tiro de Línea con triunfo por 0-2 ante ISS PRO 2027 (goles de Isra y Antonio, con asistencia de Esteban). Tal como analizó el entrenador Antonio Mayo tras el encuentro, el partido planteó la complicación de llevar el peso del ataque frente a un rival bien organizado, con gente fuerte y corto de banquillo que defendió en bloque bajo —el escenario que más cuesta al equipo al necesitar mayor consistencia y fluidez en el manejo del balón—. Pese a la falta de acierto puntual y a una gran intervención del guardameta local, el equipo aplicó la consigna de acabar jugada y disparar desde tres cuartos sin pensarlo. Atrás, el bloque trabajó muy organizado y agrupado, concediendo pocos disparos para que José resolviera con soltura sus cuatro intervenciones sin especial dificultad, con el único temor de que pescaran algún balón suelto en los minutos finales sin tiempo para reaccionar. Además, el equipo mostró mucha elasticidad para intercalar en los momentos indicados el bloque bajo con la presión alta —cogiendo muy bien el uno contra uno tras las órdenes desde la banda para impedir al rival dar dos pases, y reorganizándose rápido en bloque bajo cuando superaban tres cuartos— y versatilidad con el balón en juego mediante salidas sobre un costado, aclarados a Isra y balones largos hacia el pívot, quedando el balón parado (falta frontal y córneres resueltos de forma inocente) como principal margen de mejora.',
-    tacticalNotes: [
-      'Acabar jugada y tirar desde tres cuartos sin pensarlo ante defensas cerradas en bloque bajo, donde se necesita más consistencia y fluidez en el manejo del balón.',
-      'Solidez y organización defensiva atrás: bloque muy agrupado concediendo pocos disparos y solvencia de José bajo palos.',
-      'Elasticidad táctica: alternancia medida entre bloque bajo y presión alta con gran ajuste en el uno contra uno para impedir al rival dar dos pases, y rápida reorganización atrás si superaban tres cuartos.',
-      'Versatilidad con el balón en juego: salida sobre un costado, aclarados a Isra y balón largo hacia el pívot, respaldado por cuatro cambios de jugadores de campo.',
-      'Campo de mejora señalado por Antonio Mayo: ser más sofisticados y trabajar jugadas preparadas a balón parado (falta frontal y córneres).',
-    ],
-    misterBoard: {
-      coach: 'Antonio Mayo',
-      headline:
-        '«Si somos fuertes atrás y aprovechamos lo que tengamos alante, podemos ganar todos los partidos o por lo menos disputar el campeonato»',
-      quotes: [
-        '«Trabajamos muy bien, muy bien organizados, muy bien agrupados atrás; concedimos pocos disparos y José lo paró todo con bastante soltura.»',
-        '«Tuvimos mucha elasticidad: supimos en los momentos indicados intercalar el bloque bajo con la presión alta, cogíais muy bien el uno contra uno y para nada conseguían dar dos pases.»',
-        '«Por ponerle un campo de mejora, el balón parado: tuvimos una falta frontal y muchos córneres que resolvimos de una manera muy inocente; tenemos que ser un poquito más sofisticados.»',
-        '«Lo que estamos trabajando con el balón en juego —salida sobre un costado, aclarados a Isra y balón más largo hacia el pívot— lo hemos hecho muy bien y hemos conseguido ser bastante versátiles.»',
-      ],
-      keyTakeaways: [
-        'Acabar jugada y disparar desde tres cuartos sin pensarlo ante rivales cerrados en bloque bajo.',
-        'Elasticidad táctica: alternar presión alta con ajuste rápido al uno contra uno y repliegue ordenado al bloque bajo.',
-        'Solidez defensiva como base y aprovechamiento arriba (juego de pívot y remate de Esteban, acierto de las alas, magia de Isra y disparos de Ale o Raúl).',
-        'Contar con banquillo (cuatro cambios de jugadores de campo) para sostener el ritmo en una liga muy pareja.',
-        'Trabajar jugadas más sofisticadas a balón parado (córneres y faltas frontales).',
-      ],
-    },
-  },
-  'j2-tios-goat': {
-    matchId: 'j2-tios-goat',
-    matchday: 2,
-    recordedAt: '15/11/2026',
-    finalScore: { home: 3, away: 2 },
-    mvpStatus: 'Decidido: Esteban',
-    standingsConsequence: 'LOS TIOS FC alcanza 6 puntos (2/2 victorias).',
-    automaticConclusion:
-      'Victoria muy disputada (3-2) sacada adelante sin un juego vistoso gracias a la reacción, la fe, la lucha, la confianza y el último gran chicharrazo de Isra, aprendiendo a ganar también a base de empuje.',
-    chronicle:
-      'Segunda victoria consecutiva de LOS TIOS FC en la Pista 4 de Vega de Triana (3-2 frente a GOAT F.C., con goles de Esteban, Antonio e Isra, asistencias de Esteban y Raúl, y cuatro paradas de José). Según valoró el entrenador Antonio Mayo, no fue un buen encuentro en cuanto a juego en sí mismo frente a un rival que apenas generó ocasiones y en el que únicamente destacaba por su juego con los pies su dorsal 11 junto a algunos jugadores que sabían moverse. El equipo arrancó bien con presión alta, mordiendo, rebañando balones, generando oportunidades y adelantándose en el marcador, pero el empate visitante al coger al equipo desprevenido o mal cobijado provocó dudas y desconfianza, llevando a jugar muy desordenados y a perseguir marcas individuales en lugar de moverse de forma coral en bloque bajo. Pese a no hacer un partido vistoso, el equipo reaccionó con fe, lucha y confianza: buscó el espacio, mordió arriba, recurrió al juego de cinco —con el que metió miedo al rival más allá del movimiento de balón—, se encerró bien atrás en el tramo final y decidió el duelo por eficacia y por el último gran chicharrazo de Isra.',
-    tacticalNotes: [
-      'Arranque positivo con presión alta mordiendo y rebañando balones, pero pérdida de orden tras el 1-1 al encajar desprevenidos.',
-      'Autocrítica de Antonio Mayo: el equipo está cómodo en bloque bajo cubriendo su zona y moviéndose de manera coral, no persiguiendo marcas individuales.',
-      'Reacción competitiva sin juego vistoso: fe, lucha, confianza, búsqueda del espacio y eficacia culminada con el último gran chicharrazo de Isra.',
-      'Uso del juego de cinco para intimidar al rival y buen cierre defensivo atrás en los minutos finales.',
-      'Reflexión táctica del míster: valorar en futuros partidos si salir mordiendo desde el inicio o arrancar más ordenados y equilibrados para reducir el desgaste físico y psicológico.',
-    ],
-    misterBoard: {
-      coach: 'Antonio Mayo',
-      headline:
-        '«Esta vez nos ha tocado jugar mal y ganar; lo importante es que estamos aprendiendo a ganar o bien jugando o bien a base de empuje»',
-      quotes: [
-        '«No me ha gustado el partido que hemos hecho en cuanto a juego en sí mismo; hemos jugado muy desordenados, sobre todo a raíz del uno a uno.»',
-        '«Donde estamos cómodos es en el bloque bajo y cubriendo bien nuestra zona; ahí somos muy difíciles, moviéndonos de manera coral y no persiguiendo marcas.»',
-        '«La parte que sí me ha gustado ha sido la reacción, la fe y la confianza; hemos sido eficaces gracias a la lucha, a los aciertos y al último gran chicharrazos de Isra.»',
-        '«Todos los partidos van a ser así, con pocas diferencias, muy disputados y competidos hasta el último minuto; difícilmente vamos a tener partidos cómodos.»',
-      ],
-      keyTakeaways: [
-        'Mantener el orden coral en bloque bajo tras encajar gol, evitando perseguir marcas individuales.',
-        'Fe, lucha y eficacia competitiva para sacar adelante partidos cerrados incluso sin juego vistoso.',
-        'Uso puntual del juego de cinco para intimidar al rival y capacidad para encerrarse bien atrás al final.',
-        'Valorar en próximos encuentros si salir mordiendo desde el inicio o arrancar más ordenados y equilibrados para dosificar piernas y desgaste psicológico.',
-      ],
-    },
-  },
-  'j3-triana-tios': {
-    matchId: 'j3-triana-tios',
-    matchday: 3,
-    recordedAt: '22/11/2026',
-    finalScore: { home: 1, away: 2 },
-    mvpStatus: 'Decidido: José',
-    standingsConsequence: 'LOS TIOS FC suma 9 puntos (3/3 victorias, +4 DG).',
-    automaticConclusion:
-      'Tercer triunfo consecutivo (1-2) en un partido trabajado atrás con recursos limitados pero suficientes, en el que fue clave igualar antes del descanso con gol de Esteban para activar el plan B, con Héctor contundente en el cierre y José decisivo como MVP.',
-    chronicle:
-      'LOS TIOS FC sumó su tercera victoria consecutiva (1-2 frente a DEPORTIVO DE TRIANA, tantos de Javier y Esteban con asistencia de Antonio) en un encuentro desarrollado exactamente como había previsto el míster Antonio Mayo: ante chavales con mucho potencial y movilidad que buscaban el lado débil con facilidad pero todavía por trabajar y propensos a desordenarse, y afrontado por el equipo con recursos limitados pero suficientes. Tras adelantarse el conjunto local —lo que generó inquietud por las limitaciones en las fórmulas de juego para alcanzar la portería contraria—, resultó determinante el gol de Esteban en la primera parte para marcharse al descanso en empate, dosificar los pulmones y poner en marcha el plan B en la reanudación. Aunque el rival logró superar la presión en salida de balón más de lo esperado, el equipo aprovechó sus oportunidades y en la segunda parte estuvo absolutamente serio atrás, sosteniendo el trabajo colectivo y solidario en el repliegue con un partido superserio y supercontundente de Héctor en el cierre, las diez paradas decisivas de José bajo palos (MVP tal como había anticipado el entrenador) y una gran versatilidad posicional con Antonio y Esteban actuando en tres posiciones y Rafa tanto de ala como de pívot.',
-    tacticalNotes: [
-      'Plan de partido cumplido: trabajarlo mucho atrás con recursos limitados pero suficientes ante un rival con movilidad que buscaba el lado débil con facilidad.',
-      'Punto de inflexión: el gol de Esteban en la primera parte permitió llegar en empate al descanso, dosificar pulmones y activar el plan B en la segunda mitad.',
-      'Segunda parte absolutamente seria atrás: trabajo colectivo y solidario en la vuelta atrás, partido superserio y contundente de Héctor en el cierre y recital de José (MVP con 10 paradas).',
-      'Versatilidad posicional en pista: Antonio jugó en tres posiciones, Esteban en tres posiciones y Rafa se desempeñó tanto de ala como de pívot.',
-    ],
-    misterBoard: {
-      coach: 'Antonio Mayo',
-      headline:
-        '«Tenía claro que hoy era el partido de trabajarlo mucho atrás, de que Jose nos sacara de los apuros y fuera el MVP, y así ha sido»',
-      quotes: [
-        '«Fue clave el gol de Esteban en la primera parte para irnos en empate, dosificar los pulmones y poner en marcha el plan B en la segunda parte.»',
-        '«En la segunda parte hemos estado absolutamente serios atrás y, en las que se nos han podido ir, ahí Jose ha resuelto.»',
-        '«Destaco el trabajo colectivo y solidario en la vuelta atrás para resistir sus ataques, y a Héctor, que ha hecho un partido superserio y supercontundente en el cierre.»',
-        '«Hemos sido muy versátiles en muchas posiciones: Antonio ha jugado en tres posiciones, Esteban igual, y Rafa tanto de ala como de pívot.»',
-      ],
-      keyTakeaways: [
-        'Trabajo colectivo y solidario en el repliegue para frenar a un rival con mucha movilidad que buscaba el lado débil.',
-        'Solidez defensiva en la segunda mitad liderada por Héctor en el cierre y recital de José bajo palos (MVP con 10 paradas).',
-        'Gestión de tiempos y plan B tras igualar antes del descanso con el tanto de Esteban.',
-        'Polivalencia de la plantilla para adaptarse a múltiples demarcaciones (Antonio, Esteban y Rafa) ante recursos limitados.',
-      ],
-    },
-  },
-  'j4-tios-orden': {
-    matchId: 'j4-tios-orden',
-    matchday: 4,
-    recordedAt: '29/11/2026',
-    finalScore: { home: 2, away: 2 },
-    mvpStatus: 'Decidido: Isra',
-    standingsConsequence: 'LOS TIOS FC mantiene el invicto y alcanza 10 puntos (3V, 1E, 0D, +4 DG).',
-    automaticConclusion:
-      'Buen empate (2-2) ante un rival directo de la zona alta (3º clasificado) pese a acudir con siete jugadores y dos relevos y con Esteban y Antonio mermados, sostenido en un gran orden defensivo, Héctor infranqueable, Javi muy sacrificado y dos jugadas individuales de Isra.',
-    chronicle:
-      'Valioso empate (2-2 frente a LA ORDEN F. S., terceros en la clasificación) que mantiene invicto a LOS TIOS FC en un encuentro condicionado por las mermas en las convocatorias de ambos conjuntos. Como explicó el entrenador Antonio Mayo, el equipo acudió con solo siete jugadores —únicamente dos relevos— y con dos piezas importantes limitadas en su despliegue físico: Esteban, que evitó forzar tras un problema en el cuádriceps el día anterior, y Antonio, que arrastraba molestias en el tobillo durante toda la semana. En el plano ofensivo faltó fluidez, asociación y movimiento atacando los espacios libres al no contar con más jugadores especialistas en el manejo del balón, por lo que Isra —sin socios con quienes asociarse— resolvió el ataque firmando los dos tantos en sendas jugadas individuales. En cambio, a nivel defensivo el bloque firmó un partido muy ordenado y solidario en el que los dos goles encajados respondieron más a la mala suerte que a aciertos del rival, sobresaliendo de nuevo Héctor —infranqueable en el cuerpo a cuerpo y en gestiones de velocidad— y el enorme sacrificio táctico y coordinación de Javi, sumando un punto clave en una jornada en la que pinchó el otro colíder ante un colista.',
-    tacticalNotes: [
-      'Gestión de convocatoria corta y mermas físicas: siete jugadores (dos relevos), con Esteban tocado del cuádriceps y Antonio con molestias en el tobillo toda la semana.',
-      'Falta de fluidez y asociación en ataque por ausencia de más jugadores con manejo de balón y poco movimiento hacia los espacios libres; Isra generó y marcó los dos goles en jugadas individuales.',
-      'Muy buen partido defensivo, ordenado y solidario (los dos goles rivales llegaron más por mala suerte que por acierto contrario).',
-      'Actuaciones defensivas destacadas de Héctor (infranqueable en el cuerpo a cuerpo y en velocidad) y de Javi (muy sacrificado y coordinado sin balón).',
-      'Lectura competitiva de Antonio Mayo: salvar puntos ante equipos de detrás y en duelos directos tras el pinchazo del otro colíder con un colista.',
-    ],
-    misterBoard: {
-      coach: 'Antonio Mayo',
-      headline:
-        '«Obtenemos un buen resultado teniendo en cuenta los recursos que teníamos; en defensa hemos estado muy ordenados y muy solidarios»',
-      quotes: [
-        '«En ataque no hemos estado nada acertados ni fluidos: ha faltado movimiento y asociación, e Isra no ha tenido más que la posibilidad de hacer alguna jugada individual, y así han sido los dos goles.»',
-        '«Hemos acudido con siete, con solo dos relevos, y con Esteban mermado del cuádriceps y Antonio con molestias en el tobillo toda la semana.»',
-        '«Destaco de nuevo mucho a Héctor: hoy en día es infranqueable, combate bien en el cuerpo a cuerpo y en velocidad; y Javi ha estado muy sacrificado y coordinado.»',
-        '«Es muy importante seguir salvando los partidos ante los de atrás para que en los enfrentamientos directos los tres de arriba no sean tan decisivos.»',
-      ],
-      keyTakeaways: [
-        'Resiliencia con convocatoria corta (7 jugadores, 2 relevos) y con Esteban y Antonio mermados físicamente.',
-        'Rigor defensivo y solidaridad colectiva: Héctor infranqueable atrás y gran sacrificio táctico de Javi.',
-        'Pegada individual de Isra (doblete) para sostener al equipo en un día sin fluidez asociativa ni ruptura a los espacios.',
-        'Valor del empate ante un rival directo de la zona alta (3º clasificado) en una liga donde todos se dejan puntos ante equipos de abajo.',
-      ],
-    },
-  },
-  'j5-bdp-tios': {
-    matchId: 'j5-bdp-tios',
-    matchday: 5,
-    recordedAt: '15/12/2026',
-    finalScore: { home: 4, away: 0 },
-    mvpStatus: 'Decidido: Isra',
-    standingsConsequence:
-      'Primera derrota de la temporada (4-0); LOS TIOS FC se mantiene con 10 puntos (3V, 1E, 1D, 0 DG).',
-    automaticConclusion:
-      'Primera derrota del curso (4-0) ante BDP POST PARTIDO en un encuentro marcado por el estreno del sistema en caja (dejando atrás el rombo en bloque bajo), la falta de ritmo y autocrítica tanto en pista como en el banquillo, además de la polémica arbitral con la expulsión por doble amarilla de Esteban.',
-    chronicle:
-      'Derrota por 4-0 de LOS TIOS FC ante BDP POST PARTIDO en la Jornada 5, en un partido donde el equipo acusó la falta de ritmo y no logró desplegar su juego habitual ni desde la pista ni desde el banquillo. El encuentro estuvo marcado en el plano táctico por el estreno por primera vez del sistema en caja —abandonando el habitual rombo defendiendo en bloque bajo—, una disposición en la que los dos jugadores más adelantados asumen la presión arriba pero son también los mismos dos que quedan atrás cuando el rival ataca en posicional. El choque dejó además malestar en el vestuario por una actuación arbitral muy cuestionada, especialmente por la expulsión por doble amarilla de Esteban (junto a la amonestación vista por Isra), aunque dentro del propio grupo se asumió con autocrítica que el resultado fue merecido por el rendimiento ofrecido. En esta ocasión no hubo audio postpartido del entrenador Antonio Mayo, pero el míster envió mensajes de ánimo y autocrítica constructiva al grupo asumiendo el cambio de sistema como causa principal y llamando a aprender juntos para seguir creciendo.',
-    tacticalNotes: [
-      'Cambio de sistema (de rombo a caja): por primera vez se dejó el rombo defendiendo en bloque bajo para jugar en caja, donde los dos de arriba presionan y son también los mismos dos que quedan atrás cuando toca defender el ataque posicional rival.',
-      'Autocrítica del vestuario y ritmo de partido: el equipo coincidió en que faltó ritmo y en que el resultado fue merecido por no haber jugado como se debía tanto en el campo como en el banquillo.',
-      'Incidencias arbitrales: el grupo señaló un arbitraje malo y cuestionó especialmente la expulsión por doble amarilla de Esteban, en un partido en el que Isra también vio amarilla.',
-    ],
-    misterBoard: {
-      coach: 'Antonio Mayo',
-      sourceNote: 'Mensajes escritos del míster (sin audio en esta jornada)',
-      headline:
-        '«Chavales, cabeza arriba, aprendemos y seguimos; a veces el deporte es así de injusto y tenemos que saber convivir con ello, esto es parte de nuestro proceso de crecimiento gracias a lo cual estamos aquí»',
-      quotes: [
-        '«Chavales, cabeza arriba, aprendemos y seguimos, a veces el deporte es así de injusto y tenemos que saber convivir con ello, esto es parte de nuestro proceso de crecimiento gracias a lo cual estamos aquí.»',
-        '«Admito que se debe a una causa: el cambio de sistema.»',
-        '«Sí, señores, sí... aprendamos todos para seguir creciendo como equipo.»',
-      ],
-      keyTakeaways: [
-        'Autocrítica del míster sobre el dibujo táctico: Antonio Mayo asumió que el tropiezo responde al cambio de sistema aplicado por primera vez (pasar del rombo en bloque bajo a jugar en caja, con los dos puntas presionando y siendo los mismos dos que quedan atrás en defensa posicional).',
-        'Lectura colectiva del vestuario: el grupo reconoció falta de ritmo y que el marcador fue merecido al no haber rendido como tocaba tanto en la pista como en el banquillo, señalando además un mal arbitraje y cuestionando la roja a Esteban.',
-        'Mensaje de calma y crecimiento: mantener la cabeza arriba y convertir la derrota en aprendizaje común dentro del proceso de evolución del equipo.',
-      ],
-    },
-  },
   'j6-batmovil-tios': {
     matchId: 'j6-batmovil-tios',
     matchday: 6,
-    recordedAt: '20/12/2026',
-    finalScore: { home: 5, away: 2 },
-    mvpStatus: 'Pendiente de decidir',
-    standingsConsequence:
-      'Derrota por 5-2 en la Jornada 6; LOS TIOS FC se mantiene con 10 puntos.',
-    automaticConclusion:
-      'Derrota por 5-2 ante BATMÓVIL F.C. con tantos de Javier y Mario y asistencia de Antonio. MVP pendiente de decisión.',
-    chronicle:
-      'LOS TIOS FC cayó por 5-2 en su visita a BATMÓVIL F.C. en la Jornada 6. Los goles de LOS TIOS FC fueron obra de Javier y Mario, con una asistencia de Antonio. El premio MVP y el análisis postpartido del míster quedan pendientes de confirmación.',
-    tacticalNotes: [
-      'Goles de LOS TIOS FC: Javier (1) y Mario (1).',
-      'Asistencia de LOS TIOS FC: Antonio (1).',
-      'MVP del encuentro: pendiente de decidir.',
-    ],
+    generatedAt: '18/12/2026',
+    status: 'PREPARTIDO',
+    rivalId: 't6',
+    rivalName: 'BATMÓVIL F.C.',
+    rivalPosBefore: 6,
+    rivalPtsBefore: 6,
+    ourPosBefore: 3,
+    ourPtsBefore: 10,
+    sampleNotice: 'Informe previo basado en scouting cruzado (míster de LA ORDEN F. S.) y lectura de Antonio Mayo.',
+    probabilities: { win: 52, draw: 21, loss: 27 },
+    expectedGoals: { home: 2.4, away: 3.1 },
+    keyContext: 'Rival nuevo sin referencia en redes sociales. El scouting externo señaló huecos defensivos al abrirse, un pívot muy corpulento que aguanta de espaldas y pega fuerte, y posible rotación de jugador de campo en portería. Antonio Mayo insistió en no dar el partido por hecho y vigilar limitaciones propias y ajustes en la segunda mitad.',
   },
 };
 
-// Apuntes de scouting cruzado opcionales por matchId (solo se renderizan si existen para ese partido)
+// Scouting cruzado puntual (estrictamente condicional por matchId)
 const scoutingNotesData = {
   'j6-batmovil-tios': {
     badge: 'Informe cruzado puntual · J6',
@@ -570,20 +384,17 @@ const scoutingNotesData = {
         },
         {
           title: 'Defensa',
-          detail:
-            'Dejan muchos huecos al abrirse; "defender no saben defender" (referencia del 10-1 de La Orden).',
+          detail: 'Dejan muchos huecos al abrirse; "defender no saben defender" (referencia del 10-1 de La Orden).',
           tag: 'Referencia externa',
         },
         {
           title: 'Pívot',
-          detail:
-            'Muy grande, aguanta muy bien la pelota y le pega fuerte, aunque limitado técnicamente.',
+          detail: 'Muy grande, aguanta muy bien la pelota y le pega fuerte, aunque limitado técnicamente.',
           tag: 'Referencia externa',
         },
         {
           title: 'Portería',
-          detail:
-            'Posible ausencia de portero fijo; suele colocarse un jugador de campo.',
+          detail: 'Posible ausencia de portero fijo; suele colocarse un jugador de campo.',
           tag: 'Hipótesis por confirmar',
         },
       ],
@@ -593,7 +404,8 @@ const scoutingNotesData = {
     misterNote: {
       author: 'Antonio Mayo',
       label: 'Ratificación Míster (Antonio Mayo)',
-      text: 'Me ratifica el perfil de equipo nuevo, de reciente constitución y sin referencia en redes sociales. Lo tienen todo por hacer; lo que vayan ajustando será, si acaso, para la segunda mitad. Tenemos que tener claras nuestras limitaciones para mañana y nuestros puntos fuertes.',
+      text:
+        'Me ratifica el perfil de equipo nuevo, de reciente constitución y sin referencia en redes sociales. Lo tienen todo por hacer; lo que vayan ajustando será, si acaso, para la segunda mitad. Tenemos que tener claras nuestras limitaciones para mañana y nuestros puntos fuertes.',
     },
     actionPlan: [
       {
@@ -618,6 +430,58 @@ const scoutingNotesData = {
         ],
       },
     ],
+  },
+};
+
+// Informes POSTPARTIDO archivados por matchId estable
+const postMatchReportsData = {
+  'j1-iss-tios': {
+    matchId: 'j1-iss-tios',
+    recordedAt: '07/11/2026',
+    finalScore: { home: 0, away: 2 },
+    mvpStatus: 'MVP: Isra',
+    automaticConclusion: 'Estreno liguero sólido de LOS TIOS FC con victoria 0-2 a domicilio y portería a cero.',
+    standingsConsequence: 'Primeros 3 puntos de la temporada en Tiro de Línea.',
+  },
+  'j2-tios-goat': {
+    matchId: 'j2-tios-goat',
+    recordedAt: '15/11/2026',
+    finalScore: { home: 3, away: 2 },
+    mvpStatus: 'MVP: Esteban',
+    automaticConclusion: 'Victoria trabajada por 3-2 ante GOAT F.C. con gol, asistencia y MVP de Esteban.',
+    standingsConsequence: '6 puntos de 6 posibles en el arranque de competición.',
+  },
+  'j3-triana-tios': {
+    matchId: 'j3-triana-tios',
+    recordedAt: '22/11/2026',
+    finalScore: { home: 1, away: 2 },
+    mvpStatus: 'MVP: José',
+    automaticConclusion: 'Triunfo 1-2 frente a Deportivo de Triana sostenido por las 10 paradas de José.',
+    standingsConsequence: 'Pleno de victorias (9 pts) antes del duelo directo ante La Orden.',
+  },
+  'j4-tios-orden': {
+    matchId: 'j4-tios-orden',
+    recordedAt: '29/11/2026',
+    finalScore: { home: 2, away: 2 },
+    mvpStatus: 'MVP: Isra',
+    automaticConclusion: 'Empate 2-2 muy competido ante La Orden F. S. con doblete de Isra.',
+    standingsConsequence: 'LOS TIOS FC se mantiene invicto tras 4 jornadas (10 pts).',
+  },
+  'j5-bdp-tios': {
+    matchId: 'j5-bdp-tios',
+    recordedAt: '14/12/2026',
+    finalScore: { home: 4, away: 0 },
+    mvpStatus: 'MVP: Isra',
+    automaticConclusion: 'Primera derrota liguera (4-0) ante BDP Post Partido en un encuentro marcado por la expulsión por doble amarilla de Esteban.',
+    standingsConsequence: 'El equipo se queda con 10 puntos tras la Jornada 5.',
+  },
+  'j6-batmovil-tios': {
+    matchId: 'j6-batmovil-tios',
+    recordedAt: '20/12/2026',
+    finalScore: { home: 5, away: 2 },
+    mvpStatus: 'Pendiente de decidir',
+    automaticConclusion: 'Derrota por 5-2 en la visita a BATMÓVIL F.C. Goles de Javier y Mario, asistencia de Antonio y amarilla para Rafa.',
+    standingsConsequence: 'Tras la Jornada 6, LOS TIOS FC se mantiene con 10 puntos en la clasificación.',
   },
 };
 
@@ -2656,73 +2520,99 @@ export default function App() {
                   <h4 className="text-base font-bold text-white">
                     Auditoría Prepartido vs Resultado Real
                   </h4>
-                  {activePostMatchAnalysis.preReport ? (
+                  {activePostMatchAnalysis.preReport || scoutingNotesData[activePostMatchAnalysis.matchObj.id] ? (
                     <div className="space-y-3 text-xs">
-                      <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1.5">
-                        <span className="text-[10px] font-bold uppercase text-zinc-500 block">
-                          Probabilidades estimadas antes del partido
-                        </span>
-                        <div className="grid grid-cols-3 gap-2 text-center pt-1">
-                          <div className="bg-zinc-900 rounded-lg p-2">
-                            <span className="text-[10px] text-zinc-400 block">Victoria</span>
-                            <span className="text-sm font-black text-emerald-400">
-                              {activePostMatchAnalysis.preReport.probabilities.win}%
+                      {activePostMatchAnalysis.preReport && (
+                        <>
+                          <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1.5">
+                            <span className="text-[10px] font-bold uppercase text-zinc-500 block">
+                              Probabilidades estimadas antes del partido
                             </span>
+                            <div className="grid grid-cols-3 gap-2 text-center pt-1">
+                              <div className="bg-zinc-900 rounded-lg p-2">
+                                <span className="text-[10px] text-zinc-400 block">Victoria</span>
+                                <span className="text-sm font-black text-emerald-400">
+                                  {activePostMatchAnalysis.preReport.probabilities.win}%
+                                </span>
+                              </div>
+                              <div className="bg-zinc-900 rounded-lg p-2">
+                                <span className="text-[10px] text-zinc-400 block">Empate</span>
+                                <span className="text-sm font-black text-zinc-200">
+                                  {activePostMatchAnalysis.preReport.probabilities.draw}%
+                                </span>
+                              </div>
+                              <div className="bg-zinc-900 rounded-lg p-2">
+                                <span className="text-[10px] text-zinc-400 block">Derrota</span>
+                                <span className="text-sm font-black text-red-400">
+                                  {activePostMatchAnalysis.preReport.probabilities.loss}%
+                                </span>
+                              </div>
+                            </div>
                           </div>
-                          <div className="bg-zinc-900 rounded-lg p-2">
-                            <span className="text-[10px] text-zinc-400 block">Empate</span>
-                            <span className="text-sm font-black text-zinc-200">
-                              {activePostMatchAnalysis.preReport.probabilities.draw}%
-                            </span>
-                          </div>
-                          <div className="bg-zinc-900 rounded-lg p-2">
-                            <span className="text-[10px] text-zinc-400 block">Derrota</span>
-                            <span className="text-sm font-black text-red-400">
-                              {activePostMatchAnalysis.preReport.probabilities.loss}%
-                            </span>
-                          </div>
-                        </div>
-                      </div>
 
-                      <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
-                        <span className="text-[10px] font-bold uppercase text-zinc-500 block">
-                          Goles esperados (xG) vs Marcador oficial
-                        </span>
-                        <div className="flex items-center justify-between text-zinc-300">
-                          <span>xG Previsto (Local - Visitante):</span>
-                          <strong className="text-white">
-                            {activePostMatchAnalysis.preReport.expectedGoals.home} -{' '}
-                            {activePostMatchAnalysis.preReport.expectedGoals.away}
-                          </strong>
-                        </div>
-                        <div className="flex items-center justify-between text-zinc-300">
-                          <span>Marcador Real (Local - Visitante):</span>
-                          <strong className="text-emerald-400">
-                            {activePostMatchAnalysis.matchObj.homeGoals} -{' '}
-                            {activePostMatchAnalysis.matchObj.awayGoals}
-                          </strong>
-                        </div>
-                        <div className="flex items-center justify-between text-zinc-300 pt-1 border-t border-zinc-800/80">
-                          <span>Goles totales combinados:</span>
-                          <strong className="text-white">
-                            {activePostMatchAnalysis.matchObj.homeGoals +
-                              activePostMatchAnalysis.matchObj.awayGoals}{' '}
-                            reales vs{' '}
-                            {(
-                              activePostMatchAnalysis.preReport.expectedGoals.home +
-                              activePostMatchAnalysis.preReport.expectedGoals.away
-                            ).toFixed(1)}{' '}
-                            xG
-                          </strong>
-                        </div>
-                      </div>
+                          <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
+                            <span className="text-[10px] font-bold uppercase text-zinc-500 block">
+                              Goles esperados (xG) vs Marcador oficial
+                            </span>
+                            <div className="flex items-center justify-between text-zinc-300">
+                              <span>xG Previsto (Local - Visitante):</span>
+                              <strong className="text-white">
+                                {activePostMatchAnalysis.preReport.expectedGoals.home} -{' '}
+                                {activePostMatchAnalysis.preReport.expectedGoals.away}
+                              </strong>
+                            </div>
+                            <div className="flex items-center justify-between text-zinc-300">
+                              <span>Marcador Real (Local - Visitante):</span>
+                              <strong className="text-emerald-400">
+                                {activePostMatchAnalysis.matchObj.homeGoals} -{' '}
+                                {activePostMatchAnalysis.matchObj.awayGoals}
+                              </strong>
+                            </div>
+                            <div className="flex items-center justify-between text-zinc-300 pt-1 border-t border-zinc-800/80">
+                              <span>Goles totales combinados:</span>
+                              <strong className="text-white">
+                                {activePostMatchAnalysis.matchObj.homeGoals +
+                                  activePostMatchAnalysis.matchObj.awayGoals}{' '}
+                                reales vs{' '}
+                                {(
+                                  activePostMatchAnalysis.preReport.expectedGoals.home +
+                                  activePostMatchAnalysis.preReport.expectedGoals.away
+                                ).toFixed(1)}{' '}
+                                xG
+                              </strong>
+                            </div>
+                          </div>
 
-                      <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-zinc-400">
-                        <span className="text-[10px] font-bold uppercase text-zinc-500 block mb-1">
-                          Contexto previo archivado ({activePostMatchAnalysis.preReport.generatedAt})
-                        </span>
-                        <p>{activePostMatchAnalysis.preReport.keyContext}</p>
-                      </div>
+                          <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-zinc-400">
+                            <span className="text-[10px] font-bold uppercase text-zinc-500 block mb-1">
+                              Contexto previo archivado ({activePostMatchAnalysis.preReport.generatedAt})
+                            </span>
+                            <p>{activePostMatchAnalysis.preReport.keyContext}</p>
+                          </div>
+                        </>
+                      )}
+
+                      {scoutingNotesData[activePostMatchAnalysis.matchObj.id] && (
+                        <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 space-y-2.5">
+                          <span className="text-[10px] font-black uppercase text-amber-400 block">
+                            Contraste Scouting Previo vs Realidad (J{activePostMatchAnalysis.matchObj.matchday})
+                          </span>
+                          <div className="space-y-1.5 text-zinc-200 leading-relaxed">
+                            <p>
+                              <strong className="text-amber-300">Lo previsto ({scoutingNotesData[activePostMatchAnalysis.matchObj.id].externalSource.origin}):</strong>{' '}
+                              huecos defensivos al abrirse, pívot grande que aguanta de espaldas y pega fuerte, y posible duda en portería.
+                            </p>
+                            <p>
+                              <strong className="text-emerald-300">Aviso de Antonio Mayo:</strong>{' '}
+                              no dar el partido por hecho por el scouting externo y tener claras nuestras limitaciones y ajustes en la segunda mitad.
+                            </p>
+                            <p className="pt-1 border-t border-amber-500/20">
+                              <strong className="text-white">Realidad en pista:</strong>{' '}
+                              derrota por <strong>5 - 2</strong> (goles de <strong>Javier</strong> y <strong>Mario</strong>, asistencia de <strong>Antonio</strong>, amarilla para <strong>Rafa</strong>; MVP pendiente de decidir).
+                            </p>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <p className="text-xs text-zinc-500">
