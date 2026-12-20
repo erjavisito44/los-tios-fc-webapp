@@ -50,9 +50,10 @@ const settingsData = {
 
 // Publicaciones oficiales de Instagram para la pestaña Social (de más reciente a más antigua)
 const instagramLatestPost =
-  'https://www.instagram.com/p/Dg7_bqlNw2x/?utm_source=ig_embed&utm_campaign=loading';
+  'https://www.instagram.com/p/DhJWS6ktyUE/?dmpr=MzZmZnQzeTd5ZnVx';
 
 const instagramGalleryPosts = [
+  'https://www.instagram.com/p/Dg7_bqlNw2x/?utm_source=ig_embed&utm_campaign=loading',
   'https://www.instagram.com/p/DgVMsX7oWBX/?utm_source=ig_embed&utm_campaign=loading',
   'https://www.instagram.com/p/DgTM28DtucZ/?utm_source=ig_embed&utm_campaign=loading',
   'https://www.instagram.com/reel/DgFNaLzN_dg/?utm_source=ig_embed&utm_campaign=loading',
@@ -71,9 +72,33 @@ const teamsData = [
   { id: 't4', name: 'BDP POST PARTIDO', shortName: 'BDP', isOurs: false, pnp: 0 },
   { id: 't5', name: 'GOAT F.C.', shortName: 'GOAT', isOurs: false, pnp: 0 },
   { id: 't6', name: 'BATMÓVIL F.C.', shortName: 'BATMÓVIL', isOurs: false, pnp: 0 },
-  { id: 't7', name: 'DEPORTIVO DE TRIANA', shortName: 'DEP. TRIANA', isOurs: false, pnp: 0 },
+  { id: 't7', name: 'DEPORTIVO DE TRIANA', shortName: 'TRIANA', isOurs: false, pnp: 0 },
   { id: 't8', name: 'ISS PRO 2027', shortName: 'ISS PRO', isOurs: false, pnp: 0 },
 ];
+
+// Enlaces oficiales de Instagram por equipo
+const teamInstagramLinks = {
+  t1: {
+    handle: '@los_tios_fc',
+    url: 'https://www.instagram.com/los_tios_fc?avpt=eWdjcHh3ZHppampu',
+  },
+  t2: {
+    handle: '@labalompedica',
+    url: 'https://www.instagram.com/labalompedica?bqrl=MWsxanA5ZHh1amw0cQ==',
+  },
+  t3: {
+    handle: '@laordenfs',
+    url: 'https://www.instagram.com/laordenfs?fqnt=MW5rZmJkdW8yNjdydg==',
+  },
+  t5: {
+    handle: '@goatfs_',
+    url: 'https://www.instagram.com/goatfs_?fqnt=Nmh1aWphMTF3MWt3',
+  },
+  t7: {
+    handle: '@deportivo.triana',
+    url: 'https://www.instagram.com/deportivo.triana?gwpx=MXFwMndmbDMzNjYzbA==',
+  },
+};
 
 // 14 jornadas reales (J1-J4 con resultados disputados, J5-J14 calendario oficial)
 const matchesData = [
@@ -109,9 +134,9 @@ const matchesData = [
 
   // Jornada 6
   { id: 'j6-batmovil-tios', matchday: 6, date: '20/12/2026', time: '10:00', homeId: 't6', awayId: 't1', homeGoals: null, awayGoals: null, played: false, venue: 'CD. TIRO DE LINEA PABELLON-C/ LORA DEL RIO, S/N', obs: 'DOMINGO' },
-  { id: 'j6-iss-orden', matchday: 6, date: '19/12/2026', time: '18:00', homeId: 't8', awayId: 't3', homeGoals: null, awayGoals: null, played: false, venue: 'CD. TIRO DE LINEA PABELLON-C/ LORA DEL RIO, S/N', obs: 'SABADO' },
-  { id: 'j6-goat-triana', matchday: 6, date: '20/12/2026', time: '12:00', homeId: 't5', awayId: 't7', homeGoals: null, awayGoals: null, played: false, venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
-  { id: 'j6-balompedica-bdp', matchday: 6, date: '17/12/2026', time: '21:00', homeId: 't2', awayId: 't4', homeGoals: null, awayGoals: null, played: false, venue: 'CD. VEGA DE TRIANA FS PISTA-3-CARRETERA MURO DEFENSA S/N', obs: 'CC 4' },
+  { id: 'j6-iss-orden', matchday: 6, date: '19/12/2026', time: '18:00', homeId: 't8', awayId: 't3', homeGoals: 3, awayGoals: 5, played: true, venue: 'CD. TIRO DE LINEA PABELLON-C/ LORA DEL RIO, S/N', obs: 'SABADO' },
+  { id: 'j6-goat-triana', matchday: 6, date: 'Sin fecha', time: '', homeId: 't5', awayId: 't7', homeGoals: null, awayGoals: null, played: false, postponed: true, postponedReason: 'Aplazado (lluvia) · Sin fecha', venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'APLAZADO' },
+  { id: 'j6-balompedica-bdp', matchday: 6, date: '17/12/2026', time: '21:00', homeId: 't2', awayId: 't4', homeGoals: 4, awayGoals: 2, played: true, venue: 'CD. VEGA DE TRIANA FS PISTA-3-CARRETERA MURO DEFENSA S/N', obs: 'JUEVES' },
 
   // Jornada 7
   { id: 'j7-bdp-iss', matchday: 7, date: '11/01/2027', time: '21:30', homeId: 't4', awayId: 't8', homeGoals: null, awayGoals: null, played: false, venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'LUNES' },
@@ -3753,7 +3778,9 @@ export default function App() {
                             <div className="flex items-center justify-between text-[11px] text-zinc-400 mb-2.5 gap-2">
                               <span className="font-semibold text-zinc-300">
                                 {onlyOurMatches ? `J${m.matchday} · ` : ''}
-                                {m.obs} {m.date} · {m.time}
+                                {m.postponed
+                                  ? 'Aplazado (lluvia) · Sin fecha'
+                                  : `${m.obs} ${m.date} · ${m.time}`}
                               </span>
                               <div className="flex items-center gap-1.5 shrink-0">
                                 {isOurMatch && (
@@ -3761,8 +3788,18 @@ export default function App() {
                                     {hasStats ? 'Ver ficha ↗' : 'Pendiente'}
                                   </span>
                                 )}
-                                <span className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[10px] font-bold text-zinc-400">
-                                  {m.played ? 'Definitivo' : 'Programado'}
+                                <span
+                                  className={`px-2 py-0.5 rounded border text-[10px] font-bold ${
+                                    m.postponed
+                                      ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+                                      : 'bg-zinc-900 border-zinc-800 text-zinc-400'
+                                  }`}
+                                >
+                                  {m.played
+                                    ? 'Definitivo'
+                                    : m.postponed
+                                    ? 'Aplazado (lluvia) · Sin fecha'
+                                    : 'Programado'}
                                 </span>
                               </div>
                             </div>
@@ -3780,10 +3817,12 @@ export default function App() {
                                 className={`px-3 py-1 rounded-lg border font-black text-sm min-w-[70px] text-center ${
                                   m.played
                                     ? 'bg-zinc-900 border-zinc-700 text-white'
+                                    : m.postponed
+                                    ? 'bg-amber-500/10 border-amber-500/30 text-amber-300 text-xs'
                                     : 'bg-zinc-950 border-zinc-800 text-zinc-500'
                                 }`}
                               >
-                                {m.played ? `${m.homeGoals} - ${m.awayGoals}` : 'VS'}
+                                {m.played ? `${m.homeGoals} - ${m.awayGoals}` : m.postponed ? 'APL.' : 'VS'}
                               </div>
 
                               <span
@@ -3864,6 +3903,18 @@ export default function App() {
                                 <div className="flex items-center gap-2.5">
                                   {team.isOurs && <LosTiosCrest className="w-6 h-6" />}
                                   <span>{team.name}</span>
+                                  {teamInstagramLinks[team.id] && (
+                                    <a
+                                      href={teamInstagramLinks[team.id].url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      onClick={(e) => e.stopPropagation()}
+                                      title={`Instagram ${teamInstagramLinks[team.id].handle}`}
+                                      className="inline-flex items-center justify-center p-1 rounded-md bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700/80 hover:border-pink-500/50 text-pink-400 transition-colors"
+                                    >
+                                      <Instagram className="w-3 h-3" />
+                                    </a>
+                                  )}
                                   <span className="text-[10px] text-zinc-500 font-semibold">↗</span>
                                 </div>
                               </td>
@@ -4937,6 +4988,18 @@ export default function App() {
                   <p className="text-xs text-zinc-400">
                     Efectividad de puntos: {selectedTeamModalData.pointsPct}% ({selectedTeamModalData.standing.puntos} de {selectedTeamModalData.standing.pj * 3} posibles)
                   </p>
+                  {teamInstagramLinks[selectedTeamModalData.standing.id] && (
+                    <a
+                      href={teamInstagramLinks[selectedTeamModalData.standing.id].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-pink-500/50 text-xs font-bold text-zinc-200 hover:text-white transition-all"
+                    >
+                      <Instagram className="w-3.5 h-3.5 text-pink-400 shrink-0" />
+                      <span>{teamInstagramLinks[selectedTeamModalData.standing.id].handle}</span>
+                      <ExternalLink className="w-3 h-3 text-zinc-400 shrink-0" />
+                    </a>
+                  )}
                 </div>
               </div>
 
