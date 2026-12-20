@@ -133,7 +133,7 @@ const matchesData = [
   { id: 'j5-bdp-tios', matchday: 5, date: '14/12/2026', time: '21:30', homeId: 't4', awayId: 't1', homeGoals: 4, awayGoals: 0, played: true, venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'LUNES' },
 
   // Jornada 6
-  { id: 'j6-batmovil-tios', matchday: 6, date: '20/12/2026', time: '10:00', homeId: 't6', awayId: 't1', homeGoals: null, awayGoals: null, played: false, venue: 'CD. TIRO DE LINEA PABELLON-C/ LORA DEL RIO, S/N', obs: 'DOMINGO' },
+  { id: 'j6-batmovil-tios', matchday: 6, date: '20/12/2026', time: '10:00', homeId: 't6', awayId: 't1', homeGoals: 5, awayGoals: 2, played: true, venue: 'CD. TIRO DE LINEA PABELLON-C/ LORA DEL RIO, S/N', obs: 'DOMINGO' },
   { id: 'j6-iss-orden', matchday: 6, date: '19/12/2026', time: '18:00', homeId: 't8', awayId: 't3', homeGoals: 3, awayGoals: 5, played: true, venue: 'CD. TIRO DE LINEA PABELLON-C/ LORA DEL RIO, S/N', obs: 'SABADO' },
   { id: 'j6-goat-triana', matchday: 6, date: 'Sin fecha', time: '', homeId: 't5', awayId: 't7', homeGoals: null, awayGoals: null, played: false, postponed: true, postponedReason: 'Aplazado (lluvia) · Sin fecha', venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'APLAZADO' },
   { id: 'j6-balompedica-bdp', matchday: 6, date: '17/12/2026', time: '21:00', homeId: 't2', awayId: 't4', homeGoals: 4, awayGoals: 2, played: true, venue: 'CD. VEGA DE TRIANA FS PISTA-3-CARRETERA MURO DEFENSA S/N', obs: 'JUEVES' },
@@ -189,17 +189,17 @@ const matchesData = [
 
 // 14 jugadores reales con posiciones exactas y estadísticas reales
 const playersData = [
-  { id: 'p1', name: 'José', role: 'Portero', pj: 4, goals: 0, assists: 0, mvp: 1, yellowCards: 0, redCards: 0, conceded: 5 },
+  { id: 'p1', name: 'José', role: 'Portero', pj: 5, goals: 0, assists: 0, mvp: 1, yellowCards: 0, redCards: 0, conceded: 10 },
   { id: 'p2', name: 'Esteban', role: 'Delantero', pj: 5, goals: 2, assists: 2, mvp: 1, yellowCards: 5, redCards: 1, conceded: 0 },
-  { id: 'p3', name: 'Antonio', role: 'Medio', pj: 5, goals: 2, assists: 1, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
-  { id: 'p4', name: 'Isra', role: 'Delantero', pj: 4, goals: 4, assists: 0, mvp: 3, yellowCards: 1, redCards: 0, conceded: 0 },
-  { id: 'p5', name: 'Héctor', role: 'Defensa', pj: 4, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
-  { id: 'p6', name: 'Javier', role: 'Medio', pj: 5, goals: 1, assists: 0, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
+  { id: 'p3', name: 'Antonio', role: 'Medio', pj: 5, goals: 2, assists: 2, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
+  { id: 'p4', name: 'Isra', role: 'Delantero', pj: 5, goals: 4, assists: 0, mvp: 3, yellowCards: 1, redCards: 0, conceded: 0 },
+  { id: 'p5', name: 'Héctor', role: 'Defensa', pj: 5, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
+  { id: 'p6', name: 'Javier', role: 'Medio', pj: 5, goals: 2, assists: 0, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
   { id: 'p7', name: 'Alejandro', role: 'Defensa', pj: 3, goals: 0, assists: 0, mvp: 0, yellowCards: 2, redCards: 0, conceded: 0 },
-  { id: 'p8', name: 'Mario', role: 'Medio', pj: 5, goals: 0, assists: 0, mvp: 0, yellowCards: 2, redCards: 0, conceded: 0 },
+  { id: 'p8', name: 'Mario', role: 'Medio', pj: 5, goals: 1, assists: 0, mvp: 0, yellowCards: 2, redCards: 0, conceded: 0 },
   { id: 'p9', name: 'David', role: 'Defensa', pj: 1, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
   { id: 'p10', name: 'Raúl', role: 'Defensa', pj: 2, goals: 0, assists: 1, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
-  { id: 'p11', name: 'Rafa', role: 'Delantero', pj: 2, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
+  { id: 'p11', name: 'Rafa', role: 'Delantero', pj: 3, goals: 0, assists: 0, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
   { id: 'p12', name: 'Iván', role: 'Portero', pj: 1, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 4 },
   { id: 'p13', name: 'Silva', role: 'Medio', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
   { id: 'p14', name: 'Dani', role: 'Medio', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
@@ -257,6 +257,15 @@ const playerMatchStatsData = {
     { playerId: 'p7', goals: 0, assists: 0, yellow: 0, mvp: false },
     { playerId: 'p11', goals: 0, assists: 0, yellow: 0, mvp: false },
     { playerId: 'p3', goals: 0, assists: 0, yellow: 0, mvp: false },
+  ],
+  'j6-batmovil-tios': [
+    { playerId: 'p6', goals: 1, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p8', goals: 1, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p3', goals: 0, assists: 1, yellow: 0, mvp: false },
+    { playerId: 'p1', goals: 0, assists: 0, yellow: 0, mvp: false, conceded: 5 },
+    { playerId: 'p11', goals: 0, assists: 0, yellow: 1, mvp: false },
+    { playerId: 'p4', goals: 0, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p5', goals: 0, assists: 0, yellow: 0, mvp: false },
   ],
 };
 
@@ -525,6 +534,24 @@ const postMatchReportsData = {
         'Mensaje de calma y crecimiento: mantener la cabeza arriba y convertir la derrota en aprendizaje común dentro del proceso de evolución del equipo.',
       ],
     },
+  },
+  'j6-batmovil-tios': {
+    matchId: 'j6-batmovil-tios',
+    matchday: 6,
+    recordedAt: '20/12/2026',
+    finalScore: { home: 5, away: 2 },
+    mvpStatus: 'Pendiente de decidir',
+    standingsConsequence:
+      'Derrota por 5-2 en la Jornada 6; LOS TIOS FC se mantiene con 10 puntos.',
+    automaticConclusion:
+      'Derrota por 5-2 ante BATMÓVIL F.C. con tantos de Javier y Mario y asistencia de Antonio. MVP pendiente de decisión.',
+    chronicle:
+      'LOS TIOS FC cayó por 5-2 en su visita a BATMÓVIL F.C. en la Jornada 6. Los goles de LOS TIOS FC fueron obra de Javier y Mario, con una asistencia de Antonio. El premio MVP y el análisis postpartido del míster quedan pendientes de confirmación.',
+    tacticalNotes: [
+      'Goles de LOS TIOS FC: Javier (1) y Mario (1).',
+      'Asistencia de LOS TIOS FC: Antonio (1).',
+      'MVP del encuentro: pendiente de decidir.',
+    ],
   },
 };
 
@@ -1017,7 +1044,7 @@ function MatchdayEvolutionChart({
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard' | 'postmatch' | 'dossier' | 'league' | 'squad' | 'social'
-  const [selectedPostMatchId, setSelectedPostMatchId] = useState('j5-bdp-tios');
+  const [selectedPostMatchId, setSelectedPostMatchId] = useState('j6-batmovil-tios');
   const [dossierSection, setDossierSection] = useState('overview'); // 'overview' | 'common' | 'compare' | 'profile' | 'simulator' | 'reports'
   const [leagueSection, setLeagueSection] = useState('fixtures'); // 'fixtures' | 'global'
 
@@ -1798,6 +1825,96 @@ export default function App() {
           ============================================================== */}
           {activeTab === 'dashboard' && (
             <div className="space-y-6">
+              {latestOurPlayedMatch && (
+                <div
+                  onClick={() => setSelectedMatchModal(latestOurPlayedMatch)}
+                  className="bg-[#121215] border border-red-500/40 hover:border-red-500 rounded-2xl p-5 sm:p-6 relative overflow-hidden cursor-pointer transition-colors"
+                >
+                  <div className="absolute -top-16 -right-16 w-60 h-60 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 relative">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-red-600/15 text-red-400 border border-red-500/30">
+                        <ClipboardCheck className="w-3.5 h-3.5" />
+                        Último Resultado · Jornada {latestOurPlayedMatch.matchday}
+                      </span>
+                      <span
+                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border ${
+                          latestOurPlayedMatchMvp
+                            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                            : 'bg-zinc-900 text-amber-300 border-zinc-700'
+                        }`}
+                      >
+                        {latestOurPlayedMatchMvp
+                          ? `★ MVP: ${latestOurPlayedMatchMvp.name}`
+                          : '⏳ MVP: Pendiente de decidir'}
+                      </span>
+                    </div>
+                    <span className="text-xs font-semibold text-zinc-400">
+                      {latestOurPlayedMatch.obs} {latestOurPlayedMatch.date} · {latestOurPlayedMatch.time}
+                    </span>
+                  </div>
+
+                  <div className="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 sm:p-5 relative">
+                    <div className="flex items-center justify-between gap-3 text-center">
+                      <div className="flex-1 flex flex-col items-center gap-2">
+                        {latestOurPlayedMatch.homeId === 't1' ? (
+                          <LosTiosCrest className="w-12 h-12 sm:w-14 sm:h-14" />
+                        ) : (
+                          <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-200 text-xs">
+                            {getTeamPosition(latestOurPlayedMatch.homeId)}º
+                          </div>
+                        )}
+                        <p
+                          className={`text-sm sm:text-base font-black ${
+                            latestOurPlayedMatch.homeId === 't1' ? 'text-red-400' : 'text-white'
+                          }`}
+                        >
+                          {getTeamName(latestOurPlayedMatch.homeId)}
+                        </p>
+                      </div>
+
+                      <div className="px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-700 font-black text-2xl sm:text-3xl text-white">
+                        {latestOurPlayedMatch.homeGoals} - {latestOurPlayedMatch.awayGoals}
+                      </div>
+
+                      <div className="flex-1 flex flex-col items-center gap-2">
+                        {latestOurPlayedMatch.awayId === 't1' ? (
+                          <LosTiosCrest className="w-12 h-12 sm:w-14 sm:h-14" />
+                        ) : (
+                          <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-200 text-xs">
+                            {getTeamPosition(latestOurPlayedMatch.awayId)}º
+                          </div>
+                        )}
+                        <p
+                          className={`text-sm sm:text-base font-black ${
+                            latestOurPlayedMatch.awayId === 't1' ? 'text-red-400' : 'text-white'
+                          }`}
+                        >
+                          {getTeamName(latestOurPlayedMatch.awayId)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 pt-3 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="text-zinc-400">
+                        Goles: <strong className="text-zinc-200">Javier (1), Mario (1)</strong> · Asist.: <strong className="text-zinc-200">Antonio (1)</strong>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedPostMatchId(latestOurPlayedMatch.id);
+                          setActiveTab('postmatch');
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/30 font-bold transition-all cursor-pointer"
+                      >
+                        <span>Ver PostPartido</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 {/* Tarjeta Próximo Partido */}
                 <div className="lg:col-span-7 bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between">
