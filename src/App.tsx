@@ -100,7 +100,7 @@ const teamInstagramLinks = {
   },
 };
 
-// 14 jornadas reales (J1-J4 con resultados disputados, J5-J14 calendario oficial)
+// 14 jornadas reales (J1-J6 con resultados disputados, J7-J14 calendario oficial)
 const matchesData = [
   // Jornada 1
   { id: 'j1-triana-orden', matchday: 1, date: '08/11/2026', time: '12:00', homeId: 't7', awayId: 't3', homeGoals: 2, awayGoals: 3, played: true, venue: 'CD. VEGA DE TRIANA FS PISTA-1-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
@@ -205,7 +205,7 @@ const playersData = [
   { id: 'p14', name: 'Dani', role: 'Medio', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
 ];
 
-// Estadísticas reales por partido (J1, J2, J3, J4, J5 - sin MVP decidido aún en J5)
+// Estadísticas reales por partido (J1, J2, J3, J4, J5, J6)
 const playerMatchStatsData = {
   'j1-iss-tios': [
     { playerId: 'p4', goals: 1, assists: 0, yellow: 0, mvp: true },
@@ -354,22 +354,227 @@ const preMatchReportsData = {
   'j6-batmovil-tios': {
     matchId: 'j6-batmovil-tios',
     matchday: 6,
-    generatedAt: '18/12/2026',
+    generatedAt: '19/12/2026',
     status: 'PREPARTIDO',
     rivalId: 't6',
     rivalName: 'BATMÓVIL F.C.',
-    rivalPosBefore: 6,
+    rivalPosBefore: null,
     rivalPtsBefore: 6,
-    ourPosBefore: 3,
+    ourPosBefore: null,
     ourPtsBefore: 10,
-    sampleNotice: 'Informe previo basado en scouting cruzado (míster de LA ORDEN F. S.) y lectura de Antonio Mayo.',
-    probabilities: { win: 52, draw: 21, loss: 27 },
-    expectedGoals: { home: 2.4, away: 3.1 },
-    keyContext: 'Rival nuevo sin referencia en redes sociales. El scouting externo señaló huecos defensivos al abrirse, un pívot muy corpulento que aguanta de espaldas y pega fuerte, y posible rotación de jugador de campo en portería. Antonio Mayo insistió en no dar el partido por hecho y vigilar limitaciones propias y ajustes en la segunda mitad.',
+    sampleNotice: 'Muestra reducida (6 jornadas disputadas). Estimación orientativa.',
+    probabilities: { win: 50, draw: 24, loss: 26 },
+    expectedGoals: { home: 2.3, away: 4 },
+    keyContext: 'Ritmo actual: 2.00 pts/PJ de LOS TIOS FC frente a 1.20 pts/PJ de BATMÓVIL F.C..',
   },
 };
 
-// Scouting cruzado puntual (estrictamente condicional por matchId)
+// ============================================================================
+// 🔒 SECCIÓN PROTEGIDA: POSTPARTIDO Y AUDIOS DEL MÍSTER (ANTONIO MAYO)
+// No sobrescribir ni vaciar este objeto al hacer cambios en otras secciones.
+// ============================================================================
+const postMatchReportsData = {
+  'j1-iss-tios': {
+    matchId: 'j1-iss-tios',
+    matchday: 1,
+    recordedAt: '08/11/2026',
+    finalScore: { home: 0, away: 2 },
+    mvpStatus: 'Decidido: Isra',
+    standingsConsequence: 'LOS TIOS FC inicia la liga con 3 puntos y 0 tantos encajados.',
+    automaticConclusion:
+      'Victoria justa y muy trabajada en el debut (0-2) ante un rival fuerte y bien organizado en bloque bajo, sostenida en el orden defensivo, los cuatro cambios de jugadores de campo, la elasticidad entre bloque bajo y presión alta, y el disparo desde tres cuartos.',
+    chronicle:
+      'Estreno liguero de LOS TIOS FC en el Pabellón CD Tiro de Línea con triunfo por 0-2 ante ISS PRO 2027 (goles de Isra y Antonio, con asistencia de Esteban). Tal como analizó el entrenador Antonio Mayo tras el encuentro, el partido planteó la complicación de llevar el peso del ataque frente a un rival bien organizado, con gente fuerte y corto de banquillo que defendió en bloque bajo —el escenario que más cuesta al equipo al necesitar mayor consistencia y fluidez en el manejo del balón—. Pese a la falta de acierto puntual y a una gran intervención del guardameta local, el equipo aplicó la consigna de acabar jugada y disparar desde tres cuartos sin pensarlo. Atrás, el bloque trabajó muy organizado y agrupado, concediendo pocos disparos para que José resolviera con soltura sus cuatro intervenciones sin especial dificultad, con el único temor de que pescaran algún balón suelto en los minutos finales sin tiempo para reaccionar. Además, el equipo mostró mucha elasticidad para intercalar en los momentos indicados el bloque bajo con la presión alta —cogiendo muy bien el uno contra uno tras las órdenes desde la banda para impedir al rival dar dos pases, y reorganizándose rápido en bloque bajo cuando superaban tres cuartos— y versatilidad con el balón en juego mediante salidas sobre un costado, aclarados a Isra y balones largos hacia el pívot, quedando el balón parado (falta frontal y córneres resueltos de forma inocente) como principal margen de mejora.',
+    tacticalNotes: [
+      'Acabar jugada y tirar desde tres cuartos sin pensarlo ante defensas cerradas en bloque bajo, donde se necesita más consistencia y fluidez en el manejo del balón.',
+      'Solidez y organización defensiva atrás: bloque muy agrupado concediendo pocos disparos y solvencia de José bajo palos.',
+      'Elasticidad táctica: alternancia medida entre bloque bajo y presión alta con gran ajuste en el uno contra uno para impedir al rival dar dos pases, y rápida reorganización atrás si superaban tres cuartos.',
+      'Versatilidad con el balón en juego: salida sobre un costado, aclarados a Isra y balón largo hacia el pívot, respaldado por cuatro cambios de jugadores de campo.',
+      'Campo de mejora señalado por Antonio Mayo: ser más sofisticados y trabajar jugadas preparadas a balón parado (falta frontal y córneres).',
+    ],
+    misterBoard: {
+      coach: 'Antonio Mayo',
+      headline:
+        '«Si somos fuertes atrás y aprovechamos lo que tengamos alante, podemos ganar todos los partidos o por lo menos disputar el campeonato»',
+      quotes: [
+        '«Trabajamos muy bien, muy bien organizados, muy bien agrupados atrás; concedimos pocos disparos y José lo paró todo con bastante soltura.»',
+        '«Tuvimos mucha elasticidad: supimos en los momentos indicados intercalar el bloque bajo con la presión alta, cogíais muy bien el uno contra uno y para nada conseguían dar dos pases.»',
+        '«Por ponerle un campo de mejora, el balón parado: tuvimos una falta frontal y muchos córneres que resolvimos de una manera muy inocente; tenemos que ser un poquito más sofisticados.»',
+        '«Lo que estamos trabajando con el balón en juego —salida sobre un costado, aclarados a Isra y balón más largo hacia el pívot— lo hemos hecho muy bien y hemos conseguido ser bastante versátiles.»',
+      ],
+      keyTakeaways: [
+        'Acabar jugada y disparar desde tres cuartos sin pensarlo ante rivales cerrados en bloque bajo.',
+        'Elasticidad táctica: alternar presión alta con ajuste rápido al uno contra uno y repliegue ordenado al bloque bajo.',
+        'Solidez defensiva como base y aprovechamiento arriba (juego de pívot y remate de Esteban, acierto de las alas, magia de Isra y disparos de Ale o Raúl).',
+        'Contar con banquillo (cuatro cambios de jugadores de campo) para sostener el ritmo en una liga muy pareja.',
+        'Trabajar jugadas más sofisticadas a balón parado (córneres y faltas frontales).',
+      ],
+    },
+  },
+  'j2-tios-goat': {
+    matchId: 'j2-tios-goat',
+    matchday: 2,
+    recordedAt: '15/11/2026',
+    finalScore: { home: 3, away: 2 },
+    mvpStatus: 'Decidido: Esteban',
+    standingsConsequence: 'LOS TIOS FC alcanza 6 puntos (2/2 victorias).',
+    automaticConclusion:
+      'Victoria muy disputada (3-2) sacada adelante sin un juego vistoso gracias a la reacción, la fe, la lucha, la confianza y el último gran chicharrazo de Isra, aprendiendo a ganar también a base de empuje.',
+    chronicle:
+      'Segunda victoria consecutiva de LOS TIOS FC en la Pista 4 de Vega de Triana (3-2 frente a GOAT F.C., con goles de Esteban, Antonio e Isra, asistencias de Esteban y Raúl, y cuatro paradas de José). Según valoró el entrenador Antonio Mayo, no fue un buen encuentro en cuanto a juego en sí mismo frente a un rival que apenas generó ocasiones y en el que únicamente destacaba por su juego con los pies su dorsal 11 junto a algunos jugadores que sabían moverse. El equipo arrancó bien con presión alta, mordiendo, rebañando balones, generando oportunidades y adelantándose en el marcador, pero el empate visitante al coger al equipo desprevenido o mal cobijado provocó dudas y desconfianza, llevando a jugar muy desordenados y a perseguir marcas individuales en lugar de moverse de forma coral en bloque bajo. Pese a no hacer un partido vistoso, el equipo reaccionó con fe, lucha y confianza: buscó el espacio, mordió arriba, recurrió al juego de cinco —con el que metió miedo al rival más allá del movimiento de balón—, se encerró bien atrás en el tramo final y decidió el duelo por eficacia y por el último gran chicharrazo de Isra.',
+    tacticalNotes: [
+      'Arranque positivo con presión alta mordiendo y rebañando balones, pero pérdida de orden tras el 1-1 al encajar desprevenidos.',
+      'Autocrítica de Antonio Mayo: el equipo está cómodo en bloque bajo cubriendo su zona y moviéndose de manera coral, no persiguiendo marcas individuales.',
+      'Reacción competitiva sin juego vistoso: fe, lucha, confianza, búsqueda del espacio y eficacia culminada con el último gran chicharrazo de Isra.',
+      'Uso del juego de cinco para intimidar al rival y buen cierre defensivo atrás en los minutos finales.',
+      'Reflexión táctica del míster: valorar en futuros partidos si salir mordiendo desde el inicio o arrancar más ordenados y equilibrados para reducir el desgaste físico y psicológico.',
+    ],
+    misterBoard: {
+      coach: 'Antonio Mayo',
+      headline:
+        '«Esta vez nos ha tocado jugar mal y ganar; lo importante es que estamos aprendiendo a ganar o bien jugando o bien a base de empuje»',
+      quotes: [
+        '«No me ha gustado el partido que hemos hecho en cuanto a juego en sí mismo; hemos jugado muy desordenados, sobre todo a raíz del uno a uno.»',
+        '«Donde estamos cómodos es en el bloque bajo y cubriendo bien nuestra zona; ahí somos muy difíciles, moviéndonos de manera coral y no persiguiendo marcas.»',
+        '«La parte que sí me ha gustado ha sido la reacción, la fe y la confianza; hemos sido eficaces gracias a la lucha, a los aciertos y al último gran chicharrazos de Isra.»',
+        '«Todos los partidos van a ser así, con pocas diferencias, muy disputados y competidos hasta el último minuto; difícilmente vamos a tener partidos cómodos.»',
+      ],
+      keyTakeaways: [
+        'Mantener el orden coral en bloque bajo tras encajar gol, evitando perseguir marcas individuales.',
+        'Fe, lucha y eficacia competitiva para sacar adelante partidos cerrados incluso sin juego vistoso.',
+        'Uso puntual del juego de cinco para intimidar al rival y capacidad para encerrarse bien atrás al final.',
+        'Valorar en próximos encuentros si salir mordiendo desde el inicio o arrancar más ordenados y equilibrados para dosificar piernas y desgaste psicológico.',
+      ],
+    },
+  },
+  'j3-triana-tios': {
+    matchId: 'j3-triana-tios',
+    matchday: 3,
+    recordedAt: '22/11/2026',
+    finalScore: { home: 1, away: 2 },
+    mvpStatus: 'Decidido: José',
+    standingsConsequence: 'LOS TIOS FC suma 9 puntos (3/3 victorias, +4 DG).',
+    automaticConclusion:
+      'Tercer triunfo consecutivo (1-2) en un partido trabajado atrás con recursos limitados pero suficientes, en el que fue clave igualar antes del descanso con gol de Esteban para activar el plan B, con Héctor contundente en el cierre y José decisivo como MVP.',
+    chronicle:
+      'LOS TIOS FC sumó su tercera victoria consecutiva (1-2 frente a DEPORTIVO DE TRIANA, tantos de Javier y Esteban con asistencia de Antonio) en un encuentro desarrollado exactamente como había previsto el míster Antonio Mayo: ante chavales con mucho potencial y movilidad que buscaban el lado débil con facilidad pero todavía por trabajar y propensos a desordenarse, y afrontado por el equipo con recursos limitados pero suficientes. Tras adelantarse el conjunto local —lo que generó inquietud por las limitaciones en las fórmulas de juego para alcanzar la portería contraria—, resultó determinante el gol de Esteban en la primera parte para marcharse al descanso en empate, dosificar los pulmones y poner en marcha el plan B en la reanudación. Aunque el rival logró superar la presión en salida de balón más de lo esperado, el equipo aprovechó sus oportunidades y en la segunda parte estuvo absolutamente serio atrás, sosteniendo el trabajo colectivo y solidario en el repliegue con un partido superserio y supercontundente de Héctor en el cierre, las diez paradas decisivas de José bajo palos (MVP tal como había anticipado el entrenador) y una gran versatilidad posicional con Antonio y Esteban actuando en tres posiciones y Rafa tanto de ala como de pívot.',
+    tacticalNotes: [
+      'Plan de partido cumplido: trabajarlo mucho atrás con recursos limitados pero suficientes ante un rival con movilidad que buscaba el lado débil con facilidad.',
+      'Punto de inflexión: el gol de Esteban en la primera parte permitió llegar en empate al descanso, dosificar pulmones y activar el plan B en la segunda mitad.',
+      'Segunda parte absolutamente seria atrás: trabajo colectivo y solidario en la vuelta atrás, partido superserio y contundente de Héctor en el cierre y recital de José (MVP con 10 paradas).',
+      'Versatilidad posicional en pista: Antonio jugó en tres posiciones, Esteban en tres posiciones y Rafa se desempeñó tanto de ala como de pívot.',
+    ],
+    misterBoard: {
+      coach: 'Antonio Mayo',
+      headline:
+        '«Tenía claro que hoy era el partido de trabajarlo mucho atrás, de que Jose nos sacara de los apuros y fuera el MVP, y así ha sido»',
+      quotes: [
+        '«Fue clave el gol de Esteban en la primera parte para irnos en empate, dosificar los pulmones y poner en marcha el plan B en la segunda parte.»',
+        '«En la segunda parte hemos estado absolutamente serios atrás y, en las que se nos han podido ir, ahí Jose ha resuelto.»',
+        '«Destaco el trabajo colectivo y solidario en la vuelta atrás para resistir sus ataques, y a Héctor, que ha hecho un partido superserio y supercontundente en el cierre.»',
+        '«Hemos sido muy versátiles en muchas posiciones: Antonio ha jugado en tres posiciones, Esteban igual, y Rafa tanto de ala como de pívot.»',
+      ],
+      keyTakeaways: [
+        'Trabajo colectivo y solidario en el repliegue para frenar a un rival con mucha movilidad que buscaba el lado débil.',
+        'Solidez defensiva en la segunda mitad liderada por Héctor en el cierre y recital de José bajo palos (MVP con 10 paradas).',
+        'Gestión de tiempos y plan B tras igualar antes del descanso con el tanto de Esteban.',
+        'Polivalencia de la plantilla para adaptarse a múltiples demarcaciones (Antonio, Esteban y Rafa) ante recursos limitados.',
+      ],
+    },
+  },
+  'j4-tios-orden': {
+    matchId: 'j4-tios-orden',
+    matchday: 4,
+    recordedAt: '29/11/2026',
+    finalScore: { home: 2, away: 2 },
+    mvpStatus: 'Decidido: Isra',
+    standingsConsequence: 'LOS TIOS FC mantiene el invicto y alcanza 10 puntos (3V, 1E, 0D, +4 DG).',
+    automaticConclusion:
+      'Buen empate (2-2) ante un rival directo de la zona alta (3º clasificado) pese a acudir con siete jugadores y dos relevos y con Esteban y Antonio mermados, sostenido en un gran orden defensivo, Héctor infranqueable, Javi muy sacrificado y dos jugadas individuales de Isra.',
+    chronicle:
+      'Valioso empate (2-2 frente a LA ORDEN F. S., terceros en la clasificación) que mantiene invicto a LOS TIOS FC en un encuentro condicionado por las mermas en las convocatorias de ambos conjuntos. Como explicó el entrenador Antonio Mayo, el equipo acudió con solo siete jugadores —únicamente dos relevos— y con dos piezas importantes limitadas en su despliegue físico: Esteban, que evitó forzar tras un problema en el cuádriceps el día anterior, y Antonio, que arrastraba molestias en el tobillo durante toda la semana. En el plano ofensivo faltó fluidez, asociación y movimiento atacando los espacios libres al no contar con más jugadores especialistas en el manejo del balón, por lo que Isra —sin socios con quienes asociarse— resolvió el ataque firmando los dos tantos en sendas jugadas individuales. En cambio, a nivel defensivo el bloque firmó un partido muy ordenado y solidario en el que los dos goles encajados respondieron más a la mala suerte que a aciertos del rival, sobresaliendo de nuevo Héctor —infranqueable en el cuerpo a cuerpo y en gestiones de velocidad— y el enorme sacrificio táctico y coordinación de Javi, sumando un punto clave en una jornada en la que pinchó el otro colíder ante un colista.',
+    tacticalNotes: [
+      'Gestión de convocatoria corta y mermas físicas: siete jugadores (dos relevos), con Esteban tocado del cuádriceps y Antonio con molestias en el tobillo toda la semana.',
+      'Falta de fluidez y asociación en ataque por ausencia de más jugadores con manejo de balón y poco movimiento hacia los espacios libres; Isra generó y marcó los dos goles en jugadas individuales.',
+      'Muy buen partido defensivo, ordenado y solidario (los dos goles rivales llegaron más por mala suerte que por acierto contrario).',
+      'Actuaciones defensivas destacadas de Héctor (infranqueable en el cuerpo a cuerpo y en velocidad) y de Javi (muy sacrificado y coordinado sin balón).',
+      'Lectura competitiva de Antonio Mayo: salvar puntos ante equipos de detrás y en duelos directos tras el pinchazo del otro colíder con un colista.',
+    ],
+    misterBoard: {
+      coach: 'Antonio Mayo',
+      headline:
+        '«Obtenemos un buen resultado teniendo en cuenta los recursos que teníamos; en defensa hemos estado muy ordenados y muy solidarios»',
+      quotes: [
+        '«En ataque no hemos estado nada acertados ni fluidos: ha faltado movimiento y asociación, e Isra no ha tenido más que la posibilidad de hacer alguna jugada individual, y así han sido los dos goles.»',
+        '«Hemos acudido con siete, con solo dos relevos, y con Esteban mermado del cuádriceps y Antonio con molestias en el tobillo toda la semana.»',
+        '«Destaco de nuevo mucho a Héctor: hoy en día es infranqueable, combate bien en el cuerpo a cuerpo y en velocidad; y Javi ha estado muy sacrificado y coordinado.»',
+        '«Es muy importante seguir salvando los partidos ante los de atrás para que en los enfrentamientos directos los tres de arriba no sean tan decisivos.»',
+      ],
+      keyTakeaways: [
+        'Resiliencia con convocatoria corta (7 jugadores, 2 relevos) y con Esteban y Antonio mermados físicamente.',
+        'Rigor defensivo y solidaridad colectiva: Héctor infranqueable atrás y gran sacrificio táctico de Javi.',
+        'Pegada individual de Isra (doblete) para sostener al equipo en un día sin fluidez asociativa ni ruptura a los espacios.',
+        'Valor del empate ante un rival directo de la zona alta (3º clasificado) en una liga donde todos se dejan puntos ante equipos de abajo.',
+      ],
+    },
+  },
+  'j5-bdp-tios': {
+    matchId: 'j5-bdp-tios',
+    matchday: 5,
+    recordedAt: '15/12/2026',
+    finalScore: { home: 4, away: 0 },
+    mvpStatus: 'Decidido: Isra',
+    standingsConsequence:
+      'Primera derrota de la temporada (4-0); LOS TIOS FC se mantiene con 10 puntos (3V, 1E, 1D, 0 DG).',
+    automaticConclusion:
+      'Primera derrota del curso (4-0) ante BDP POST PARTIDO en un encuentro marcado por el estreno del sistema en caja (dejando atrás el rombo en bloque bajo), la falta de ritmo y autocrítica tanto en pista como en el banquillo, además de la polémica arbitral con la expulsión por doble amarilla de Esteban.',
+    chronicle:
+      'Derrota por 4-0 de LOS TIOS FC ante BDP POST PARTIDO en la Jornada 5, en un partido donde el equipo acusó la falta de ritmo y no logró desplegar su juego habitual ni desde la pista ni desde el banquillo. El encuentro estuvo marcado en el plano táctico por el estreno por primera vez del sistema en caja —abandonando el habitual rombo defendiendo en bloque bajo—, una disposición en la que los dos jugadores más adelantados asumen la presión arriba pero son también los mismos dos que quedan atrás cuando el rival ataca en posicional. El choque dejó además malestar en el vestuario por una actuación arbitral muy cuestionada, especialmente por la expulsión por doble amarilla de Esteban (junto a la amonestación vista por Isra), aunque dentro del propio grupo se asumió con autocrítica que el resultado fue merecido por el rendimiento ofrecido. En esta ocasión no hubo audio postpartido del entrenador Antonio Mayo, pero el míster envió mensajes de ánimo y autocrítica constructiva al grupo asumiendo el cambio de sistema como causa principal y llamando a aprender juntos para seguir creciendo.',
+    tacticalNotes: [
+      'Cambio de sistema (de rombo a caja): por primera vez se dejó el rombo defendiendo en bloque bajo para jugar en caja, donde los dos de arriba presionan y son también los mismos dos que quedan atrás cuando toca defender el ataque posicional rival.',
+      'Autocrítica del vestuario y ritmo de partido: el equipo coincidió en que faltó ritmo y en que el resultado fue merecido por no haber jugado como se debía tanto en el campo como en el banquillo.',
+      'Incidencias arbitrales: el grupo señaló un arbitraje malo y cuestionó especialmente la expulsión por doble amarilla de Esteban, en un partido en el que Isra también vio amarilla.',
+    ],
+    misterBoard: {
+      coach: 'Antonio Mayo',
+      sourceNote: 'Mensajes escritos del míster (sin audio en esta jornada)',
+      headline:
+        '«Chavales, cabeza arriba, aprendemos y seguimos; a veces el deporte es así de injusto y tenemos que saber convivir con ello, esto es parte de nuestro proceso de crecimiento gracias a lo cual estamos aquí»',
+      quotes: [
+        '«Chavales, cabeza arriba, aprendemos y seguimos, a veces el deporte es así de injusto y tenemos que saber convivir con ello, esto es parte de nuestro proceso de crecimiento gracias a lo cual estamos aquí.»',
+        '«Admito que se debe a una causa: el cambio de sistema.»',
+        '«Sí, señores, sí... aprendamos todos para seguir creciendo como equipo.»',
+      ],
+      keyTakeaways: [
+        'Autocrítica del míster sobre el dibujo táctico: Antonio Mayo asumió que el tropiezo responde al cambio de sistema aplicado por primera vez (pasar del rombo en bloque bajo a jugar en caja, con los dos puntas presionando y siendo los mismos dos que quedan atrás en defensa posicional).',
+        'Lectura colectiva del vestuario: el grupo reconoció falta de ritmo y que el marcador fue merecido al no haber rendido como tocaba tanto en la pista como en el banquillo, señalando además un mal arbitraje y cuestionando la roja a Esteban.',
+        'Mensaje de calma y crecimiento: mantener la cabeza arriba y convertir la derrota en aprendizaje común dentro del proceso de evolución del equipo.',
+      ],
+    },
+  },
+  'j6-batmovil-tios': {
+    matchId: 'j6-batmovil-tios',
+    matchday: 6,
+    recordedAt: '20/12/2026',
+    finalScore: { home: 5, away: 2 },
+    mvpStatus: 'Pendiente de decidir',
+    standingsConsequence:
+      'Derrota por 5-2 en la Jornada 6; LOS TIOS FC se mantiene con 10 puntos.',
+    automaticConclusion:
+      'Derrota por 5-2 ante BATMÓVIL F.C. con tantos de Javier y Mario y asistencia de Antonio. MVP pendiente de decisión.',
+    chronicle:
+      'LOS TIOS FC cayó por 5-2 en su visita a BATMÓVIL F.C. en la Jornada 6. Los goles de LOS TIOS FC fueron obra de Javier y Mario, con una asistencia de Antonio. El premio MVP y el análisis postpartido del míster quedan pendientes de confirmación.',
+    tacticalNotes: [
+      'Goles de LOS TIOS FC: Javier (1) y Mario (1).',
+      'Asistencia de LOS TIOS FC: Antonio (1).',
+      'MVP del encuentro: pendiente de decidir.',
+    ],
+  },
+};
+
+// ============================================================================
+// 🔒 SECCIÓN PROTEGIDA: NOTAS DE SCOUTING EXTERNO ("Mas Detalles")
+// ============================================================================
 const scoutingNotesData = {
   'j6-batmovil-tios': {
     badge: 'Informe cruzado puntual · J6',
@@ -384,17 +589,20 @@ const scoutingNotesData = {
         },
         {
           title: 'Defensa',
-          detail: 'Dejan muchos huecos al abrirse; "defender no saben defender" (referencia del 10-1 de La Orden).',
+          detail:
+            'Dejan muchos huecos al abrirse; "defender no saben defender" (referencia del 10-1 de La Orden).',
           tag: 'Referencia externa',
         },
         {
           title: 'Pívot',
-          detail: 'Muy grande, aguanta muy bien la pelota y le pega fuerte, aunque limitado técnicamente.',
+          detail:
+            'Muy grande, aguanta muy bien la pelota y le pega fuerte, aunque limitado técnicamente.',
           tag: 'Referencia externa',
         },
         {
           title: 'Portería',
-          detail: 'Posible ausencia de portero fijo; suele colocarse un jugador de campo.',
+          detail:
+            'Posible ausencia de portero fijo; suele colocarse un jugador de campo.',
           tag: 'Hipótesis por confirmar',
         },
       ],
@@ -404,8 +612,7 @@ const scoutingNotesData = {
     misterNote: {
       author: 'Antonio Mayo',
       label: 'Ratificación Míster (Antonio Mayo)',
-      text:
-        'Me ratifica el perfil de equipo nuevo, de reciente constitución y sin referencia en redes sociales. Lo tienen todo por hacer; lo que vayan ajustando será, si acaso, para la segunda mitad. Tenemos que tener claras nuestras limitaciones para mañana y nuestros puntos fuertes.',
+      text: 'Me ratifica el perfil de equipo nuevo, de reciente constitución y sin referencia en redes sociales. Lo tienen todo por hacer; lo que vayan ajustando será, si acaso, para la segunda mitad. Tenemos que tener claras nuestras limitaciones para mañana y nuestros puntos fuertes.',
     },
     actionPlan: [
       {
@@ -430,58 +637,6 @@ const scoutingNotesData = {
         ],
       },
     ],
-  },
-};
-
-// Informes POSTPARTIDO archivados por matchId estable
-const postMatchReportsData = {
-  'j1-iss-tios': {
-    matchId: 'j1-iss-tios',
-    recordedAt: '07/11/2026',
-    finalScore: { home: 0, away: 2 },
-    mvpStatus: 'MVP: Isra',
-    automaticConclusion: 'Estreno liguero sólido de LOS TIOS FC con victoria 0-2 a domicilio y portería a cero.',
-    standingsConsequence: 'Primeros 3 puntos de la temporada en Tiro de Línea.',
-  },
-  'j2-tios-goat': {
-    matchId: 'j2-tios-goat',
-    recordedAt: '15/11/2026',
-    finalScore: { home: 3, away: 2 },
-    mvpStatus: 'MVP: Esteban',
-    automaticConclusion: 'Victoria trabajada por 3-2 ante GOAT F.C. con gol, asistencia y MVP de Esteban.',
-    standingsConsequence: '6 puntos de 6 posibles en el arranque de competición.',
-  },
-  'j3-triana-tios': {
-    matchId: 'j3-triana-tios',
-    recordedAt: '22/11/2026',
-    finalScore: { home: 1, away: 2 },
-    mvpStatus: 'MVP: José',
-    automaticConclusion: 'Triunfo 1-2 frente a Deportivo de Triana sostenido por las 10 paradas de José.',
-    standingsConsequence: 'Pleno de victorias (9 pts) antes del duelo directo ante La Orden.',
-  },
-  'j4-tios-orden': {
-    matchId: 'j4-tios-orden',
-    recordedAt: '29/11/2026',
-    finalScore: { home: 2, away: 2 },
-    mvpStatus: 'MVP: Isra',
-    automaticConclusion: 'Empate 2-2 muy competido ante La Orden F. S. con doblete de Isra.',
-    standingsConsequence: 'LOS TIOS FC se mantiene invicto tras 4 jornadas (10 pts).',
-  },
-  'j5-bdp-tios': {
-    matchId: 'j5-bdp-tios',
-    recordedAt: '14/12/2026',
-    finalScore: { home: 4, away: 0 },
-    mvpStatus: 'MVP: Isra',
-    automaticConclusion: 'Primera derrota liguera (4-0) ante BDP Post Partido en un encuentro marcado por la expulsión por doble amarilla de Esteban.',
-    standingsConsequence: 'El equipo se queda con 10 puntos tras la Jornada 5.',
-  },
-  'j6-batmovil-tios': {
-    matchId: 'j6-batmovil-tios',
-    recordedAt: '20/12/2026',
-    finalScore: { home: 5, away: 2 },
-    mvpStatus: 'Pendiente de decidir',
-    automaticConclusion: 'Derrota por 5-2 en la visita a BATMÓVIL F.C. Goles de Javier y Mario, asistencia de Antonio y amarilla para Rafa.',
-    standingsConsequence: 'Tras la Jornada 6, LOS TIOS FC se mantiene con 10 puntos en la clasificación.',
   },
 };
 
@@ -1389,7 +1544,7 @@ export default function App() {
       topScorers: [...enriched].sort((a, b) => b.tf - a.tf),
       bestDefenses: [...enriched].sort((a, b) => a.tc - b.tc),
       bestStreaks: [...enriched].sort(
-        (a, b) => b.streak.maxWinStreak - a.streak.maxWinStreak || b.puntos - b.puntos
+        (a, b) => b.streak.maxWinStreak - a.streak.maxWinStreak || b.puntos - a.puntos
       ),
       worstStreaks: [...enriched].sort(
         (a, b) => b.streak.maxLossStreak - a.streak.maxLossStreak || a.puntos - b.puntos
@@ -2520,99 +2675,73 @@ export default function App() {
                   <h4 className="text-base font-bold text-white">
                     Auditoría Prepartido vs Resultado Real
                   </h4>
-                  {activePostMatchAnalysis.preReport || scoutingNotesData[activePostMatchAnalysis.matchObj.id] ? (
+                  {activePostMatchAnalysis.preReport ? (
                     <div className="space-y-3 text-xs">
-                      {activePostMatchAnalysis.preReport && (
-                        <>
-                          <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1.5">
-                            <span className="text-[10px] font-bold uppercase text-zinc-500 block">
-                              Probabilidades estimadas antes del partido
+                      <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1.5">
+                        <span className="text-[10px] font-bold uppercase text-zinc-500 block">
+                          Probabilidades estimadas antes del partido
+                        </span>
+                        <div className="grid grid-cols-3 gap-2 text-center pt-1">
+                          <div className="bg-zinc-900 rounded-lg p-2">
+                            <span className="text-[10px] text-zinc-400 block">Victoria</span>
+                            <span className="text-sm font-black text-emerald-400">
+                              {activePostMatchAnalysis.preReport.probabilities.win}%
                             </span>
-                            <div className="grid grid-cols-3 gap-2 text-center pt-1">
-                              <div className="bg-zinc-900 rounded-lg p-2">
-                                <span className="text-[10px] text-zinc-400 block">Victoria</span>
-                                <span className="text-sm font-black text-emerald-400">
-                                  {activePostMatchAnalysis.preReport.probabilities.win}%
-                                </span>
-                              </div>
-                              <div className="bg-zinc-900 rounded-lg p-2">
-                                <span className="text-[10px] text-zinc-400 block">Empate</span>
-                                <span className="text-sm font-black text-zinc-200">
-                                  {activePostMatchAnalysis.preReport.probabilities.draw}%
-                                </span>
-                              </div>
-                              <div className="bg-zinc-900 rounded-lg p-2">
-                                <span className="text-[10px] text-zinc-400 block">Derrota</span>
-                                <span className="text-sm font-black text-red-400">
-                                  {activePostMatchAnalysis.preReport.probabilities.loss}%
-                                </span>
-                              </div>
-                            </div>
                           </div>
-
-                          <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
-                            <span className="text-[10px] font-bold uppercase text-zinc-500 block">
-                              Goles esperados (xG) vs Marcador oficial
+                          <div className="bg-zinc-900 rounded-lg p-2">
+                            <span className="text-[10px] text-zinc-400 block">Empate</span>
+                            <span className="text-sm font-black text-zinc-200">
+                              {activePostMatchAnalysis.preReport.probabilities.draw}%
                             </span>
-                            <div className="flex items-center justify-between text-zinc-300">
-                              <span>xG Previsto (Local - Visitante):</span>
-                              <strong className="text-white">
-                                {activePostMatchAnalysis.preReport.expectedGoals.home} -{' '}
-                                {activePostMatchAnalysis.preReport.expectedGoals.away}
-                              </strong>
-                            </div>
-                            <div className="flex items-center justify-between text-zinc-300">
-                              <span>Marcador Real (Local - Visitante):</span>
-                              <strong className="text-emerald-400">
-                                {activePostMatchAnalysis.matchObj.homeGoals} -{' '}
-                                {activePostMatchAnalysis.matchObj.awayGoals}
-                              </strong>
-                            </div>
-                            <div className="flex items-center justify-between text-zinc-300 pt-1 border-t border-zinc-800/80">
-                              <span>Goles totales combinados:</span>
-                              <strong className="text-white">
-                                {activePostMatchAnalysis.matchObj.homeGoals +
-                                  activePostMatchAnalysis.matchObj.awayGoals}{' '}
-                                reales vs{' '}
-                                {(
-                                  activePostMatchAnalysis.preReport.expectedGoals.home +
-                                  activePostMatchAnalysis.preReport.expectedGoals.away
-                                ).toFixed(1)}{' '}
-                                xG
-                              </strong>
-                            </div>
                           </div>
-
-                          <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-zinc-400">
-                            <span className="text-[10px] font-bold uppercase text-zinc-500 block mb-1">
-                              Contexto previo archivado ({activePostMatchAnalysis.preReport.generatedAt})
+                          <div className="bg-zinc-900 rounded-lg p-2">
+                            <span className="text-[10px] text-zinc-400 block">Derrota</span>
+                            <span className="text-sm font-black text-red-400">
+                              {activePostMatchAnalysis.preReport.probabilities.loss}%
                             </span>
-                            <p>{activePostMatchAnalysis.preReport.keyContext}</p>
-                          </div>
-                        </>
-                      )}
-
-                      {scoutingNotesData[activePostMatchAnalysis.matchObj.id] && (
-                        <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 space-y-2.5">
-                          <span className="text-[10px] font-black uppercase text-amber-400 block">
-                            Contraste Scouting Previo vs Realidad (J{activePostMatchAnalysis.matchObj.matchday})
-                          </span>
-                          <div className="space-y-1.5 text-zinc-200 leading-relaxed">
-                            <p>
-                              <strong className="text-amber-300">Lo previsto ({scoutingNotesData[activePostMatchAnalysis.matchObj.id].externalSource.origin}):</strong>{' '}
-                              huecos defensivos al abrirse, pívot grande que aguanta de espaldas y pega fuerte, y posible duda en portería.
-                            </p>
-                            <p>
-                              <strong className="text-emerald-300">Aviso de Antonio Mayo:</strong>{' '}
-                              no dar el partido por hecho por el scouting externo y tener claras nuestras limitaciones y ajustes en la segunda mitad.
-                            </p>
-                            <p className="pt-1 border-t border-amber-500/20">
-                              <strong className="text-white">Realidad en pista:</strong>{' '}
-                              derrota por <strong>5 - 2</strong> (goles de <strong>Javier</strong> y <strong>Mario</strong>, asistencia de <strong>Antonio</strong>, amarilla para <strong>Rafa</strong>; MVP pendiente de decidir).
-                            </p>
                           </div>
                         </div>
-                      )}
+                      </div>
+
+                      <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
+                        <span className="text-[10px] font-bold uppercase text-zinc-500 block">
+                          Goles esperados (xG) vs Marcador oficial
+                        </span>
+                        <div className="flex items-center justify-between text-zinc-300">
+                          <span>xG Previsto (Local - Visitante):</span>
+                          <strong className="text-white">
+                            {activePostMatchAnalysis.preReport.expectedGoals.home} -{' '}
+                            {activePostMatchAnalysis.preReport.expectedGoals.away}
+                          </strong>
+                        </div>
+                        <div className="flex items-center justify-between text-zinc-300">
+                          <span>Marcador Real (Local - Visitante):</span>
+                          <strong className="text-emerald-400">
+                            {activePostMatchAnalysis.matchObj.homeGoals} -{' '}
+                            {activePostMatchAnalysis.matchObj.awayGoals}
+                          </strong>
+                        </div>
+                        <div className="flex items-center justify-between text-zinc-300 pt-1 border-t border-zinc-800/80">
+                          <span>Goles totales combinados:</span>
+                          <strong className="text-white">
+                            {activePostMatchAnalysis.matchObj.homeGoals +
+                              activePostMatchAnalysis.matchObj.awayGoals}{' '}
+                            reales vs{' '}
+                            {(
+                              activePostMatchAnalysis.preReport.expectedGoals.home +
+                              activePostMatchAnalysis.preReport.expectedGoals.away
+                            ).toFixed(1)}{' '}
+                            xG
+                          </strong>
+                        </div>
+                      </div>
+
+                      <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-zinc-400">
+                        <span className="text-[10px] font-bold uppercase text-zinc-500 block mb-1">
+                          Contexto previo archivado ({activePostMatchAnalysis.preReport.generatedAt})
+                        </span>
+                        <p>{activePostMatchAnalysis.preReport.keyContext}</p>
+                      </div>
                     </div>
                   ) : (
                     <p className="text-xs text-zinc-500">
@@ -4375,38 +4504,32 @@ export default function App() {
                             {player.goals}
                           </td>
                           <td className="py-3.5 text-center text-zinc-300">{player.assists}</td>
-                          <td className="py-3.5 text-center font-bold text-emerald-400">
+                          <td className="py-3.5 text-center font-black text-red-400">
                             {player.goals + player.assists}
                           </td>
-                          <td className="py-3.5 text-center">
-                            {player.mvp > 0 ? (
-                              <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold text-xs">
-                                ★ {player.mvp}
-                              </span>
-                            ) : (
-                              <span className="text-zinc-600">0</span>
-                            )}
+                          <td className="py-3.5 text-center font-bold text-amber-400">
+                            {player.mvp > 0 ? `★ ${player.mvp}` : '0'}
                           </td>
                           <td className="py-3.5 text-center">
-                            {player.yellowCards > 0 || (player.redCards || 0) > 0 ? (
-                              <div className="inline-flex items-center gap-1">
+                            {player.yellowCards > 0 || player.redCards > 0 ? (
+                              <div className="inline-flex items-center gap-1 flex-wrap justify-center">
                                 {player.yellowCards > 0 && (
-                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold text-xs">
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
                                     🟨 {player.yellowCards}
                                   </span>
                                 )}
-                                {(player.redCards || 0) > 0 && (
-                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-300 font-bold text-xs">
+                                {player.redCards > 0 && (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-bold">
                                     🟥 {player.redCards}
                                   </span>
                                 )}
                               </div>
                             ) : (
-                              <span className="text-zinc-600">–</span>
+                              <span className="text-zinc-600">0</span>
                             )}
                           </td>
-                          <td className="py-3.5 pr-4 text-right font-semibold text-zinc-300">
-                            {player.conceded > 0 ? player.conceded : '–'}
+                          <td className="py-3.5 pr-4 text-right font-semibold text-zinc-400">
+                            {player.role === 'Portero' ? `${player.conceded}` : '—'}
                           </td>
                         </tr>
                       ))}
@@ -4418,82 +4541,82 @@ export default function App() {
           )}
 
           {/* ==============================================================
-              6. SOCIAL (INSTAGRAM OFICIAL DEL EQUIPO)
+              6. SOCIAL (INSTAGRAM OFICIAL @los_tios_fc)
           ============================================================== */}
           {activeTab === 'social' && (
             <div className="space-y-6">
-              {/* 1. Cabecera del perfil oficial */}
-              <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 relative overflow-hidden">
-                <div className="absolute -top-16 -right-16 w-60 h-60 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative">
-                  <div className="flex items-center gap-4 min-w-0">
-                    <LosTiosCrest className="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_14px_rgba(220,38,38,0.35)]" />
-                    <div className="min-w-0">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600/15 text-red-400 border border-red-500/30 mb-1.5">
-                        <Instagram className="w-3.5 h-3.5" />
-                        Cuenta Oficial del Club
-                      </span>
-                      <h3 className="text-xl sm:text-2xl font-black text-white truncate">
-                        {settingsData.displayName}
-                      </h3>
-                      <p className="text-sm font-bold text-red-400 mt-0.5">
-                        {settingsData.instagramHandle}
-                      </p>
-                      <p className="text-xs text-zinc-400 mt-1">
-                        Crónicas, goles, momentos de vestuario y actualidad del equipo
-                      </p>
+              {/* Cabecera Social */}
+              <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
+                <div className="absolute -top-16 -right-16 w-60 h-60 bg-pink-600/10 rounded-full blur-3xl pointer-events-none" />
+                <div className="flex items-center gap-4 relative">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 p-0.5 shrink-0">
+                    <div className="w-full h-full bg-zinc-950 rounded-[14px] flex items-center justify-center">
+                      <Instagram className="w-7 h-7 text-pink-400" />
                     </div>
                   </div>
-
-                  <a
-                    href={settingsData.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-xs sm:text-sm font-black tracking-wide shadow-lg shadow-red-600/30 transition-all shrink-0"
-                  >
-                    <Instagram className="w-4 h-4" />
-                    <span>Seguir en Instagram</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-xl font-black text-white">Instagram Oficial</h3>
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-500/15 text-pink-300 border border-pink-500/30">
+                        {settingsData.instagramHandle}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+                      Últimas publicaciones, reels y momentos de la temporada de {settingsData.displayName}.
+                    </p>
+                  </div>
                 </div>
+
+                <a
+                  href={settingsData.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-red-600 hover:from-pink-500 hover:to-red-500 text-white text-xs sm:text-sm font-black shadow-lg shadow-pink-600/20 transition-all shrink-0"
+                >
+                  <Instagram className="w-4 h-4" />
+                  <span>Seguir en Instagram</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
               </div>
 
-              {/* 2. Sección superior destacada a ancho completo: Última Publicación */}
+              {/* Última publicación destacada */}
               <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
-                    <h4 className="text-base sm:text-lg font-black text-white">
+                    <h4 className="text-base sm:text-lg font-bold text-white">
                       Última Publicación
                     </h4>
                   </div>
                   <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-600/15 text-red-400 border border-red-500/30">
-                    Publicación Destacada
+                    Destacado · Más reciente
                   </span>
                 </div>
 
-                <InstagramEmbedCard permalink={instagramLatestPost} featured />
+                <div className="flex justify-center w-full">
+                  <InstagramEmbedCard permalink={instagramLatestPost} featured />
+                </div>
               </div>
 
-              {/* 3. Cuadrícula inferior: Galería del Equipo */}
+              {/* Galería de publicaciones anteriores */}
               <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-5 sm:p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-base sm:text-lg font-black text-white">
-                      Galería del Equipo
+                    <h4 className="text-base sm:text-lg font-bold text-white">
+                      Publicaciones Anteriores y Reels
                     </h4>
                     <p className="text-xs text-zinc-400">
-                      Publicaciones y momentos destacados de {settingsData.instagramHandle}
+                      Ordenadas de la más reciente a la más antigua
                     </p>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">
+                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-zinc-900 border border-zinc-800 text-zinc-300">
                     {instagramGalleryPosts.length} publicaciones
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {instagramGalleryPosts.map((postUrl, index) => (
-                    <InstagramEmbedCard key={`ig-gallery-${index}`} permalink={postUrl} />
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
+                  {instagramGalleryPosts.map((url, idx) => (
+                    <InstagramEmbedCard key={url || idx} permalink={url} />
                   ))}
                 </div>
               </div>
@@ -4503,32 +4626,196 @@ export default function App() {
       </div>
 
       {/* ====================================================================
-          BARRA INFERIOR MÓVIL
+          BARRA DE NAVEGACIÓN INFERIOR (MÓVIL)
       ==================================================================== */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-[#121215]/95 backdrop-blur-xl border-t border-zinc-800/90 z-30 px-1 py-1.5">
-        <div className="grid grid-cols-6 gap-0.5">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveTab(item.id)}
-                className={`flex flex-col items-center justify-center py-2 px-0.5 rounded-xl text-[9.5px] font-semibold transition-all ${
-                  active ? 'text-red-500 bg-red-500/10' : 'text-zinc-400 hover:text-zinc-200'
-                }`}
-              >
-                <Icon className={`w-4 h-4 mb-1 ${active ? 'text-red-500' : 'text-zinc-400'}`} />
-                <span className="truncate max-w-full">{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#121215]/95 backdrop-blur-xl border-t border-zinc-800 px-1 py-1.5 flex items-center justify-around">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const active = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveTab(item.id)}
+              className={`flex flex-col items-center gap-0.5 px-1.5 py-1 rounded-xl text-[9px] font-bold transition-all min-w-0 ${
+                active ? 'text-red-500 bg-red-600/10' : 'text-zinc-400'
+              }`}
+            >
+              <Icon className="w-4 h-4 shrink-0" />
+              <span className="truncate">{item.label}</span>
+            </button>
+          );
+        })}
       </nav>
 
       {/* ====================================================================
-          MODAL FICHA DE PARTIDO (CON CRÓNICA, LA PIZARRA DEL MÍSTER Y ACTA)
+          MODAL: FICHA COMPLETA DEL EQUIPO (DESGLOSE Y ANÁLISIS)
+      ==================================================================== */}
+      {selectedTeamModalData && (() => {
+        const { standing, played, upcoming, streak, avgFor, avgAgainst, pointsPct } = selectedTeamModalData;
+        return (
+          <div
+            onClick={() => setSelectedTeamModalId(null)}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#121215] border border-zinc-800 rounded-2xl shadow-2xl p-5 sm:p-6 space-y-5"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  {standing.isOurs ? (
+                    <LosTiosCrest className="w-14 h-14" />
+                  ) : (
+                    <div className="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-lg text-white shrink-0">
+                      {standing.position}º
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h4 className="text-xl font-black text-white truncate">{standing.name}</h4>
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-black bg-red-600/20 text-red-400 border border-red-500/30">
+                        {standing.position}º Clasificado · {standing.puntos} pts
+                      </span>
+                      {teamInstagramLinks[standing.id] && (
+                        <a
+                          href={teamInstagramLinks[standing.id].url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-pink-500/15 hover:bg-pink-500/25 text-pink-300 border border-pink-500/30 transition-colors"
+                        >
+                          <Instagram className="w-3 h-3" />
+                          <span>{teamInstagramLinks[standing.id].handle}</span>
+                        </a>
+                      )}
+                    </div>
+                    <p className="text-xs text-zinc-400 mt-1">
+                      Racha actual: <strong className="text-zinc-200">{streak.currentLabel}</strong> · Mejor racha: <strong className="text-emerald-400">{streak.maxWinStreak}V</strong> · Efectividad: <strong className="text-amber-300">{pointsPct}%</strong>
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedTeamModalId(null)}
+                  className="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white shrink-0 cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Resumen global */}
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 text-center">
+                <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                  <span className="text-[10px] text-zinc-500 block">PJ</span>
+                  <span className="text-base font-black text-white">{standing.pj}</span>
+                </div>
+                <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                  <span className="text-[10px] text-zinc-500 block">PG / PE / PP</span>
+                  <span className="text-sm font-black text-emerald-400">
+                    {standing.pg}/{standing.pe}/{standing.pp}
+                  </span>
+                </div>
+                <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                  <span className="text-[10px] text-zinc-500 block">TF / TC</span>
+                  <span className="text-sm font-black text-white">
+                    {standing.tf} / {standing.tc}
+                  </span>
+                </div>
+                <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                  <span className="text-[10px] text-zinc-500 block">DG</span>
+                  <span className="text-base font-black text-sky-400">
+                    {standing.dg > 0 ? `+${standing.dg}` : standing.dg}
+                  </span>
+                </div>
+                <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                  <span className="text-[10px] text-zinc-500 block">Media TF</span>
+                  <span className="text-sm font-black text-white">{avgFor}</span>
+                </div>
+                <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                  <span className="text-[10px] text-zinc-500 block">Media TC</span>
+                  <span className="text-sm font-black text-zinc-300">{avgAgainst}</span>
+                </div>
+              </div>
+
+              {/* Desglose Local / Visitante */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3.5 space-y-1">
+                  <span className="text-[11px] font-bold uppercase text-zinc-400">Como Local</span>
+                  <p className="text-lg font-black text-white">
+                    {standing.homeRecord.pts} pts <span className="text-xs font-semibold text-zinc-400">({standing.homeRecord.pj} PJ)</span>
+                  </p>
+                  <p className="text-zinc-400">
+                    {standing.homeRecord.pg}PG · {standing.homeRecord.pe}PE · {standing.homeRecord.pp}PP · {standing.homeRecord.tf} TF / {standing.homeRecord.tc} TC
+                  </p>
+                </div>
+                <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3.5 space-y-1">
+                  <span className="text-[11px] font-bold uppercase text-zinc-400">Como Visitante</span>
+                  <p className="text-lg font-black text-white">
+                    {standing.awayRecord.pts} pts <span className="text-xs font-semibold text-zinc-400">({standing.awayRecord.pj} PJ)</span>
+                  </p>
+                  <p className="text-zinc-400">
+                    {standing.awayRecord.pg}PG · {standing.awayRecord.pe}PE · {standing.awayRecord.pp}PP · {standing.awayRecord.tf} TF / {standing.awayRecord.tc} TC
+                  </p>
+                </div>
+              </div>
+
+              {/* Partidos disputados */}
+              <div className="space-y-2">
+                <h5 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  Partidos Disputados ({played.length})
+                </h5>
+                <div className="space-y-2">
+                  {played.map((m) => (
+                    <div
+                      key={m.id}
+                      className="bg-zinc-950 border border-zinc-800/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
+                    >
+                      <div className="min-w-0">
+                        <span className="text-[10px] text-zinc-500 block">
+                          J{m.matchday} · {m.obs} {m.date} · {m.isHome ? 'Local' : 'Visitante'}
+                        </span>
+                        <span className="font-bold text-zinc-200 truncate block">
+                          {getTeamName(m.homeId)} vs {getTeamName(m.awayId)}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 font-black text-white">
+                          {m.homeGoals} - {m.awayGoals}
+                        </span>
+                        {renderFormPill(m.result, m.matchday)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Próximos partidos */}
+              {upcoming.length > 0 && (
+                <div className="space-y-2">
+                  <h5 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    Próximos Encuentros ({Math.min(upcoming.length, 3)})
+                  </h5>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {upcoming.slice(0, 3).map((m) => (
+                      <div key={m.id} className="bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs space-y-1">
+                        <span className="text-[10px] text-amber-300 font-bold block">
+                          J{m.matchday} · {m.postponed ? 'Aplazado (lluvia) · Sin fecha' : `${m.date} ${m.time}`}
+                        </span>
+                        <span className="font-bold text-zinc-200 block truncate">
+                          {getTeamName(m.homeId)} vs {getTeamName(m.awayId)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* ====================================================================
+          MODAL: FICHA DE PARTIDO + COMPARATIVA PRE/POST
       ==================================================================== */}
       {selectedMatchModal && (
         <div
@@ -4537,261 +4824,196 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#121215] border border-zinc-800 rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#121215] border border-zinc-800 rounded-2xl shadow-2xl p-6 space-y-5"
           >
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600/15 text-red-400 border border-red-500/30 mb-1.5">
-                  Jornada {selectedMatchModal.matchday} · {selectedMatchModal.obs}{' '}
-                  {selectedMatchModal.date} ({selectedMatchModal.time})
-                </span>
-                <h3 className="text-base sm:text-lg font-black text-white">
+                <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600/20 text-red-400 border border-red-500/30">
+                    Jornada {selectedMatchModal.matchday} ·{' '}
+                    {selectedMatchModal.played ? 'POSTPARTIDO' : 'PREPARTIDO'}
+                  </span>
+                  {selectedMatchModal.played && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      <CheckCircle2 className="w-3 h-3" />
+                      {(() => {
+                        const stats = playerMatchStatsData[selectedMatchModal.id] || [];
+                        const mvpEntry = stats.find((s) => s.mvp);
+                        if (!mvpEntry) return 'MVP pendiente';
+                        const mvpName = playersData.find((p) => p.id === mvpEntry.playerId)?.name;
+                        return mvpName ? `MVP: ${mvpName}` : 'MVP decidido';
+                      })()}
+                    </span>
+                  )}
+                </div>
+                <h4 className="text-xl font-black text-white">
                   {getTeamName(selectedMatchModal.homeId)}{' '}
-                  <span className="text-red-500 mx-1">
-                    {selectedMatchModal.played
-                      ? `${selectedMatchModal.homeGoals} - ${selectedMatchModal.awayGoals}`
-                      : 'VS'}
-                  </span>{' '}
+                  {selectedMatchModal.played
+                    ? `${selectedMatchModal.homeGoals} - ${selectedMatchModal.awayGoals}`
+                    : 'VS'}{' '}
                   {getTeamName(selectedMatchModal.awayId)}
-                </h3>
-                <p className="text-[11px] text-zinc-400 mt-0.5">{selectedMatchModal.venue}</p>
+                </h4>
+                <p className="text-xs text-zinc-400 mt-1 flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-red-500" />
+                  <span>
+                    {selectedMatchModal.obs} {selectedMatchModal.date} · {selectedMatchModal.time}
+                  </span>
+                </p>
+                <p className="text-xs text-zinc-500 mt-0.5 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
+                  <span>{selectedMatchModal.venue}</span>
+                </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedMatchModal(null)}
-                className="p-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white shrink-0"
+                className="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {postMatchReportsData[selectedMatchModal.id] && (
-              <div className="space-y-3">
-                <div className="bg-zinc-950 border border-emerald-500/30 rounded-xl p-3.5 space-y-2 text-xs">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 font-black uppercase text-emerald-400 text-[11px]">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>Crónica Oficial POSTPARTIDO</span>
-                    </div>
-                    {postMatchReportsData[selectedMatchModal.id].mvpStatus && (
-                      <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold">
-                        {postMatchReportsData[selectedMatchModal.id].mvpStatus}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-zinc-200 leading-relaxed">
-                    {postMatchReportsData[selectedMatchModal.id].chronicle ||
-                      postMatchReportsData[selectedMatchModal.id].automaticConclusion}
-                  </p>
+              <div className="bg-zinc-950/90 border border-emerald-500/30 rounded-xl p-4 space-y-2 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-black uppercase text-emerald-400">
+                    Informe POSTPARTIDO · Resumen Ejecutivo
+                  </span>
+                  <span className="text-zinc-400 font-semibold">
+                    {postMatchReportsData[selectedMatchModal.id].mvpStatus}
+                  </span>
                 </div>
-
-                {postMatchReportsData[selectedMatchModal.id].misterBoard && (
-                  <div className="bg-gradient-to-br from-[#191316] to-zinc-950 border border-red-500/40 rounded-xl p-3.5 space-y-2 text-xs">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 font-black uppercase text-red-400 text-[11px]">
-                        <Mic className="w-3.5 h-3.5" />
-                        <span>🎙️ La Pizarra del Míster</span>
-                      </div>
-                      <span className="px-2 py-0.5 rounded bg-red-600/20 border border-red-500/30 text-red-300 text-[10px] font-black">
-                        {postMatchReportsData[selectedMatchModal.id].misterBoard.coach ||
-                          settingsData.coachName}
-                      </span>
-                    </div>
-                    <p className="font-bold text-white italic">
-                      {postMatchReportsData[selectedMatchModal.id].misterBoard.headline}
-                    </p>
-                    <ul className="space-y-1 text-[11px] text-zinc-300 pt-1">
-                      {postMatchReportsData[selectedMatchModal.id].misterBoard.keyTakeaways.map(
-                        (tk, idx) => (
-                          <li key={idx}>• {tk}</li>
-                        )
-                      )}
-                    </ul>
-                  </div>
-                )}
+                <p className="text-zinc-200 leading-relaxed">
+                  {postMatchReportsData[selectedMatchModal.id].automaticConclusion}
+                </p>
+                <p className="text-zinc-400">
+                  {postMatchReportsData[selectedMatchModal.id].standingsConsequence}
+                </p>
               </div>
             )}
 
+            {/* Desglose individual */}
             {playerMatchStatsData[selectedMatchModal.id] ? (
               <div className="space-y-3">
-                {(() => {
-                  const rawEntries = playerMatchStatsData[selectedMatchModal.id]
-                    .map((entry) => {
-                      const pl = playersData.find((p) => p.id === entry.playerId);
-                      return pl ? { ...entry, player: pl } : null;
-                    })
-                    .filter(Boolean);
+                <div className="flex items-center justify-between">
+                  <h5 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    Estadísticas individuales · LOS TIOS FC
+                  </h5>
+                  <span className="text-[11px] text-zinc-500">
+                    {playerMatchStatsData[selectedMatchModal.id].length} jugadores
+                  </span>
+                </div>
 
-                  // 1. MVP primero
-                  const mvpList = rawEntries.filter((item) => item.mvp);
-                  const afterMvp = rawEntries.filter((item) => !item.mvp);
-
-                  // 2. Resto que hayan marcado (priorizando quien marca y da asistencia)
-                  const scorersList = afterMvp
-                    .filter((item) => item.goals > 0)
-                    .sort((a, b) => {
-                      if (b.goals !== a.goals) return b.goals - a.goals;
-                      return b.assists - a.assists;
-                    });
-
-                  // 3. Resto que hayan dado asistencia sin marcar
-                  const assistersList = afterMvp
-                    .filter((item) => item.goals === 0 && item.assists > 0)
-                    .sort((a, b) => b.assists - a.assists);
-
-                  // 4. Jugadores con tarjeta (roja o amarilla) sin MVP/gol/asistencia
-                  const yellowList = afterMvp.filter(
-                    (item) =>
-                      item.goals === 0 && item.assists === 0 && (item.yellow > 0 || item.red)
-                  );
-
-                  // 5. Resto de convocatoria (portero primero si no fue MVP)
-                  const squadRestList = afterMvp
-                    .filter(
-                      (item) =>
-                        item.goals === 0 &&
-                        item.assists === 0 &&
-                        item.yellow === 0 &&
-                        !item.red
-                    )
-                    .sort((a, b) => {
-                      const aGk = a.player.role === 'Portero' ? 0 : 1;
-                      const bGk = b.player.role === 'Portero' ? 0 : 1;
-                      return aGk - bGk;
-                    });
-
-                  const renderStatRow = (item) => {
-                    const pl = item.player;
+                <div className="space-y-2">
+                  {playerMatchStatsData[selectedMatchModal.id].map((entry) => {
+                    const pl = playersData.find((p) => p.id === entry.playerId);
+                    if (!pl) return null;
                     return (
                       <div
-                        key={item.playerId}
-                        className="py-3 flex items-center justify-between gap-3"
+                        key={entry.playerId}
+                        onClick={() => {
+                          setSelectedMatchModal(null);
+                          setSelectedPlayerModal(pl);
+                        }}
+                        className="flex flex-wrap items-center justify-between gap-3 bg-zinc-950/90 hover:bg-zinc-900 border border-zinc-800/80 rounded-xl px-4 py-3 cursor-pointer transition-colors"
                       >
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-white truncate">{pl.name}</span>
-                            {item.mvp && (
-                              <span className="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-black">
-                                ★ MVP
-                              </span>
-                            )}
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div>
+                            <p className="font-bold text-sm text-white">{pl.name}</p>
+                            <span
+                              className={`inline-block px-2 py-0.5 mt-0.5 rounded text-[10px] font-bold border ${getRoleBadgeStyle(
+                                pl.role
+                              )}`}
+                            >
+                              {pl.role}
+                            </span>
                           </div>
-                          <span
-                            className={`inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold border ${getRoleBadgeStyle(
-                              pl.role
-                            )}`}
-                          >
-                            {pl.role}
-                          </span>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
-                          {item.goals > 0 && (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
-                              ⚽ {item.goals} {item.goals === 1 ? 'gol' : 'goles'}
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                          {entry.mvp && (
+                            <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-300 font-black">
+                              ★ MVP
                             </span>
                           )}
-                          {item.assists > 0 && (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-bold">
-                              👟 {item.assists} {item.assists === 1 ? 'asist.' : 'asist.'}
+                          {entry.goals > 0 && (
+                            <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold">
+                              ⚽ {entry.goals} {entry.goals === 1 ? 'Gol' : 'Goles'}
                             </span>
                           )}
-                          {item.red ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-black">
-                              🟨🟨🟥 Expulsado (doble amarilla)
+                          {entry.assists > 0 && (
+                            <span className="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/30 text-sky-300 font-bold">
+                              👟 {entry.assists} Asist.
                             </span>
-                          ) : item.yellow > 0 ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
-                              🟨 Amarilla
+                          )}
+                          {entry.saves > 0 && (
+                            <span className="px-2 py-0.5 rounded-md bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold">
+                              🧤 {entry.saves} Paradas
+                            </span>
+                          )}
+                          {entry.red ? (
+                            <span className="px-2 py-0.5 rounded-md bg-red-500/20 border border-red-500/40 text-red-300 font-black">
+                              🟨🟨🟥 Doble amarilla
+                            </span>
+                          ) : entry.yellow > 0 ? (
+                            <span className="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-amber-300 font-bold">
+                              🟨 {entry.yellow}
                             </span>
                           ) : null}
-                          {item.saves > 0 && (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-semibold">
-                              🧤 {item.saves} paradas
-                            </span>
-                          )}
-                          {item.conceded > 0 && (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs font-semibold">
-                              {item.conceded} encajados
-                            </span>
-                          )}
-                          {!item.goals &&
-                            !item.assists &&
-                            !item.yellow &&
-                            !item.red &&
-                            !item.saves &&
-                            !item.conceded && (
-                              <span className="text-[11px] text-zinc-500">Jugado</span>
+                          {!entry.mvp &&
+                            entry.goals === 0 &&
+                            entry.assists === 0 &&
+                            !entry.saves &&
+                            entry.yellow === 0 && (
+                              <span className="px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-500 font-medium">
+                                Jugó
+                              </span>
                             )}
                         </div>
                       </div>
                     );
-                  };
-
-                  const highlightList = [...mvpList, ...scorersList, ...assistersList, ...yellowList];
-
-                  return (
-                    <>
-                      <div className="flex items-center justify-between text-xs text-zinc-400 border-b border-zinc-800 pb-2">
-                        <span className="font-bold uppercase tracking-wider">
-                          Destacados y Convocatoria
-                        </span>
-                        <span>{rawEntries.length} jugadores</span>
-                      </div>
-
-                      {highlightList.length > 0 && (
-                        <div className="divide-y divide-zinc-800/70 bg-zinc-950/90 border border-zinc-800/80 rounded-xl px-3.5">
-                          {highlightList.map(renderStatRow)}
-                        </div>
-                      )}
-
-                      {squadRestList.length > 0 && (
-                        <div className="pt-1 space-y-2">
-                          <div className="flex items-center gap-2">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
-                              Resto de convocatoria
-                            </span>
-                            <div className="flex-1 h-px bg-zinc-800" />
-                          </div>
-                          <div className="divide-y divide-zinc-800/70 bg-zinc-950/70 border border-zinc-800/70 rounded-xl px-3.5">
-                            {squadRestList.map(renderStatRow)}
-                          </div>
-                        </div>
-                      )}
-
-                      <div className="pt-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSelectedPostMatchId(selectedMatchModal.id);
-                            setSelectedMatchModal(null);
-                            setActiveTab('postmatch');
-                          }}
-                          className="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-black tracking-wide transition-colors cursor-pointer"
-                        >
-                          Abrir vista PostPartido de este encuentro →
-                        </button>
-                      </div>
-                    </>
-                  );
-                })()}
+                  })}
+                </div>
               </div>
             ) : (
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-5 text-center space-y-2">
-                <p className="text-sm font-semibold text-zinc-300">
-                  Partido pendiente de disputar
-                </p>
+              <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-5 text-center space-y-1.5">
+                <p className="text-sm font-bold text-zinc-200">Partido pendiente de disputar</p>
                 <p className="text-xs text-zinc-500">
-                  Cuando se dispute este partido aparecerán aquí los goles, asistencias y amarillas.
+                  Cuando se juegue, aquí aparecerán los goles, asistencias, paradas, tarjetas y el
+                  MVP del encuentro.
                 </p>
               </div>
             )}
+
+            <div className="pt-3 border-t border-zinc-800 flex items-center justify-between text-xs">
+              {selectedMatchModal.played && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedPostMatchId(selectedMatchModal.id);
+                    setSelectedMatchModal(null);
+                    setActiveTab('postmatch');
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/30 font-bold transition-all cursor-pointer"
+                >
+                  <ClipboardCheck className="w-3.5 h-3.5" />
+                  <span>Abrir en PostPartido</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setSelectedMatchModal(null)}
+                className="px-4 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold ml-auto"
+              >
+                Cerrar
+              </button>
+            </div>
           </div>
         </div>
       )}
 
       {/* ====================================================================
-          MODAL DETALLE DE JUGADOR
+          MODAL: PERFIL DEL JUGADOR
       ==================================================================== */}
       {selectedPlayerModal && (
         <div
@@ -4800,364 +5022,81 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#121215] border border-zinc-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-lg bg-[#121215] border border-zinc-800 rounded-2xl shadow-2xl p-6 space-y-5"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
               <div>
-                <h3 className="text-lg font-black text-white">{selectedPlayerModal.name}</h3>
-                <div className="flex items-center gap-2 mt-1">
-                  <span
-                    className={`px-2 py-0.5 rounded text-[10px] font-bold border ${getRoleBadgeStyle(
-                      selectedPlayerModal.role
-                    )}`}
-                  >
-                    {selectedPlayerModal.role}
-                  </span>
-                  <span className="text-xs text-zinc-400">{settingsData.displayName}</span>
-                </div>
+                <h4 className="text-xl font-black text-white">{selectedPlayerModal.name}</h4>
+                <span
+                  className={`inline-block mt-1 px-2.5 py-0.5 rounded-md text-xs font-bold border ${getRoleBadgeStyle(
+                    selectedPlayerModal.role
+                  )}`}
+                >
+                  {selectedPlayerModal.role}
+                </span>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedPlayerModal(null)}
-                className="p-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white"
+                className="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5 text-center">
-              <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-3">
-                <span className="block text-[10px] uppercase text-zinc-500">Partidos (PJ)</span>
-                <span className="text-lg font-black text-white">{selectedPlayerModal.pj}</span>
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 text-center">
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] text-zinc-500 block">PJ</span>
+                <span className="text-base font-black text-white">{selectedPlayerModal.pj}</span>
               </div>
-              <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-3">
-                <span className="block text-[10px] uppercase text-zinc-500">Goles</span>
-                <span className="text-lg font-black text-white">{selectedPlayerModal.goals}</span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-3">
-                <span className="block text-[10px] uppercase text-zinc-500">Asistencias</span>
-                <span className="text-lg font-black text-white">{selectedPlayerModal.assists}</span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-3">
-                <span className="block text-[10px] uppercase text-zinc-500">Total G+A</span>
-                <span className="text-lg font-black text-emerald-400">
-                  {selectedPlayerModal.goals + selectedPlayerModal.assists}
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] text-zinc-500 block">Goles</span>
+                <span className="text-base font-black text-red-400">
+                  {selectedPlayerModal.goals}
                 </span>
               </div>
-              <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-3">
-                <span className="block text-[10px] uppercase text-zinc-500">Premios MVP</span>
-                <span className="text-lg font-black text-amber-400">{selectedPlayerModal.mvp}</span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-3">
-                <span className="text-[10px] uppercase text-zinc-500 block">
-                  {selectedPlayerModal.role === 'Portero' ? 'Goles Enc.' : 'Tarjetas'}
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] text-zinc-500 block">Asist.</span>
+                <span className="text-base font-black text-emerald-400">
+                  {selectedPlayerModal.assists}
                 </span>
-                <span className="text-lg font-black text-zinc-200">
-                  {selectedPlayerModal.role === 'Portero'
-                    ? selectedPlayerModal.conceded
-                    : (selectedPlayerModal.redCards || 0) > 0
-                    ? `${selectedPlayerModal.yellowCards}🟨 ${selectedPlayerModal.redCards}🟥`
-                    : selectedPlayerModal.yellowCards}
+              </div>
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] text-zinc-500 block">MVP</span>
+                <span className="text-base font-black text-amber-400">
+                  {selectedPlayerModal.mvp}
+                </span>
+              </div>
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] text-zinc-500 block">Amar.</span>
+                <span className="text-base font-black text-amber-300">
+                  {selectedPlayerModal.yellowCards}
+                </span>
+              </div>
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                <span className="text-[10px] text-zinc-500 block">Rojas</span>
+                <span className="text-base font-black text-red-400">
+                  {selectedPlayerModal.redCards || 0}
                 </span>
               </div>
             </div>
 
-            <div className="space-y-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                Desglose por Partido Disputado
-              </h4>
-              {(() => {
-                const playerMatches = recentOurMatches
-                  .map((m) => {
-                    const entry = (playerMatchStatsData[m.id] || []).find(
-                      (e) => e.playerId === selectedPlayerModal.id
-                    );
-                    if (!entry) return null;
-                    const isHome = m.homeId === 't1';
-                    const rivalName = isHome ? getTeamName(m.awayId) : getTeamName(m.homeId);
-                    return { match: m, entry, rivalName };
-                  })
-                  .filter(Boolean);
-
-                if (playerMatches.length === 0) {
-                  return (
-                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs text-zinc-500 text-center">
-                      Sin partidos disputados registrados todavía esta temporada.
-                    </div>
-                  );
-                }
-
-                return (
-                  <div className="space-y-2">
-                    {playerMatches.map(({ match, entry, rivalName }) => (
-                      <div
-                        key={match.id}
-                        className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-3 flex items-center justify-between gap-2 text-xs"
-                      >
-                        <div className="min-w-0">
-                          <span className="font-bold text-white block truncate">
-                            J{match.matchday} vs {rivalName}
-                          </span>
-                          <span className="text-[11px] text-zinc-500">
-                            Resultado: {match.homeGoals}-{match.awayGoals}
-                          </span>
-                        </div>
-                        <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
-                          {entry.mvp && (
-                            <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black text-[10px]">
-                              ★ MVP
-                            </span>
-                          )}
-                          {entry.goals > 0 && (
-                            <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold">
-                              ⚽ {entry.goals}
-                            </span>
-                          )}
-                          {entry.assists > 0 && (
-                            <span className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-bold">
-                              👟 {entry.assists}
-                            </span>
-                          )}
-                          {entry.red ? (
-                            <span className="px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-300 font-black">
-                              🟨🟨🟥 Doble amarilla
-                            </span>
-                          ) : entry.yellow > 0 ? (
-                            <span className="px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 font-bold">
-                              🟨 {entry.yellow}
-                            </span>
-                          ) : null}
-                          {entry.saves > 0 && (
-                            <span className="px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 font-semibold">
-                              🧤 {entry.saves}
-                            </span>
-                          )}
-                          {entry.conceded > 0 && (
-                            <span className="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 font-semibold">
-                              {entry.conceded} enc.
-                            </span>
-                          )}
-                          {!entry.mvp &&
-                            !entry.goals &&
-                            !entry.assists &&
-                            !entry.yellow &&
-                            !entry.red &&
-                            !entry.saves &&
-                            !entry.conceded && (
-                              <span className="text-zinc-500 text-[11px]">Convocado</span>
-                            )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                );
-              })()}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ====================================================================
-          MODAL FICHA COMPLETA DE EQUIPO (DESDE TABLA CLASIFICATORIA)
-      ==================================================================== */}
-      {selectedTeamModalData && (
-        <div
-          onClick={() => setSelectedTeamModalId(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="bg-[#121215] border border-zinc-800 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
-          >
-            {/* Cabecera Equipo */}
-            <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
-              <div className="flex items-center gap-3 min-w-0">
-                {selectedTeamModalData.standing.isOurs ? (
-                  <LosTiosCrest className="w-12 h-12 shrink-0" />
-                ) : (
-                  <div className="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-base text-white shrink-0">
-                    {selectedTeamModalData.standing.position}º
-                  </div>
-                )}
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-red-600/20 text-red-400 border border-red-500/30">
-                      Posición {selectedTeamModalData.standing.position}º ·{' '}
-                      {selectedTeamModalData.standing.puntos} PTS
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-zinc-900 text-zinc-300 border border-zinc-700">
-                      Racha: {selectedTeamModalData.streak.currentLabel}
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-black text-white mt-1 truncate">
-                    {selectedTeamModalData.standing.name}
-                  </h3>
-                  <p className="text-xs text-zinc-400">
-                    Efectividad de puntos: {selectedTeamModalData.pointsPct}% ({selectedTeamModalData.standing.puntos} de {selectedTeamModalData.standing.pj * 3} posibles)
-                  </p>
-                  {teamInstagramLinks[selectedTeamModalData.standing.id] && (
-                    <a
-                      href={teamInstagramLinks[selectedTeamModalData.standing.id].url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-pink-500/50 text-xs font-bold text-zinc-200 hover:text-white transition-all"
-                    >
-                      <Instagram className="w-3.5 h-3.5 text-pink-400 shrink-0" />
-                      <span>{teamInstagramLinks[selectedTeamModalData.standing.id].handle}</span>
-                      <ExternalLink className="w-3 h-3 text-zinc-400 shrink-0" />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSelectedTeamModalId(null)}
-                className="p-2 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white shrink-0"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Balance General y Goles */}
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] uppercase text-zinc-500 block">PJ</span>
-                <span className="text-base font-black text-white">{selectedTeamModalData.standing.pj}</span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] uppercase text-zinc-500 block">PG / PE / PP</span>
-                <span className="text-xs font-black text-emerald-400">
-                  {selectedTeamModalData.standing.pg}-{selectedTeamModalData.standing.pe}-{selectedTeamModalData.standing.pp}
-                </span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] uppercase text-zinc-500 block">TF / TC</span>
-                <span className="text-xs font-black text-white">
-                  {selectedTeamModalData.standing.tf} / {selectedTeamModalData.standing.tc}
-                </span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] uppercase text-zinc-500 block">DG</span>
-                <span className="text-base font-black text-white">
-                  {selectedTeamModalData.standing.dg > 0
-                    ? `+${selectedTeamModalData.standing.dg}`
-                    : selectedTeamModalData.standing.dg}
-                </span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] uppercase text-zinc-500 block">Media TF</span>
-                <span className="text-sm font-black text-sky-400">{selectedTeamModalData.avgFor}</span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] uppercase text-zinc-500 block">Media TC</span>
-                <span className="text-sm font-black text-amber-300">{selectedTeamModalData.avgAgainst}</span>
-              </div>
-            </div>
-
-            {/* Desglose Local vs Visitante + Forma */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1">
-                <span className="text-[10px] font-bold uppercase text-zinc-400 block">
-                  Rendimiento como Local
-                </span>
-                <p className="text-sm font-black text-white">
-                  {selectedTeamModalData.standing.homeRecord.pts} pts en{' '}
-                  {selectedTeamModalData.standing.homeRecord.pj} PJ
-                </p>
-                <p className="text-zinc-400">
-                  {selectedTeamModalData.standing.homeRecord.pg}PG ·{' '}
-                  {selectedTeamModalData.standing.homeRecord.pe}PE ·{' '}
-                  {selectedTeamModalData.standing.homeRecord.pp}PP ·{' '}
-                  {selectedTeamModalData.standing.homeRecord.tf} TF /{' '}
-                  {selectedTeamModalData.standing.homeRecord.tc} TC
-                </p>
-              </div>
-
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1">
-                <span className="text-[10px] font-bold uppercase text-zinc-400 block">
-                  Rendimiento como Visitante
-                </span>
-                <p className="text-sm font-black text-white">
-                  {selectedTeamModalData.standing.awayRecord.pts} pts en{' '}
-                  {selectedTeamModalData.standing.awayRecord.pj} PJ
-                </p>
-                <p className="text-zinc-400">
-                  {selectedTeamModalData.standing.awayRecord.pg}PG ·{' '}
-                  {selectedTeamModalData.standing.awayRecord.pe}PE ·{' '}
-                  {selectedTeamModalData.standing.awayRecord.pp}PP ·{' '}
-                  {selectedTeamModalData.standing.awayRecord.tf} TF /{' '}
-                  {selectedTeamModalData.standing.awayRecord.tc} TC
-                </p>
-              </div>
-            </div>
-
-            {/* Todos sus partidos disputados */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                  Resultados Disputados ({selectedTeamModalData.played.length} PJ)
-                </h4>
-                <div className="flex items-center gap-1">
-                  {selectedTeamModalData.standing.form.map((res, idx) => renderFormPill(res, idx))}
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                {selectedTeamModalData.played.map((m) => (
-                  <div
-                    key={m.id}
-                    className="bg-zinc-950 border border-zinc-800/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs"
-                  >
-                    <div className="min-w-0">
-                      <span className="text-zinc-500 font-semibold mr-2">
-                        J{m.matchday} ({m.isHome ? 'Local' : 'Visit.'})
-                      </span>
-                      <span className="font-bold text-white">
-                        {m.isHome
-                          ? `${selectedTeamModalData.standing.name} vs ${m.rivalName}`
-                          : `${m.rivalName} vs ${selectedTeamModalData.standing.name}`}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-black text-white">
-                        {m.homeGoals} - {m.awayGoals}
-                      </span>
-                      {renderFormPill(m.result, m.matchday)}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Próximos 3 compromisos */}
-            {selectedTeamModalData.upcoming.length > 0 && (
-              <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                  Próximos Compromisos en Calendario
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {selectedTeamModalData.upcoming.slice(0, 3).map((up) => {
-                    const isHome = up.homeId === selectedTeamModalData.standing.id;
-                    const rivalName = isHome ? getTeamName(up.awayId) : getTeamName(up.homeId);
-                    return (
-                      <div
-                        key={up.id}
-                        className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs"
-                      >
-                        <span className="text-[10px] font-bold text-red-400 block">
-                          J{up.matchday} · {up.date}
-                        </span>
-                        <span className="font-bold text-zinc-200 truncate block mt-0.5">
-                          {isHome ? 'vs ' : '@ '}
-                          {rivalName}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
+            {selectedPlayerModal.role === 'Portero' && (
+              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-center text-xs text-zinc-300">
+                Goles encajados en temporada:{' '}
+                <strong className="text-red-400 text-sm">{selectedPlayerModal.conceded}</strong>
               </div>
             )}
+
+            <div className="pt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setSelectedPlayerModal(null)}
+                className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold"
+              >
+                Cerrar
+              </button>
+            </div>
           </div>
         </div>
       )}
