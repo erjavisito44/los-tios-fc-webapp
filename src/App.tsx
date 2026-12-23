@@ -190,9 +190,9 @@ const matchesData = [
   { id: 'j14-goat-orden', matchday: 14, date: '14/03/2027', time: '12:00', homeId: 't5', awayId: 't3', homeGoals: null, awayGoals: null, played: false, venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
   { id: 'j14-balompedica-tios', matchday: 14, date: '14/03/2027', time: '12:00', homeId: 't2', awayId: 't1', homeGoals: null, awayGoals: null, played: false, venue: 'CD. VEGA DE TRIANA FS PISTA-1-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
 ];
-
-// 14 jugadores reales con posiciones exactas y estadísticas reales
-const playersData = [
+// 14 jugadores reales con posiciones exactas y estadísticas base
+// (pj, goles, asistencias, MVP, rojas y encajados se recalculan dinámicamente desde las actas)
+const rawPlayersData = [
   { id: 'p1', name: 'José', role: 'Portero', pj: 5, goals: 0, assists: 0, mvp: 2, yellowCards: 0, redCards: 0, conceded: 10 },
   { id: 'p2', name: 'Esteban', role: 'Delantero', pj: 5, goals: 2, assists: 2, mvp: 1, yellowCards: 5, redCards: 1, conceded: 0 },
   { id: 'p3', name: 'Antonio', role: 'Medio', pj: 5, goals: 2, assists: 2, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
@@ -348,10 +348,45 @@ const playerMatchStatsData = {
   'j6-batmovil-tios': [
     { playerId: 'p1', goals: 0, assists: 0, mvp: true, yellow: 0, red: false, saves: 6, conceded: 5 },
     { playerId: 'p3', goals: 0, assists: 1, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p4', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p5', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p6', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p8', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p11', goals: 0, assists: 0, mvp: false, yellow: 1, red: false, saves: 0, conceded: 0 },
   ],
 };
+
+// Fuente única de verdad: calcula automáticamente los totales de cada jugador desde las actas
+// (para tarjetas amarillas conserva el máximo entre el total registrado y las actas para no perder amarillas históricas aún no volcadas)
+const playersData = rawPlayersData.map((player) => {
+  const entries = Object.values(playerMatchStatsData)
+    .flat()
+    .filter((entry) => entry.playerId === player.id);
+
+  if (entries.length === 0) {
+    return player;
+  }
+
+  const pj = entries.length;
+  const goals = entries.reduce((sum, e) => sum + (e.goals || 0), 0);
+  const assists = entries.reduce((sum, e) => sum + (e.assists || 0), 0);
+  const mvp = entries.reduce((sum, e) => sum + (e.mvp ? 1 : 0), 0);
+  const redCards = entries.reduce((sum, e) => sum + (e.red ? 1 : 0), 0);
+  const conceded = entries.reduce((sum, e) => sum + (e.conceded || 0), 0);
+  const yellowFromLogs = entries.reduce((sum, e) => sum + (e.yellow || 0), 0);
+  const yellowCards = Math.max(player.yellowCards, yellowFromLogs);
+
+  return {
+    ...player,
+    pj,
+    goals,
+    assists,
+    mvp,
+    yellowCards,
+    redCards,
+    conceded,
+  };
+});
 
 // Informes PREPARTIDO archivados por matchId estable (nunca se sobrescriben)
 const preMatchReportsData = {
