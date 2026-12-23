@@ -5339,11 +5339,11 @@ export default function App() {
         return (
           <div
             onClick={() => setSelectedPlayerModal(null)}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pt-16 sm:pt-20 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center p-3 sm:p-4 pt-24 sm:pt-28 pb-8 overflow-y-auto"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl max-h-[82vh] overflow-visible bg-[#121215] border border-zinc-800 rounded-2xl shadow-2xl p-5 sm:p-6 pt-6 sm:pt-7 space-y-5 mt-10 sm:mt-12"
+              className="relative w-full max-w-2xl bg-[#121215] border border-zinc-800 rounded-2xl shadow-2xl p-5 sm:p-6 pt-6 sm:pt-7 space-y-5 my-auto"
             >
               {/* Cabecera con foto grande que sobresale hacia arriba */}
               <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4 relative">
