@@ -205,67 +205,91 @@ const playersData = [
   { id: 'p14', name: 'Dani', role: 'Medio', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
 ];
 
-// Estadísticas reales por partido (J1, J2, J3, J4, J5, J6)
+// Mapa de imágenes de la plantilla
+const squadImages = {
+  p1: '/Jose.webp',
+  p2: '/Esteban.webp',
+  p3: '/Antonio.webp',
+  p4: '/Isra.webp',
+  p5: '/Hector.webp',
+  p6: '/Javi.webp',
+  p7: '/Alejandro.webp',
+  p8: '/Mario.webp',
+  p9: '/David.webp',
+  p10: '/Raúl.webp',
+  p11: '/Rafa.webp',
+  p12: '/Ivan.webp',
+  p13: '/Silva.webp',
+  p14: '/Dani.webp',
+  coach: '/Mister.webp',
+};
+
+const getPlayerImage = (playerId) => squadImages[playerId] || squadImages.p14;
+
+const coachProfile = {
+  id: 'coach',
+  name: settingsData.coachName,
+  role: 'Entrenador',
+  isCoach: true,
+};
+
+// Estadísticas individuales por partido (J1-J6)
 const playerMatchStatsData = {
   'j1-iss-tios': [
-    { playerId: 'p4', goals: 1, assists: 0, yellow: 0, mvp: true },
-    { playerId: 'p1', goals: 0, assists: 0, yellow: 0, mvp: false, saves: 4 },
-    { playerId: 'p3', goals: 1, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p9', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p7', goals: 0, assists: 0, yellow: 1, mvp: false },
-    { playerId: 'p2', goals: 0, assists: 1, yellow: 1, mvp: false },
-    { playerId: 'p5', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p6', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p8', goals: 0, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p1', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 4, conceded: 0 },
+    { playerId: 'p2', goals: 0, assists: 1, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p3', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p4', goals: 1, assists: 0, mvp: true, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p5', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p6', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p7', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p8', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p10', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
   ],
   'j2-tios-goat': [
-    { playerId: 'p2', goals: 1, assists: 1, yellow: 1, mvp: true },
-    { playerId: 'p3', goals: 1, assists: 0, yellow: 1, mvp: false },
-    { playerId: 'p4', goals: 1, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p1', goals: 0, assists: 0, yellow: 0, mvp: false, saves: 4 },
-    { playerId: 'p7', goals: 0, assists: 0, yellow: 1, mvp: false },
-    { playerId: 'p10', goals: 0, assists: 1, yellow: 0, mvp: false },
-    { playerId: 'p5', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p6', goals: 0, assists: 0, yellow: 1, mvp: false },
-    { playerId: 'p8', goals: 0, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p1', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 4, conceded: 2 },
+    { playerId: 'p2', goals: 1, assists: 1, mvp: true, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p3', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p4', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p5', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p6', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p8', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p10', goals: 0, assists: 1, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
   ],
   'j3-triana-tios': [
-    { playerId: 'p1', goals: 0, assists: 0, yellow: 0, mvp: true, saves: 10 },
-    { playerId: 'p6', goals: 1, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p2', goals: 1, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p3', goals: 0, assists: 1, yellow: 0, mvp: false },
-    { playerId: 'p5', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p11', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p8', goals: 0, assists: 0, yellow: 1, mvp: false },
+    { playerId: 'p1', goals: 0, assists: 0, mvp: true, yellow: 0, red: false, saves: 10, conceded: 1 },
+    { playerId: 'p2', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p3', goals: 0, assists: 1, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p4', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p5', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p6', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p8', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p11', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
   ],
   'j4-tios-orden': [
-    { playerId: 'p4', goals: 2, assists: 0, yellow: 0, mvp: true },
-    { playerId: 'p2', goals: 0, assists: 0, yellow: 1, mvp: false },
-    { playerId: 'p8', goals: 0, assists: 0, yellow: 1, mvp: false },
-    { playerId: 'p1', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p6', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p5', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p3', goals: 0, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p1', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 2 },
+    { playerId: 'p2', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p3', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p4', goals: 2, assists: 0, mvp: true, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p5', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p6', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p8', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
   ],
   'j5-bdp-tios': [
-    { playerId: 'p4', goals: 0, assists: 0, yellow: 1, mvp: true },
-    { playerId: 'p2', goals: 0, assists: 0, yellow: 2, red: true, mvp: false },
-    { playerId: 'p12', goals: 0, assists: 0, yellow: 0, mvp: false, conceded: 4 },
-    { playerId: 'p6', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p8', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p10', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p7', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p11', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p3', goals: 0, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p12', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 4 },
+    { playerId: 'p2', goals: 0, assists: 0, mvp: false, yellow: 2, red: true, saves: 0, conceded: 0 },
+    { playerId: 'p3', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p4', goals: 0, assists: 0, mvp: true, yellow: 1, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p5', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p6', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p8', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p11', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
   ],
   'j6-batmovil-tios': [
-    { playerId: 'p6', goals: 1, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p8', goals: 1, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p3', goals: 0, assists: 1, yellow: 0, mvp: false },
-    { playerId: 'p1', goals: 0, assists: 0, yellow: 0, mvp: false, conceded: 5 },
-    { playerId: 'p11', goals: 0, assists: 0, yellow: 1, mvp: false },
-    { playerId: 'p4', goals: 0, assists: 0, yellow: 0, mvp: false },
-    { playerId: 'p5', goals: 0, assists: 0, yellow: 0, mvp: false },
+    { playerId: 'p1', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 5 },
+    { playerId: 'p3', goals: 0, assists: 1, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p6', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p8', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
   ],
 };
 
@@ -1085,7 +1109,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState('Todos');
   const [sortConfig, setSortConfig] = useState({ key: 'ga', direction: 'desc' });
-
+  const [squadViewMode, setSquadViewMode] = useState('cards'); // 'cards' | 'table'
   // Cargar y procesar embeds de Instagram cada vez que el usuario entra en 'Social'
   useEffect(() => {
     if (activeTab !== 'social') return;
@@ -4383,6 +4407,34 @@ export default function App() {
                 </div>
               </div>
 
+              {/* Selector de vista: Vista general (por defecto) / Tabla */}
+              <div className="flex items-center justify-end">
+                <div className="inline-flex items-center gap-1 bg-[#121215] p-1 rounded-xl border border-zinc-800">
+                  <button
+                    type="button"
+                    onClick={() => setSquadViewMode('cards')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      squadViewMode === 'cards'
+                        ? 'bg-red-600 text-white shadow-md shadow-red-600/20'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    Vista general
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSquadViewMode('table')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      squadViewMode === 'table'
+                        ? 'bg-red-600 text-white shadow-md shadow-red-600/20'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    Tabla
+                  </button>
+                </div>
+              </div>
+
               <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="relative flex-1 max-w-md">
                   <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -4413,130 +4465,292 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse min-w-[720px]">
-                    <thead>
-                      <tr className="border-b border-zinc-800 text-[11px] uppercase text-zinc-400 bg-zinc-950/50">
-                        <th className="py-3.5 pl-4">Jugador</th>
-                        <th className="py-3.5">Posición</th>
-                        <th
-                          onClick={() => handleSort('pj')}
-                          className="py-3.5 text-center cursor-pointer hover:text-red-400 select-none"
-                        >
-                          <span className="inline-flex items-center gap-1">
-                            PJ <ArrowUpDown className="w-3 h-3" />
+              {squadViewMode === 'cards' ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-10 pt-8">
+                  {filteredAndSortedPlayers.map((player) => (
+                    <div
+                      key={player.id}
+                      onClick={() => setSelectedPlayerModal(player)}
+                      className="group relative bg-gradient-to-b from-zinc-900 via-[#121215] to-[#0d0d10] border border-zinc-800/90 hover:border-red-500/60 rounded-2xl pt-20 sm:pt-24 pb-3 px-3 cursor-pointer transition-all hover:-translate-y-1 shadow-lg hover:shadow-red-950/25 flex flex-col justify-between"
+                    >
+                      <div className="absolute -top-9 left-1/2 -translate-x-1/2 w-[112px] sm:w-[128px] h-[126px] sm:h-[144px] pointer-events-none flex items-end justify-center">
+                        <img
+                          src={getPlayerImage(player.id)}
+                          alt={player.name}
+                          className="w-full h-full object-contain object-bottom drop-shadow-[0_12px_18px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+
+                      <div className="relative z-10 text-center space-y-1.5 mt-1">
+                        <div className="bg-gradient-to-t from-[#121215] via-[#121215]/95 to-transparent pt-2">
+                          <h4 className="font-black text-sm sm:text-base text-white truncate">
+                            {player.name}
+                          </h4>
+                          <span
+                            className={`inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-bold border ${getRoleBadgeStyle(
+                              player.role
+                            )}`}
+                          >
+                            {player.role}
                           </span>
-                        </th>
-                        <th
-                          onClick={() => handleSort('goals')}
-                          className="py-3.5 text-center cursor-pointer hover:text-red-400 select-none"
-                        >
-                          <span className="inline-flex items-center gap-1">
-                            Goles <ArrowUpDown className="w-3 h-3" />
-                          </span>
-                        </th>
-                        <th
-                          onClick={() => handleSort('assists')}
-                          className="py-3.5 text-center cursor-pointer hover:text-red-400 select-none"
-                        >
-                          <span className="inline-flex items-center gap-1">
-                            Asist. <ArrowUpDown className="w-3 h-3" />
-                          </span>
-                        </th>
-                        <th
-                          onClick={() => handleSort('ga')}
-                          className="py-3.5 text-center cursor-pointer hover:text-red-400 select-none"
-                        >
-                          <span className="inline-flex items-center gap-1">
-                            G+A <ArrowUpDown className="w-3 h-3" />
-                          </span>
-                        </th>
-                        <th
-                          onClick={() => handleSort('mvp')}
-                          className="py-3.5 text-center cursor-pointer hover:text-red-400 select-none"
-                        >
-                          <span className="inline-flex items-center gap-1">
-                            MVP <ArrowUpDown className="w-3 h-3" />
-                          </span>
-                        </th>
-                        <th
-                          onClick={() => handleSort('yellowCards')}
-                          className="py-3.5 text-center cursor-pointer hover:text-red-400 select-none"
-                        >
-                          <span className="inline-flex items-center gap-1">
-                            Tarj. <ArrowUpDown className="w-3 h-3" />
-                          </span>
-                        </th>
-                        <th
-                          onClick={() => handleSort('conceded')}
-                          className="py-3.5 pr-4 text-right cursor-pointer hover:text-red-400 select-none"
-                        >
-                          <span className="inline-flex items-center justify-end gap-1">
-                            Enc. <ArrowUpDown className="w-3 h-3" />
-                          </span>
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-zinc-800/60 text-sm">
-                      {filteredAndSortedPlayers.map((player) => (
-                        <tr
-                          key={player.id}
-                          onClick={() => setSelectedPlayerModal(player)}
-                          className="hover:bg-zinc-900/80 cursor-pointer transition-colors"
-                        >
-                          <td className="py-3.5 pl-4">
-                            <p className="font-bold text-white">{player.name}</p>
-                          </td>
-                          <td className="py-3.5">
-                            <span
-                              className={`inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${getRoleBadgeStyle(
-                                player.role
-                              )}`}
-                            >
-                              {player.role}
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-1 pt-2 border-t border-zinc-800/80 text-center">
+                          <div className="bg-zinc-950/80 rounded-lg py-1 px-0.5">
+                            <span className="text-[9px] text-zinc-500 uppercase block leading-none">
+                              PJ
                             </span>
-                          </td>
-                          <td className="py-3.5 text-center font-semibold text-zinc-300">
-                            {player.pj}
-                          </td>
-                          <td className="py-3.5 text-center font-black text-white">
-                            {player.goals}
-                          </td>
-                          <td className="py-3.5 text-center text-zinc-300">{player.assists}</td>
-                          <td className="py-3.5 text-center font-black text-red-400">
-                            {player.goals + player.assists}
-                          </td>
-                          <td className="py-3.5 text-center font-bold text-amber-400">
-                            {player.mvp > 0 ? `★ ${player.mvp}` : '0'}
-                          </td>
-                          <td className="py-3.5 text-center">
-                            {player.yellowCards > 0 || player.redCards > 0 ? (
-                              <div className="inline-flex items-center gap-1 flex-wrap justify-center">
-                                {player.yellowCards > 0 && (
-                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
-                                    🟨 {player.yellowCards}
-                                  </span>
-                                )}
-                                {player.redCards > 0 && (
-                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-bold">
-                                    🟥 {player.redCards}
-                                  </span>
-                                )}
+                            <span className="text-xs font-black text-white mt-0.5 block">
+                              {player.pj}
+                            </span>
+                          </div>
+                          {player.role === 'Portero' ? (
+                            <>
+                              <div className="bg-zinc-950/80 rounded-lg py-1 px-0.5">
+                                <span className="text-[9px] text-zinc-500 uppercase block leading-none">
+                                  Enc
+                                </span>
+                                <span className="text-xs font-black text-red-400 mt-0.5 block">
+                                  {player.conceded}
+                                </span>
                               </div>
-                            ) : (
-                              <span className="text-zinc-600">0</span>
-                            )}
-                          </td>
-                          <td className="py-3.5 pr-4 text-right font-semibold text-zinc-400">
-                            {player.role === 'Portero' ? `${player.conceded}` : '—'}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                              <div className="bg-zinc-950/80 rounded-lg py-1 px-0.5">
+                                <span className="text-[9px] text-zinc-500 uppercase block leading-none">
+                                  MVP
+                                </span>
+                                <span className="text-xs font-black text-amber-400 mt-0.5 block">
+                                  {player.mvp}
+                                </span>
+                              </div>
+                            </>
+                          ) : (
+                            <>
+                              <div className="bg-zinc-950/80 rounded-lg py-1 px-0.5">
+                                <span className="text-[9px] text-zinc-500 uppercase block leading-none">
+                                  G
+                                </span>
+                                <span className="text-xs font-black text-emerald-400 mt-0.5 block">
+                                  {player.goals}
+                                </span>
+                              </div>
+                              <div className="bg-zinc-950/80 rounded-lg py-1 px-0.5">
+                                <span className="text-[9px] text-zinc-500 uppercase block leading-none">
+                                  A
+                                </span>
+                                <span className="text-xs font-black text-sky-400 mt-0.5 block">
+                                  {player.assists}
+                                </span>
+                              </div>
+                            </>
+                          )}
+                        </div>
+
+                        <div className="flex items-center justify-center gap-1.5 text-[10px] font-bold pt-0.5 min-h-[18px]">
+                          {player.mvp > 0 && (
+                            <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                              ★ {player.mvp}
+                            </span>
+                          )}
+                          {player.yellowCards > 0 && (
+                            <span className="px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300">
+                              🟨 {player.yellowCards}
+                            </span>
+                          )}
+                          {player.redCards > 0 && (
+                            <span className="px-1.5 py-0.5 rounded bg-red-500/20 text-red-300">
+                              🟥 {player.redCards}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+
+                  {/* Tarjeta del Míster Antonio Mayo */}
+                  {roleFilter === 'Todos' &&
+                    coachProfile.name.toLowerCase().includes(searchQuery.toLowerCase()) && (
+                      <div
+                        onClick={() => setSelectedPlayerModal(coachProfile)}
+                        className="group relative bg-gradient-to-b from-amber-950/30 via-[#121215] to-[#0d0d10] border border-amber-500/40 hover:border-amber-400 rounded-2xl pt-20 sm:pt-24 pb-3 px-3 cursor-pointer transition-all hover:-translate-y-1 shadow-lg hover:shadow-amber-950/25 flex flex-col justify-between"
+                      >
+                        <div className="absolute -top-9 left-1/2 -translate-x-1/2 w-[112px] sm:w-[128px] h-[126px] sm:h-[144px] pointer-events-none flex items-end justify-center">
+                          <img
+                            src={getPlayerImage('coach')}
+                            alt={coachProfile.name}
+                            className="w-full h-full object-contain object-bottom drop-shadow-[0_12px_18px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+
+                        <div className="relative z-10 text-center space-y-1.5 mt-1">
+                          <div className="bg-gradient-to-t from-[#121215] via-[#121215]/95 to-transparent pt-2">
+                            <h4 className="font-black text-sm sm:text-base text-white truncate">
+                              {coachProfile.name}
+                            </h4>
+                            <span className="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-bold border bg-amber-500/15 text-amber-300 border-amber-500/40">
+                              Míster · Cuerpo Técnico
+                            </span>
+                          </div>
+
+                          <div className="grid grid-cols-3 gap-1 pt-2 border-t border-zinc-800/80 text-center">
+                            <div className="bg-zinc-950/80 rounded-lg py-1 px-0.5">
+                              <span className="text-[9px] text-zinc-500 uppercase block leading-none">
+                                PJ
+                              </span>
+                              <span className="text-xs font-black text-white mt-0.5 block">
+                                {ourRow?.pj ?? 0}
+                              </span>
+                            </div>
+                            <div className="bg-zinc-950/80 rounded-lg py-1 px-0.5">
+                              <span className="text-[9px] text-zinc-500 uppercase block leading-none">
+                                V-E-D
+                              </span>
+                              <span className="text-[11px] font-black text-emerald-400 mt-0.5 block">
+                                {ourRow?.pg ?? 0}-{ourRow?.pe ?? 0}-{ourRow?.pp ?? 0}
+                              </span>
+                            </div>
+                            <div className="bg-zinc-950/80 rounded-lg py-1 px-0.5">
+                              <span className="text-[9px] text-zinc-500 uppercase block leading-none">
+                                Pts
+                              </span>
+                              <span className="text-xs font-black text-amber-400 mt-0.5 block">
+                                {ourRow?.puntos ?? 0}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-center text-[10px] font-bold text-amber-300/90 pt-0.5 min-h-[18px]">
+                            Ver ficha del míster ↗
+                          </div>
+                        </div>
+                      </div>
+                    )}
                 </div>
-              </div>
+              ) : (
+                <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse min-w-[720px]">
+                      <thead>
+                        <tr className="border-b border-zinc-800 text-[11px] uppercase text-zinc-400 bg-zinc-950/50">
+                          <th className="py-3.5 pl-4">Jugador</th>
+                          <th className="py-3.5">Posición</th>
+                          <th
+                            onClick={() => handleSort('pj')}
+                            className="py-3.5 text-center cursor-pointer hover:text-red-400 select-none"
+                          >
+                            <span className="inline-flex items-center gap-1">
+                              PJ <ArrowUpDown className="w-3 h-3" />
+                            </span>
+                          </th>
+                          <th
+                            onClick={() => handleSort('goals')}
+                            className="py-3.5 text-center cursor-pointer hover:text-red-400 select-none"
+                          >
+                            <span className="inline-flex items-center gap-1">
+                              Goles <ArrowUpDown className="w-3 h-3" />
+                            </span>
+                          </th>
+                          <th
+                            onClick={() => handleSort('assists')}
+                            className="py-3.5 text-center cursor-pointer hover:text-red-400 select-none"
+                          >
+                            <span className="inline-flex items-center gap-1">
+                              Asist. <ArrowUpDown className="w-3 h-3" />
+                            </span>
+                          </th>
+                          <th
+                            onClick={() => handleSort('ga')}
+                            className="py-3.5 text-center cursor-pointer hover:text-red-400 select-none"
+                          >
+                            <span className="inline-flex items-center gap-1">
+                              G+A <ArrowUpDown className="w-3 h-3" />
+                            </span>
+                          </th>
+                          <th
+                            onClick={() => handleSort('mvp')}
+                            className="py-3.5 text-center cursor-pointer hover:text-red-400 select-none"
+                          >
+                            <span className="inline-flex items-center gap-1">
+                              MVP <ArrowUpDown className="w-3 h-3" />
+                            </span>
+                          </th>
+                          <th
+                            onClick={() => handleSort('yellowCards')}
+                            className="py-3.5 text-center cursor-pointer hover:text-red-400 select-none"
+                          >
+                            <span className="inline-flex items-center gap-1">
+                              Tarj. <ArrowUpDown className="w-3 h-3" />
+                            </span>
+                          </th>
+                          <th
+                            onClick={() => handleSort('conceded')}
+                            className="py-3.5 pr-4 text-right cursor-pointer hover:text-red-400 select-none"
+                          >
+                            <span className="inline-flex items-center justify-end gap-1">
+                              Enc. <ArrowUpDown className="w-3 h-3" />
+                            </span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-zinc-800/60 text-sm">
+                        {filteredAndSortedPlayers.map((player) => (
+                          <tr
+                            key={player.id}
+                            onClick={() => setSelectedPlayerModal(player)}
+                            className="hover:bg-zinc-900/80 cursor-pointer transition-colors"
+                          >
+                            <td className="py-3.5 pl-4">
+                              <p className="font-bold text-white">{player.name}</p>
+                            </td>
+                            <td className="py-3.5">
+                              <span
+                                className={`inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${getRoleBadgeStyle(
+                                  player.role
+                                )}`}
+                              >
+                                {player.role}
+                              </span>
+                            </td>
+                            <td className="py-3.5 text-center font-semibold text-zinc-300">
+                              {player.pj}
+                            </td>
+                            <td className="py-3.5 text-center font-black text-white">
+                              {player.goals}
+                            </td>
+                            <td className="py-3.5 text-center text-zinc-300">{player.assists}</td>
+                            <td className="py-3.5 text-center font-black text-red-400">
+                              {player.goals + player.assists}
+                            </td>
+                            <td className="py-3.5 text-center font-bold text-amber-400">
+                              {player.mvp > 0 ? `★ ${player.mvp}` : '0'}
+                            </td>
+                            <td className="py-3.5 text-center">
+                              {player.yellowCards > 0 || player.redCards > 0 ? (
+                                <div className="inline-flex items-center gap-1 flex-wrap justify-center">
+                                  {player.yellowCards > 0 && (
+                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
+                                      🟨 {player.yellowCards}
+                                    </span>
+                                  )}
+                                  {player.redCards > 0 && (
+                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-bold">
+                                      🟥 {player.redCards}
+                                    </span>
+                                  )}
+                                </div>
+                              ) : (
+                                <span className="text-zinc-600">0</span>
+                              )}
+                            </td>
+                            <td className="py-3.5 pr-4 text-right font-semibold text-zinc-400">
+                              {player.role === 'Portero' ? `${player.conceded}` : '—'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -5013,93 +5227,328 @@ export default function App() {
       )}
 
       {/* ====================================================================
-          MODAL: PERFIL DEL JUGADOR
+          MODAL: PERFIL DEL JUGADOR / MÍSTER (DETALLE COMPLETO)
       ==================================================================== */}
-      {selectedPlayerModal && (
-        <div
-          onClick={() => setSelectedPlayerModal(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
-        >
+      {selectedPlayerModal && (() => {
+        const isCoach = Boolean(selectedPlayerModal.isCoach);
+        const playerMatchLog = isCoach
+          ? recentOurMatches.map((m) => {
+              const isHome = m.homeId === 't1';
+              const gf = isHome ? m.homeGoals : m.awayGoals;
+              const gc = isHome ? m.awayGoals : m.homeGoals;
+              const rivalName = getTeamName(isHome ? m.awayId : m.homeId);
+              const result = gf > gc ? 'W' : gf < gc ? 'L' : 'D';
+              return { match: m, isHome, gf, gc, rivalName, result };
+            })
+          : recentOurMatches
+              .map((m) => {
+                const entry = (playerMatchStatsData[m.id] || []).find(
+                  (s) => s.playerId === selectedPlayerModal.id
+                );
+                if (!entry) return null;
+                const isHome = m.homeId === 't1';
+                const rivalName = getTeamName(isHome ? m.awayId : m.homeId);
+                return { match: m, entry, rivalName, isHome };
+              })
+              .filter(Boolean);
+
+        const totalSaves = !isCoach
+          ? playerMatchLog.reduce((sum, item) => sum + (item.entry.saves || 0), 0)
+          : 0;
+        const gaTotal = !isCoach
+          ? selectedPlayerModal.goals + selectedPlayerModal.assists
+          : 0;
+        const goalsPerGame =
+          !isCoach && selectedPlayerModal.pj > 0
+            ? (selectedPlayerModal.goals / selectedPlayerModal.pj).toFixed(2)
+            : '0.00';
+        const gaPerGame =
+          !isCoach && selectedPlayerModal.pj > 0
+            ? (gaTotal / selectedPlayerModal.pj).toFixed(2)
+            : '0.00';
+        const concededPerGame =
+          !isCoach && selectedPlayerModal.role === 'Portero' && selectedPlayerModal.pj > 0
+            ? (selectedPlayerModal.conceded / selectedPlayerModal.pj).toFixed(2)
+            : '0.00';
+
+        return (
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-[#121215] border border-zinc-800 rounded-2xl shadow-2xl p-6 space-y-5"
+            onClick={() => setSelectedPlayerModal(null)}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 pt-16 sm:pt-20 overflow-y-auto"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
-              <div>
-                <h4 className="text-xl font-black text-white">{selectedPlayerModal.name}</h4>
-                <span
-                  className={`inline-block mt-1 px-2.5 py-0.5 rounded-md text-xs font-bold border ${getRoleBadgeStyle(
-                    selectedPlayerModal.role
-                  )}`}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-2xl max-h-[82vh] overflow-visible bg-[#121215] border border-zinc-800 rounded-2xl shadow-2xl p-5 sm:p-6 pt-6 sm:pt-7 space-y-5 mt-10 sm:mt-12"
+            >
+              {/* Cabecera con foto grande que sobresale hacia arriba */}
+              <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4 relative">
+                <div className="flex items-end gap-4 sm:gap-5 min-w-0">
+                  <div className="relative -mt-20 sm:-mt-28 w-28 h-36 sm:w-36 sm:h-44 flex items-end justify-center shrink-0 overflow-visible pointer-events-none">
+                    <img
+                      src={getPlayerImage(selectedPlayerModal.id)}
+                      alt={selectedPlayerModal.name}
+                      className="w-[115%] h-[115%] max-w-none object-contain object-bottom drop-shadow-[0_14px_20px_rgba(0,0,0,0.9)] pointer-events-none"
+                    />
+                  </div>
+                  <div className="min-w-0 pb-1">
+                    <h4 className="text-xl sm:text-2xl font-black text-white truncate">
+                      {selectedPlayerModal.name}
+                    </h4>
+                    <span
+                      className={`inline-block mt-1 px-2.5 py-0.5 rounded-md text-xs font-bold border ${
+                        isCoach
+                          ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+                          : getRoleBadgeStyle(selectedPlayerModal.role)
+                      }`}
+                    >
+                      {isCoach ? 'Entrenador · Cuerpo Técnico' : selectedPlayerModal.role}
+                    </span>
+                    <p className="text-xs text-zinc-400 mt-1.5">
+                      {isCoach
+                        ? `${settingsData.displayName} · ${settingsData.division}`
+                        : `Partidos convocados en acta: ${playerMatchLog.length} de ${recentOurMatches.length}`}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedPlayerModal(null)}
+                  className="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white shrink-0 cursor-pointer"
                 >
-                  {selectedPlayerModal.role}
-                </span>
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedPlayerModal(null)}
-                className="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
 
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 text-center">
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] text-zinc-500 block">PJ</span>
-                <span className="text-base font-black text-white">{selectedPlayerModal.pj}</span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] text-zinc-500 block">Goles</span>
-                <span className="text-base font-black text-red-400">
-                  {selectedPlayerModal.goals}
-                </span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] text-zinc-500 block">Asist.</span>
-                <span className="text-base font-black text-emerald-400">
-                  {selectedPlayerModal.assists}
-                </span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] text-zinc-500 block">MVP</span>
-                <span className="text-base font-black text-amber-400">
-                  {selectedPlayerModal.mvp}
-                </span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] text-zinc-500 block">Amar.</span>
-                <span className="text-base font-black text-amber-300">
-                  {selectedPlayerModal.yellowCards}
-                </span>
-              </div>
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
-                <span className="text-[10px] text-zinc-500 block">Rojas</span>
-                <span className="text-base font-black text-red-400">
-                  {selectedPlayerModal.redCards || 0}
-                </span>
-              </div>
-            </div>
+              {isCoach ? (
+                <>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 text-center">
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                      <span className="text-[10px] text-zinc-500 block">PJ</span>
+                      <span className="text-base font-black text-white">{ourRow?.pj ?? 0}</span>
+                    </div>
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                      <span className="text-[10px] text-zinc-500 block">PG</span>
+                      <span className="text-base font-black text-emerald-400">{ourRow?.pg ?? 0}</span>
+                    </div>
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                      <span className="text-[10px] text-zinc-500 block">PE</span>
+                      <span className="text-base font-black text-zinc-200">{ourRow?.pe ?? 0}</span>
+                    </div>
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                      <span className="text-[10px] text-zinc-500 block">PP</span>
+                      <span className="text-base font-black text-red-400">{ourRow?.pp ?? 0}</span>
+                    </div>
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                      <span className="text-[10px] text-zinc-500 block">Puntos</span>
+                      <span className="text-base font-black text-amber-400">{ourRow?.puntos ?? 0}</span>
+                    </div>
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                      <span className="text-[10px] text-zinc-500 block">TF / TC</span>
+                      <span className="text-sm font-black text-white">
+                        {ourRow?.tf ?? 0}/{ourRow?.tc ?? 0}
+                      </span>
+                    </div>
+                  </div>
 
-            {selectedPlayerModal.role === 'Portero' && (
-              <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-center text-xs text-zinc-300">
-                Goles encajados en temporada:{' '}
-                <strong className="text-red-400 text-sm">{selectedPlayerModal.conceded}</strong>
-              </div>
-            )}
+                  <div className="space-y-2">
+                    <h5 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                      Historial dirigido esta temporada ({playerMatchLog.length})
+                    </h5>
+                    <div className="space-y-2">
+                      {playerMatchLog.map((item) => (
+                        <div
+                          key={item.match.id}
+                          onClick={() => {
+                            setSelectedPlayerModal(null);
+                            setSelectedPostMatchId(item.match.id);
+                            setActiveTab('postmatch');
+                          }}
+                          className="bg-zinc-950 hover:bg-zinc-900 border border-zinc-800/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
+                        >
+                          <div className="min-w-0">
+                            <span className="text-[10px] text-zinc-500 block">
+                              J{item.match.matchday} · {item.match.date} · {item.isHome ? 'Local' : 'Visitante'}
+                            </span>
+                            <span className="font-bold text-zinc-200 truncate block">
+                              vs {item.rivalName}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 font-black text-white">
+                              {item.match.homeGoals} - {item.match.awayGoals}
+                            </span>
+                            {renderFormPill(item.result, item.match.matchday)}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 text-center">
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                      <span className="text-[10px] text-zinc-500 block">PJ</span>
+                      <span className="text-base font-black text-white">{selectedPlayerModal.pj}</span>
+                    </div>
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                      <span className="text-[10px] text-zinc-500 block">Goles</span>
+                      <span className="text-base font-black text-emerald-400">
+                        {selectedPlayerModal.goals}
+                      </span>
+                    </div>
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                      <span className="text-[10px] text-zinc-500 block">Asist.</span>
+                      <span className="text-base font-black text-sky-400">
+                        {selectedPlayerModal.assists}
+                      </span>
+                    </div>
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                      <span className="text-[10px] text-zinc-500 block">G+A</span>
+                      <span className="text-base font-black text-red-400">{gaTotal}</span>
+                    </div>
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                      <span className="text-[10px] text-zinc-500 block">MVP</span>
+                      <span className="text-base font-black text-amber-400">
+                        {selectedPlayerModal.mvp}
+                      </span>
+                    </div>
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                      <span className="text-[10px] text-zinc-500 block">Tarj.</span>
+                      <span className="text-xs font-black text-amber-300">
+                        {selectedPlayerModal.yellowCards}🟨
+                        {(selectedPlayerModal.redCards || 0) > 0 && ` ${selectedPlayerModal.redCards}🟥`}
+                      </span>
+                    </div>
+                  </div>
 
-            <div className="pt-2 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setSelectedPlayerModal(null)}
-                className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold"
-              >
-                Cerrar
-              </button>
+                  {/* Promedios por partido */}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-center text-xs">
+                    <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3">
+                      <span className="text-[10px] text-zinc-500 uppercase block">Goles / PJ</span>
+                      <span className="text-sm font-black text-white mt-0.5 block">{goalsPerGame}</span>
+                    </div>
+                    <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl p-3">
+                      <span className="text-[10px] text-zinc-500 uppercase block">G+A / PJ</span>
+                      <span className="text-sm font-black text-red-400 mt-0.5 block">{gaPerGame}</span>
+                    </div>
+                    {selectedPlayerModal.role === 'Portero' ? (
+                      <div className="col-span-2 sm:col-span-1 bg-zinc-950/90 border border-zinc-800 rounded-xl p-3">
+                        <span className="text-[10px] text-zinc-500 uppercase block">
+                          Enc. / PJ · Paradas
+                        </span>
+                        <span className="text-sm font-black text-amber-300 mt-0.5 block">
+                          {concededPerGame} · {totalSaves} 🧤
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="col-span-2 sm:col-span-1 bg-zinc-950/90 border border-zinc-800 rounded-xl p-3">
+                        <span className="text-[10px] text-zinc-500 uppercase block">
+                          Participación
+                        </span>
+                        <span className="text-sm font-black text-emerald-400 mt-0.5 block">
+                          {recentOurMatches.length > 0
+                            ? `${Math.round((selectedPlayerModal.pj / recentOurMatches.length) * 100)}%`
+                            : '0%'}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Historial partido a partido */}
+                  <div className="space-y-2">
+                    <h5 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                      Rendimiento partido a partido ({playerMatchLog.length})
+                    </h5>
+                    {playerMatchLog.length === 0 ? (
+                      <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-center text-xs text-zinc-400">
+                        Sin minutos registrados todavía en las actas disputadas.
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        {playerMatchLog.map(({ match, entry, rivalName, isHome }) => (
+                          <div
+                            key={match.id}
+                            onClick={() => {
+                              setSelectedPlayerModal(null);
+                              setSelectedMatchModal(match);
+                            }}
+                            className="bg-zinc-950 hover:bg-zinc-900 border border-zinc-800/80 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
+                          >
+                            <div className="min-w-0">
+                              <span className="text-[10px] text-zinc-500 block">
+                                J{match.matchday} · {match.date} · {isHome ? 'Local' : 'Visitante'} ({match.homeGoals}-{match.awayGoals})
+                              </span>
+                              <span className="font-bold text-zinc-200 truncate block">
+                                vs {rivalName}
+                              </span>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {entry.mvp && (
+                                <span className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-black">
+                                  ★ MVP
+                                </span>
+                              )}
+                              {entry.goals > 0 && (
+                                <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold">
+                                  ⚽ {entry.goals}
+                                </span>
+                              )}
+                              {entry.assists > 0 && (
+                                <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 font-bold">
+                                  👟 {entry.assists}
+                                </span>
+                              )}
+                              {entry.saves > 0 && (
+                                <span className="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold">
+                                  🧤 {entry.saves}
+                                </span>
+                              )}
+                              {entry.conceded > 0 && (
+                                <span className="px-2 py-0.5 rounded bg-red-500/15 border border-red-500/30 text-red-300 font-bold">
+                                  {entry.conceded} enc.
+                                </span>
+                              )}
+                              {entry.red ? (
+                                <span className="px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-300 font-black">
+                                  🟥
+                                </span>
+                              ) : entry.yellow > 0 ? (
+                                <span className="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold">
+                                  🟨 {entry.yellow}
+                                </span>
+                              ) : null}
+                              {!entry.mvp &&
+                                entry.goals === 0 &&
+                                entry.assists === 0 &&
+                                !entry.saves &&
+                                !entry.conceded &&
+                                !entry.red &&
+                                entry.yellow === 0 && (
+                                  <span className="text-zinc-500">Jugó</span>
+                                )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
+
+              <div className="pt-2 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPlayerModal(null)}
+                  className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold cursor-pointer"
+                >
+                  Cerrar
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }
