@@ -70,7 +70,7 @@ const teamsData = [
   { id: 't2', name: 'LA BALOMPÉDICA', shortName: 'BALOMPÉDICA', isOurs: false, pnp: 0 },
   { id: 't3', name: 'LA ORDEN F. S.', shortName: 'LA ORDEN', isOurs: false, pnp: 0 },
   { id: 't4', name: 'BDP POST PARTIDO', shortName: 'BDP', isOurs: false, pnp: 0 },
-  { id: 't5', name: 'GOAT F.C.', shortName: 'GOAT', isOurs: false, pnp: 0 },
+  { id: 't5', name: 'GOAT F.C.', shortName: 'GOAT', isOurs: false, pnp: 1 },
   { id: 't6', name: 'BATMÓVIL F.C.', shortName: 'BATMÓVIL', isOurs: false, pnp: 0 },
   { id: 't7', name: 'DEPORTIVO DE TRIANA', shortName: 'TRIANA', isOurs: false, pnp: 0 },
   { id: 't8', name: 'ISS PRO 2027', shortName: 'ISS PRO', isOurs: false, pnp: 0 },
@@ -93,6 +93,10 @@ const teamInstagramLinks = {
   t5: {
     handle: '@goatfs_',
     url: 'https://www.instagram.com/goatfs_?fqnt=Nmh1aWphMTF3MWt3',
+  },
+  t6: {
+    handle: '@batmovilfc',
+    url: 'https://www.instagram.com/batmovilfc?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw==',
   },
   t7: {
     handle: '@deportivo.triana',
@@ -135,7 +139,7 @@ const matchesData = [
   // Jornada 6
   { id: 'j6-batmovil-tios', matchday: 6, date: '20/12/2026', time: '10:00', homeId: 't6', awayId: 't1', homeGoals: 5, awayGoals: 2, played: true, venue: 'CD. TIRO DE LINEA PABELLON-C/ LORA DEL RIO, S/N', obs: 'DOMINGO' },
   { id: 'j6-iss-orden', matchday: 6, date: '19/12/2026', time: '18:00', homeId: 't8', awayId: 't3', homeGoals: 3, awayGoals: 5, played: true, venue: 'CD. TIRO DE LINEA PABELLON-C/ LORA DEL RIO, S/N', obs: 'SABADO' },
-  { id: 'j6-goat-triana', matchday: 6, date: 'Sin fecha', time: '', homeId: 't5', awayId: 't7', homeGoals: null, awayGoals: null, played: false, postponed: true, postponedReason: 'Aplazado (lluvia) · Sin fecha', venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'APLAZADO' },
+  { id: 'j6-goat-triana', matchday: 6, date: '-', time: '', homeId: 't5', awayId: 't7', homeGoals: 0, awayGoals: 3, played: true, postponed: false, venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'SUSPENDIDO ART12 CC7 · No Presentado' },
   { id: 'j6-balompedica-bdp', matchday: 6, date: '17/12/2026', time: '21:00', homeId: 't2', awayId: 't4', homeGoals: 4, awayGoals: 2, played: true, venue: 'CD. VEGA DE TRIANA FS PISTA-3-CARRETERA MURO DEFENSA S/N', obs: 'JUEVES' },
 
   // Jornada 7
@@ -189,7 +193,7 @@ const matchesData = [
 
 // 14 jugadores reales con posiciones exactas y estadísticas reales
 const playersData = [
-  { id: 'p1', name: 'José', role: 'Portero', pj: 5, goals: 0, assists: 0, mvp: 1, yellowCards: 0, redCards: 0, conceded: 10 },
+  { id: 'p1', name: 'José', role: 'Portero', pj: 5, goals: 0, assists: 0, mvp: 2, yellowCards: 0, redCards: 0, conceded: 10 },
   { id: 'p2', name: 'Esteban', role: 'Delantero', pj: 5, goals: 2, assists: 2, mvp: 1, yellowCards: 5, redCards: 1, conceded: 0 },
   { id: 'p3', name: 'Antonio', role: 'Medio', pj: 5, goals: 2, assists: 2, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
   { id: 'p4', name: 'Isra', role: 'Delantero', pj: 5, goals: 4, assists: 0, mvp: 3, yellowCards: 1, redCards: 0, conceded: 0 },
@@ -225,6 +229,62 @@ const squadImages = {
 };
 
 const getPlayerImage = (playerId) => squadImages[playerId] || squadImages.p14;
+
+// Enlaces oficiales de Instagram por jugador (Dani y el míster sin enlace)
+const playerInstagramLinks = {
+  p1: {
+    handle: '@josee_ms31',
+    url: 'https://www.instagram.com/josee_ms31/',
+  },
+  p2: {
+    handle: '@estebandpm05',
+    url: 'https://www.instagram.com/estebandpm05/',
+  },
+  p3: {
+    handle: '@antonio.j.mayo',
+    url: 'https://www.instagram.com/antonio.j.mayo/',
+  },
+  p4: {
+    handle: '@israa__17_',
+    url: 'https://www.instagram.com/israa__17_/',
+  },
+  p5: {
+    handle: '@hectornf_',
+    url: 'https://www.instagram.com/hectornf_/',
+  },
+  p6: {
+    handle: '@javims.mp3',
+    url: 'https://www.instagram.com/javims.mp3/',
+  },
+  p7: {
+    handle: '@alegoomezz_',
+    url: 'https://www.instagram.com/alegoomezz_/',
+  },
+  p8: {
+    handle: '@mariomarhid',
+    url: 'https://www.instagram.com/mariomarhid/',
+  },
+  p9: {
+    handle: '@ddavidd_gs',
+    url: 'https://www.instagram.com/ddavidd_gs/',
+  },
+  p10: {
+    handle: '@raullberraqueroo_',
+    url: 'https://www.instagram.com/raullberraqueroo_/',
+  },
+  p11: {
+    handle: '@rafaguerreeroo',
+    url: 'https://www.instagram.com/rafaguerreeroo/',
+  },
+  p12: {
+    handle: '@berraqueroivan',
+    url: 'https://www.instagram.com/berraqueroivan/',
+  },
+  p13: {
+    handle: '@mario_silac',
+    url: 'https://www.instagram.com/mario_silac/',
+  },
+};
 
 const coachProfile = {
   id: 'coach',
@@ -286,7 +346,7 @@ const playerMatchStatsData = {
     { playerId: 'p11', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
   ],
   'j6-batmovil-tios': [
-    { playerId: 'p1', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 5 },
+    { playerId: 'p1', goals: 0, assists: 0, mvp: true, yellow: 0, red: false, saves: 6, conceded: 5 },
     { playerId: 'p3', goals: 0, assists: 1, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p6', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p8', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
@@ -581,17 +641,17 @@ const postMatchReportsData = {
     matchday: 6,
     recordedAt: '20/12/2026',
     finalScore: { home: 5, away: 2 },
-    mvpStatus: 'Pendiente de decidir',
+    mvpStatus: 'Decidido: José',
     standingsConsequence:
       'Derrota por 5-2 en la Jornada 6; LOS TIOS FC se mantiene con 10 puntos.',
     automaticConclusion:
-      'Derrota por 5-2 ante BATMÓVIL F.C. con tantos de Javier y Mario y asistencia de Antonio. MVP pendiente de decisión.',
+      'Derrota por 5-2 ante BATMÓVIL F.C. con tantos de Javier y Mario y asistencia de Antonio. MVP para José con 6 paradas.',
     chronicle:
-      'LOS TIOS FC cayó por 5-2 en su visita a BATMÓVIL F.C. en la Jornada 6. Los goles de LOS TIOS FC fueron obra de Javier y Mario, con una asistencia de Antonio. El premio MVP y el análisis postpartido del míster quedan pendientes de confirmación.',
+      'LOS TIOS FC cayó por 5-2 en su visita a BATMÓVIL F.C. en la Jornada 6. Los goles de LOS TIOS FC fueron obra de Javier y Mario, con una asistencia de Antonio. José fue elegido MVP del encuentro tras realizar 6 paradas.',
     tacticalNotes: [
       'Goles de LOS TIOS FC: Javier (1) y Mario (1).',
       'Asistencia de LOS TIOS FC: Antonio (1).',
-      'MVP del encuentro: pendiente de decidir.',
+      'MVP del encuentro: José (6 paradas).',
     ],
   },
 };
@@ -5253,15 +5313,28 @@ export default function App() {
                     <h4 className="text-xl sm:text-2xl font-black text-white truncate">
                       {selectedPlayerModal.name}
                     </h4>
-                    <span
-                      className={`inline-block mt-1 px-2.5 py-0.5 rounded-md text-xs font-bold border ${
-                        isCoach
-                          ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
-                          : getRoleBadgeStyle(selectedPlayerModal.role)
-                      }`}
-                    >
-                      {isCoach ? 'Entrenador · Cuerpo Técnico' : selectedPlayerModal.role}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2 mt-1">
+                      <span
+                        className={`inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border ${
+                          isCoach
+                            ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+                            : getRoleBadgeStyle(selectedPlayerModal.role)
+                        }`}
+                      >
+                        {isCoach ? 'Entrenador · Cuerpo Técnico' : selectedPlayerModal.role}
+                      </span>
+                      {!isCoach && playerInstagramLinks[selectedPlayerModal.id] && (
+                        <a
+                          href={playerInstagramLinks[selectedPlayerModal.id].url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-bold bg-pink-500/15 hover:bg-pink-500/25 text-pink-300 border border-pink-500/30 transition-colors"
+                        >
+                          <Instagram className="w-3.5 h-3.5" />
+                          <span>{playerInstagramLinks[selectedPlayerModal.id].handle}</span>
+                        </a>
+                      )}
+                    </div>
                     <p className="text-xs text-zinc-400 mt-1.5">
                       {isCoach
                         ? `${settingsData.displayName} · ${settingsData.division}`
