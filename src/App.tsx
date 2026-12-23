@@ -190,23 +190,23 @@ const matchesData = [
   { id: 'j14-goat-orden', matchday: 14, date: '14/03/2027', time: '12:00', homeId: 't5', awayId: 't3', homeGoals: null, awayGoals: null, played: false, venue: 'CD. VEGA DE TRIANA FS PISTA-4-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
   { id: 'j14-balompedica-tios', matchday: 14, date: '14/03/2027', time: '12:00', homeId: 't2', awayId: 't1', homeGoals: null, awayGoals: null, played: false, venue: 'CD. VEGA DE TRIANA FS PISTA-1-CARRETERA MURO DEFENSA S/N', obs: 'DOMINGO' },
 ];
-// 14 jugadores reales con posiciones exactas y estadísticas base
-// (pj, goles, asistencias, MVP, rojas y encajados se recalculan dinámicamente desde las actas)
+// 14 jugadores reales (fuente única de verdad: solo datos fijos del jugador;
+// todas las estadísticas se calculan automáticamente desde playerMatchStatsData)
 const rawPlayersData = [
-  { id: 'p1', name: 'José', role: 'Portero', pj: 5, goals: 0, assists: 0, mvp: 2, yellowCards: 0, redCards: 0, conceded: 10 },
-  { id: 'p2', name: 'Esteban', role: 'Delantero', pj: 5, goals: 2, assists: 2, mvp: 1, yellowCards: 5, redCards: 1, conceded: 0 },
-  { id: 'p3', name: 'Antonio', role: 'Medio', pj: 5, goals: 2, assists: 2, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
-  { id: 'p4', name: 'Isra', role: 'Delantero', pj: 5, goals: 4, assists: 0, mvp: 3, yellowCards: 1, redCards: 0, conceded: 0 },
-  { id: 'p5', name: 'Héctor', role: 'Defensa', pj: 5, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
-  { id: 'p6', name: 'Javier', role: 'Medio', pj: 5, goals: 2, assists: 0, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
-  { id: 'p7', name: 'Alejandro', role: 'Defensa', pj: 3, goals: 0, assists: 0, mvp: 0, yellowCards: 2, redCards: 0, conceded: 0 },
-  { id: 'p8', name: 'Mario', role: 'Medio', pj: 5, goals: 1, assists: 0, mvp: 0, yellowCards: 2, redCards: 0, conceded: 0 },
-  { id: 'p9', name: 'David', role: 'Defensa', pj: 1, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
-  { id: 'p10', name: 'Raúl', role: 'Defensa', pj: 2, goals: 0, assists: 1, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
-  { id: 'p11', name: 'Rafa', role: 'Delantero', pj: 3, goals: 0, assists: 0, mvp: 0, yellowCards: 1, redCards: 0, conceded: 0 },
-  { id: 'p12', name: 'Iván', role: 'Portero', pj: 1, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 4 },
-  { id: 'p13', name: 'Silva', role: 'Medio', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
-  { id: 'p14', name: 'Dani', role: 'Medio', pj: 0, goals: 0, assists: 0, mvp: 0, yellowCards: 0, redCards: 0, conceded: 0 },
+  { id: 'p1', name: 'José', role: 'Portero' },
+  { id: 'p2', name: 'Esteban', role: 'Delantero' },
+  { id: 'p3', name: 'Antonio', role: 'Medio' },
+  { id: 'p4', name: 'Isra', role: 'Delantero' },
+  { id: 'p5', name: 'Héctor', role: 'Defensa' },
+  { id: 'p6', name: 'Javier', role: 'Medio' },
+  { id: 'p7', name: 'Alejandro', role: 'Defensa' },
+  { id: 'p8', name: 'Mario', role: 'Medio' },
+  { id: 'p9', name: 'David', role: 'Defensa' },
+  { id: 'p10', name: 'Raúl', role: 'Defensa' },
+  { id: 'p11', name: 'Rafa', role: 'Delantero' },
+  { id: 'p12', name: 'Iván', role: 'Portero' },
+  { id: 'p13', name: 'Silva', role: 'Medio' },
+  { id: 'p14', name: 'Dani', role: 'Medio' },
 ];
 
 // Mapa de imágenes de la plantilla
@@ -304,6 +304,7 @@ const playerMatchStatsData = {
     { playerId: 'p6', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p7', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p8', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p9', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p10', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
   ],
   'j2-tios-goat': [
@@ -313,6 +314,7 @@ const playerMatchStatsData = {
     { playerId: 'p4', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p5', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p6', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p7', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p8', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p10', goals: 0, assists: 1, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
   ],
@@ -340,8 +342,8 @@ const playerMatchStatsData = {
     { playerId: 'p2', goals: 0, assists: 0, mvp: false, yellow: 2, red: true, saves: 0, conceded: 0 },
     { playerId: 'p3', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p4', goals: 0, assists: 0, mvp: true, yellow: 1, red: false, saves: 0, conceded: 0 },
-    { playerId: 'p5', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p6', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p7', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p8', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p11', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
   ],
@@ -357,24 +359,19 @@ const playerMatchStatsData = {
 };
 
 // Fuente única de verdad: calcula automáticamente los totales de cada jugador desde las actas
-// (para tarjetas amarillas conserva el máximo entre el total registrado y las actas para no perder amarillas históricas aún no volcadas)
 const playersData = rawPlayersData.map((player) => {
   const entries = Object.values(playerMatchStatsData)
     .flat()
     .filter((entry) => entry.playerId === player.id);
 
-  if (entries.length === 0) {
-    return player;
-  }
-
   const pj = entries.length;
   const goals = entries.reduce((sum, e) => sum + (e.goals || 0), 0);
   const assists = entries.reduce((sum, e) => sum + (e.assists || 0), 0);
   const mvp = entries.reduce((sum, e) => sum + (e.mvp ? 1 : 0), 0);
+  const yellowCards = entries.reduce((sum, e) => sum + (e.yellow || 0), 0);
   const redCards = entries.reduce((sum, e) => sum + (e.red ? 1 : 0), 0);
+  const saves = entries.reduce((sum, e) => sum + (e.saves || 0), 0);
   const conceded = entries.reduce((sum, e) => sum + (e.conceded || 0), 0);
-  const yellowFromLogs = entries.reduce((sum, e) => sum + (e.yellow || 0), 0);
-  const yellowCards = Math.max(player.yellowCards, yellowFromLogs);
 
   return {
     ...player,
@@ -384,6 +381,7 @@ const playersData = rawPlayersData.map((player) => {
     mvp,
     yellowCards,
     redCards,
+    saves,
     conceded,
   };
 });
@@ -1181,12 +1179,25 @@ function MatchdayEvolutionChart({
 // ============================================================================
 
 export default function App() {
+  const latestOurMatchInitial = useMemo(
+    () =>
+      matchesData
+        .filter((m) => m.played && (m.homeId === 't1' || m.awayId === 't1'))
+        .sort((a, b) => a.matchday - b.matchday)
+        .at(-1),
+    []
+  );
+
   const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard' | 'postmatch' | 'dossier' | 'league' | 'squad' | 'social'
-  const [selectedPostMatchId, setSelectedPostMatchId] = useState('j6-batmovil-tios');
+  const [selectedPostMatchId, setSelectedPostMatchId] = useState(
+    latestOurMatchInitial?.id || 'j1-iss-tios'
+  );
   const [dossierSection, setDossierSection] = useState('overview'); // 'overview' | 'common' | 'compare' | 'profile' | 'simulator' | 'reports'
   const [leagueSection, setLeagueSection] = useState('fixtures'); // 'fixtures' | 'global'
 
-  const [selectedMatchday, setSelectedMatchday] = useState(6);
+  const [selectedMatchday, setSelectedMatchday] = useState(
+    latestOurMatchInitial?.matchday || 1
+  );
   const [onlyOurMatches, setOnlyOurMatches] = useState(false);
 
   const [selectedTeamEvolutionId, setSelectedTeamEvolutionId] = useState('t3');
