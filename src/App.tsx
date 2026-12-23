@@ -4188,58 +4188,38 @@ export default function App() {
                           {selectedTeamEvolutionMatches.map((m) => (
                             <div
                               key={m.id}
-                              onClick={() =>
-                                (m.homeId === 't1' || m.awayId === 't1') && setSelectedMatchModal(m)
-                              }
-                              className={`bg-zinc-950/90 border border-zinc-800/90 rounded-xl p-3.5 flex flex-col justify-between gap-2 ${
-                                m.homeId === 't1' || m.awayId === 't1'
-                                  ? 'hover:border-red-500/50 cursor-pointer'
-                                  : ''
-                              }`}
+                              onClick={() => setSelectedMatchModal(m)}
+                              className="bg-zinc-950/90 hover:bg-zinc-900 border border-zinc-800/80 hover:border-sky-500/40 rounded-xl p-3.5 cursor-pointer transition-colors space-y-2"
                             >
                               <div className="flex items-center justify-between text-[11px] text-zinc-400">
                                 <span className="font-semibold text-zinc-300">
-                                  Jornada {m.matchday} · {m.obs} {m.date}
+                                  J{m.matchday} · {m.isHome ? 'Local' : 'Visitante'}
                                 </span>
-                                <div className="flex items-center gap-1.5">
-                                  <span className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[10px] font-bold text-zinc-400">
-                                    {m.isHome ? 'Local' : 'Visitante'}
-                                  </span>
-                                  {renderFormPill(m.result, m.matchday)}
-                                </div>
+                                {renderFormPill(m.result, m.matchday)}
                               </div>
 
                               <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
                                 <span
-                                  className={`flex-1 truncate ${
+                                  className={`font-bold truncate ${
                                     m.homeId === selectedTeamEvolutionId
-                                      ? 'font-black text-sky-300'
-                                      : m.homeId === 't1'
-                                      ? 'font-bold text-red-400'
-                                      : 'text-zinc-200 font-semibold'
+                                      ? 'text-sky-300'
+                                      : 'text-zinc-200'
                                   }`}
                                 >
                                   {getTeamName(m.homeId)}
                                 </span>
-                                <span className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 font-black text-white shrink-0">
+                                <span className="px-2.5 py-0.5 rounded-md bg-zinc-900 border border-zinc-700 font-black text-white shrink-0">
                                   {m.homeGoals} - {m.awayGoals}
                                 </span>
                                 <span
-                                  className={`flex-1 text-right truncate ${
+                                  className={`font-bold text-right truncate ${
                                     m.awayId === selectedTeamEvolutionId
-                                      ? 'font-black text-sky-300'
-                                      : m.awayId === 't1'
-                                      ? 'font-bold text-red-400'
-                                      : 'text-zinc-200 font-semibold'
+                                      ? 'text-sky-300'
+                                      : 'text-zinc-200'
                                   }`}
                                 >
                                   {getTeamName(m.awayId)}
                                 </span>
-                              </div>
-
-                              <div className="text-[10px] text-zinc-500 flex items-center gap-1 truncate pt-1 border-t border-zinc-800/60">
-                                <MapPin className="w-3 h-3 text-red-500/80 shrink-0" />
-                                <span className="truncate">{m.venue}</span>
                               </div>
                             </div>
                           ))}
@@ -4248,100 +4228,77 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {/* Rankings Rápidos de la Liga */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 space-y-2.5">
-                      <h5 className="text-xs font-black uppercase text-red-400">
-                        Equipos más goleadores (TF)
+                      <h5 className="text-xs font-black uppercase tracking-wider text-emerald-400">
+                        Más Goleadores (TF)
                       </h5>
                       {leagueGlobalMetrics.topScorers.slice(0, 4).map((t, i) => (
                         <div key={t.id} className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-zinc-200">
+                          <span className="text-zinc-200 font-semibold truncate">
                             {i + 1}. {t.name}
                           </span>
-                          <span className="font-black text-white">{t.tf} TF</span>
+                          <span className="font-black text-white">{t.tf}</span>
                         </div>
                       ))}
                     </div>
 
                     <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 space-y-2.5">
-                      <h5 className="text-xs font-black uppercase text-emerald-400">
-                        Menos tantos encajados (TC)
+                      <h5 className="text-xs font-black uppercase tracking-wider text-sky-400">
+                        Menos Encajados (TC)
                       </h5>
                       {leagueGlobalMetrics.bestDefenses.slice(0, 4).map((t, i) => (
                         <div key={t.id} className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-zinc-200">
+                          <span className="text-zinc-200 font-semibold truncate">
                             {i + 1}. {t.name}
                           </span>
-                          <span className="font-black text-emerald-300">{t.tc} TC</span>
+                          <span className="font-black text-white">{t.tc}</span>
                         </div>
                       ))}
                     </div>
 
                     <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 space-y-2.5">
-                      <h5 className="text-xs font-black uppercase text-amber-400">
-                        Mejores rachas de victorias
+                      <h5 className="text-xs font-black uppercase tracking-wider text-amber-400">
+                        Mejor Racha Victorias
                       </h5>
                       {leagueGlobalMetrics.bestStreaks.slice(0, 4).map((t, i) => (
                         <div key={t.id} className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-zinc-200">
+                          <span className="text-zinc-200 font-semibold truncate">
                             {i + 1}. {t.name}
                           </span>
-                          <span className="font-black text-amber-300">
-                            {t.streak.maxWinStreak}V seguidas
+                          <span className="font-black text-emerald-400">
+                            {t.streak.maxWinStreak}V
                           </span>
                         </div>
                       ))}
                     </div>
 
                     <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 space-y-2.5">
-                      <h5 className="text-xs font-black uppercase text-zinc-400">
-                        Mayores rachas de derrotas
-                      </h5>
-                      {leagueGlobalMetrics.worstStreaks.slice(0, 4).map((t, i) => (
-                        <div key={t.id} className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-zinc-200">
-                            {i + 1}. {t.name}
-                          </span>
-                          <span className="font-black text-red-400">
-                            {t.streak.maxLossStreak}D seguidas
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 space-y-2.5">
-                      <h5 className="text-xs font-black uppercase text-sky-400">
-                        Mayor subida de posiciones
+                      <h5 className="text-xs font-black uppercase tracking-wider text-red-400">
+                        Mayor Subida (J1 → Actual)
                       </h5>
                       {leagueGlobalMetrics.biggestClimbers.slice(0, 4).map((t, i) => (
                         <div key={t.id} className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-zinc-200">
-                            {i + 1}. {t.name} ({t.startPos}º→{t.endPos}º)
+                          <span className="text-zinc-200 font-semibold truncate">
+                            {i + 1}. {t.name}
                           </span>
-                          <span className="inline-flex items-center gap-1 font-black text-sky-300">
-                            <TrendingUp className="w-3.5 h-3.5" />
-                            {t.posChange >= 0 ? `+${t.posChange}` : t.posChange}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 space-y-2.5">
-                      <h5 className="text-xs font-black uppercase text-zinc-400">
-                        Mayor caída de posiciones
-                      </h5>
-                      {leagueGlobalMetrics.biggestFallers.slice(0, 4).map((t, i) => (
-                        <div key={t.id} className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-zinc-200">
-                            {i + 1}. {t.name} ({t.startPos}º→{t.endPos}º)
-                          </span>
-                          <span className="inline-flex items-center gap-1 font-black text-red-400">
-                            {t.posChange < 0 ? (
-                              <TrendingDown className="w-3.5 h-3.5" />
+                          <span className="font-black text-white flex items-center gap-0.5">
+                            {t.posChange > 0 ? (
+                              <>
+                                <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />+
+                                {t.posChange}
+                              </>
+                            ) : t.posChange < 0 ? (
+                              <>
+                                <TrendingDown className="w-3.5 h-3.5 text-red-400" />
+                                {t.posChange}
+                              </>
                             ) : (
-                              <Minus className="w-3.5 h-3.5" />
+                              <>
+                                <Minus className="w-3.5 h-3.5 text-zinc-500" />0
+                              </>
                             )}
-                            {t.posChange > 0 ? `+${t.posChange}` : t.posChange}
                           </span>
                         </div>
                       ))}
@@ -4353,69 +4310,53 @@ export default function App() {
           )}
 
           {/* ==============================================================
-              5. PLANTILLA & ESTADÍSTICAS REALES
+              5. PLANTILLA (14 JUGADORES REALES)
           ============================================================== */}
           {activeTab === 'squad' && (
             <div className="space-y-5">
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              {/* Resumen disciplinario (tarjetas amarillas y rojas) */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                 <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4">
                   <span className="text-[11px] font-bold uppercase text-zinc-500 block">
-                    Goles a Favor
+                    Goles / Asist.
                   </span>
-                  <span className="text-2xl font-black text-white mt-1 block">
-                    {squadTotals.goals}
-                  </span>
+                  <p className="text-xl font-black text-white mt-1">
+                    {squadTotals.goals} / {squadTotals.assists}
+                  </p>
                 </div>
                 <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4">
                   <span className="text-[11px] font-bold uppercase text-zinc-500 block">
-                    Goles Encajados
+                    MVPs Totales
                   </span>
-                  <span className="text-2xl font-black text-red-400 mt-1 block">
-                    {squadTotals.conceded}
-                  </span>
+                  <p className="text-xl font-black text-amber-400 mt-1">{squadTotals.mvp}</p>
                 </div>
-                <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4">
-                  <span className="text-[11px] font-bold uppercase text-zinc-500 block">
-                    Asistencias
+                <div className="bg-[#121215] border border-amber-500/30 rounded-2xl p-4">
+                  <span className="text-[11px] font-bold uppercase text-amber-300 block">
+                    Tarjetas Amarillas
                   </span>
-                  <span className="text-2xl font-black text-emerald-400 mt-1 block">
-                    {squadTotals.assists}
-                  </span>
+                  <p className="text-xl font-black text-amber-300 mt-1">
+                    🟨 {squadTotals.yellowCards}
+                  </p>
                 </div>
-                <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4">
-                  <span className="text-[11px] font-bold uppercase text-zinc-500 block">
-                    Premios MVP
+                <div className="bg-[#121215] border border-red-500/30 rounded-2xl p-4">
+                  <span className="text-[11px] font-bold uppercase text-red-400 block">
+                    Tarjetas Rojas
                   </span>
-                  <span className="text-2xl font-black text-amber-400 mt-1 block">
-                    {squadTotals.mvp}
-                  </span>
-                </div>
-                <div className="col-span-2 sm:col-span-1 bg-[#121215] border border-zinc-800/90 rounded-2xl p-4">
-                  <span className="text-[11px] font-bold uppercase text-zinc-500 block">
-                    Tarjetas
-                  </span>
-                  <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-2xl font-black text-amber-300">
-                      {squadTotals.yellowCards} 🟨
-                    </span>
-                    {squadTotals.redCards > 0 && (
-                      <span className="text-base font-black text-red-400">
-                        · {squadTotals.redCards} 🟥
-                      </span>
-                    )}
-                  </div>
+                  <p className="text-xl font-black text-red-400 mt-1">
+                    🟥 {squadTotals.redCards}
+                  </p>
                 </div>
               </div>
 
-              {/* Selector de vista: Vista general (por defecto) / Tabla */}
-              <div className="flex items-center justify-end">
+              {/* Selector Vista general (por defecto) / Tabla */}
+              <div className="flex items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-1 bg-[#121215] p-1 rounded-xl border border-zinc-800">
                   <button
                     type="button"
                     onClick={() => setSquadViewMode('cards')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       squadViewMode === 'cards'
-                        ? 'bg-red-600 text-white shadow-md shadow-red-600/20'
+                        ? 'bg-red-600 text-white shadow'
                         : 'text-zinc-400 hover:text-white'
                     }`}
                   >
@@ -4426,58 +4367,76 @@ export default function App() {
                     onClick={() => setSquadViewMode('table')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       squadViewMode === 'table'
-                        ? 'bg-red-600 text-white shadow-md shadow-red-600/20'
+                        ? 'bg-red-600 text-white shadow'
                         : 'text-zinc-400 hover:text-white'
                     }`}
                   >
                     Tabla
                   </button>
                 </div>
+                <span className="text-[11px] text-zinc-500 font-semibold">
+                  {filteredAndSortedPlayers.length} jugadores
+                </span>
               </div>
 
-              <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div className="relative flex-1 max-w-md">
+              {/* Buscador y filtros */}
+              <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                <div className="relative flex-1">
                   <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={`Buscar jugador de la plantilla (${playersData.length})...`}
-                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500"
+                    placeholder="Buscar jugador por nombre..."
+                    className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-500 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {['Todos', 'Portero', 'Defensa', 'Medio', 'Delantero'].map((pos) => (
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                  {['Todos', 'Portero', 'Defensa', 'Medio', 'Delantero'].map((role) => (
                     <button
-                      key={pos}
+                      key={role}
                       type="button"
-                      onClick={() => setRoleFilter(pos)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
-                        roleFilter === pos
-                          ? 'bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/20'
-                          : 'bg-zinc-950 text-zinc-400 border-zinc-800 hover:text-white'
+                      onClick={() => setRoleFilter(role)}
+                      className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                        roleFilter === role
+                          ? 'bg-red-600 text-white'
+                          : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
                       }`}
                     >
-                      {pos}
+                      {role}
                     </button>
                   ))}
                 </div>
               </div>
 
               {squadViewMode === 'cards' ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-16 pt-14">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-20 pt-14">
                   {filteredAndSortedPlayers.map((player) => (
                     <div
                       key={player.id}
                       onClick={() => setSelectedPlayerModal(player)}
-                      className="group relative bg-gradient-to-b from-zinc-900 via-[#121215] to-[#0d0d10] border border-zinc-800/90 hover:border-red-500/60 rounded-2xl pt-24 sm:pt-28 pb-3 px-3 cursor-pointer transition-all hover:-translate-y-1 shadow-lg hover:shadow-red-950/25 flex flex-col justify-between"
+                      className="group relative bg-gradient-to-b from-zinc-900/90 via-[#121215] to-[#0d0d10] border border-zinc-800/90 hover:border-red-500/70 rounded-2xl pt-24 sm:pt-28 pb-3 px-3 cursor-pointer transition-all hover:-translate-y-1 shadow-lg hover:shadow-red-950/25 flex flex-col justify-between"
                     >
-                      <div className="absolute -top-14 left-1/2 -translate-x-1/2 w-[150px] sm:w-[172px] h-[155px] sm:h-[175px] pointer-events-none flex items-start justify-center overflow-hidden">
+                      <div
+                        className="absolute -top-14 left-1/2 -translate-x-1/2 w-[150px] sm:w-[172px] h-[155px] sm:h-[175px] pointer-events-none flex items-start justify-center overflow-hidden"
+                        style={{
+                          WebkitMaskImage:
+                            'linear-gradient(to bottom, transparent 0%, black 4%, black 88%, transparent 100%)',
+                          maskImage:
+                            'linear-gradient(to bottom, transparent 0%, black 4%, black 88%, transparent 100%)',
+                        }}
+                      >
                         <img
                           src={getPlayerImage(player.id)}
                           alt={player.name}
                           className="w-full h-[132%] max-w-none object-contain object-top drop-shadow-[0_12px_18px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300"
+                          style={{
+                            WebkitMaskImage:
+                              'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)',
+                            maskImage:
+                              'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)',
+                          }}
                         />
                       </div>
 
@@ -5360,14 +5319,14 @@ export default function App() {
                           key={item.match.id}
                           onClick={() => {
                             setSelectedPlayerModal(null);
-                            setSelectedPostMatchId(item.match.id);
-                            setActiveTab('postmatch');
+                            setSelectedMatchModal(item.match);
                           }}
-                          className="bg-zinc-950 hover:bg-zinc-900 border border-zinc-800/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
+                          className="bg-zinc-950 border border-zinc-800/80 hover:border-amber-500/40 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
                         >
                           <div className="min-w-0">
                             <span className="text-[10px] text-zinc-500 block">
-                              J{item.match.matchday} · {item.match.date} · {item.isHome ? 'Local' : 'Visitante'}
+                              J{item.match.matchday} · {item.match.date} ·{' '}
+                              {item.isHome ? 'Local' : 'Visitante'}
                             </span>
                             <span className="font-bold text-zinc-200 truncate block">
                               vs {item.rivalName}
@@ -5473,14 +5432,14 @@ export default function App() {
                               setSelectedPlayerModal(null);
                               setSelectedMatchModal(match);
                             }}
-                            className="bg-zinc-950 hover:bg-zinc-900 border border-zinc-800/80 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
+                            className="bg-zinc-950 border border-zinc-800/80 hover:border-red-500/40 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs cursor-pointer transition-colors"
                           >
                             <div className="min-w-0">
                               <span className="text-[10px] text-zinc-500 block">
-                                J{match.matchday} · {match.date} · {isHome ? 'Local' : 'Visitante'} ({match.homeGoals}-{match.awayGoals})
+                                J{match.matchday} · {match.date} · {isHome ? 'Local' : 'Visitante'}
                               </span>
                               <span className="font-bold text-zinc-200 truncate block">
-                                vs {rivalName}
+                                vs {rivalName} ({match.homeGoals}-{match.awayGoals})
                               </span>
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5">
