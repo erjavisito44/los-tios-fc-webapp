@@ -4466,18 +4466,18 @@ export default function App() {
               </div>
 
               {squadViewMode === 'cards' ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-10 pt-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-16 pt-14">
                   {filteredAndSortedPlayers.map((player) => (
                     <div
                       key={player.id}
                       onClick={() => setSelectedPlayerModal(player)}
-                      className="group relative bg-gradient-to-b from-zinc-900 via-[#121215] to-[#0d0d10] border border-zinc-800/90 hover:border-red-500/60 rounded-2xl pt-20 sm:pt-24 pb-3 px-3 cursor-pointer transition-all hover:-translate-y-1 shadow-lg hover:shadow-red-950/25 flex flex-col justify-between"
+                      className="group relative bg-gradient-to-b from-zinc-900 via-[#121215] to-[#0d0d10] border border-zinc-800/90 hover:border-red-500/60 rounded-2xl pt-24 sm:pt-28 pb-3 px-3 cursor-pointer transition-all hover:-translate-y-1 shadow-lg hover:shadow-red-950/25 flex flex-col justify-between"
                     >
-                      <div className="absolute -top-9 left-1/2 -translate-x-1/2 w-[112px] sm:w-[128px] h-[126px] sm:h-[144px] pointer-events-none flex items-end justify-center">
+                      <div className="absolute -top-14 left-1/2 -translate-x-1/2 w-[150px] sm:w-[172px] h-[155px] sm:h-[175px] pointer-events-none flex items-start justify-center overflow-hidden">
                         <img
                           src={getPlayerImage(player.id)}
                           alt={player.name}
-                          className="w-full h-full object-contain object-bottom drop-shadow-[0_12px_18px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300"
+                          className="w-full h-[132%] max-w-none object-contain object-top drop-shadow-[0_12px_18px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
 
@@ -4571,13 +4571,13 @@ export default function App() {
                     coachProfile.name.toLowerCase().includes(searchQuery.toLowerCase()) && (
                       <div
                         onClick={() => setSelectedPlayerModal(coachProfile)}
-                        className="group relative bg-gradient-to-b from-amber-950/30 via-[#121215] to-[#0d0d10] border border-amber-500/40 hover:border-amber-400 rounded-2xl pt-20 sm:pt-24 pb-3 px-3 cursor-pointer transition-all hover:-translate-y-1 shadow-lg hover:shadow-amber-950/25 flex flex-col justify-between"
+                        className="group relative bg-gradient-to-b from-amber-950/30 via-[#121215] to-[#0d0d10] border border-amber-500/40 hover:border-amber-400 rounded-2xl pt-24 sm:pt-28 pb-3 px-3 cursor-pointer transition-all hover:-translate-y-1 shadow-lg hover:shadow-amber-950/25 flex flex-col justify-between"
                       >
-                        <div className="absolute -top-9 left-1/2 -translate-x-1/2 w-[112px] sm:w-[128px] h-[126px] sm:h-[144px] pointer-events-none flex items-end justify-center">
+                        <div className="absolute -top-14 left-1/2 -translate-x-1/2 w-[150px] sm:w-[172px] h-[155px] sm:h-[175px] pointer-events-none flex items-start justify-center overflow-hidden">
                           <img
                             src={getPlayerImage('coach')}
                             alt={coachProfile.name}
-                            className="w-full h-full object-contain object-bottom drop-shadow-[0_12px_18px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300"
+                            className="w-full h-[132%] max-w-none object-contain object-top drop-shadow-[0_12px_18px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300"
                           />
                         </div>
 
@@ -5283,11 +5283,11 @@ export default function App() {
               {/* Cabecera con foto grande que sobresale hacia arriba */}
               <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4 relative">
                 <div className="flex items-end gap-4 sm:gap-5 min-w-0">
-                  <div className="relative -mt-20 sm:-mt-28 w-28 h-36 sm:w-36 sm:h-44 flex items-end justify-center shrink-0 overflow-visible pointer-events-none">
+                  <div className="relative -mt-28 sm:-mt-36 w-36 h-40 sm:w-48 sm:h-52 flex items-start justify-center shrink-0 overflow-hidden pointer-events-none">
                     <img
                       src={getPlayerImage(selectedPlayerModal.id)}
                       alt={selectedPlayerModal.name}
-                      className="w-[115%] h-[115%] max-w-none object-contain object-bottom drop-shadow-[0_14px_20px_rgba(0,0,0,0.9)] pointer-events-none"
+                      className="w-[115%] h-[134%] max-w-none object-contain object-top drop-shadow-[0_14px_20px_rgba(0,0,0,0.9)] pointer-events-none"
                     />
                   </div>
                   <div className="min-w-0 pb-1">
