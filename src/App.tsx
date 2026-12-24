@@ -2416,14 +2416,24 @@ export default function App() {
                       realLeaders.pichichiFeatured &&
                       setSelectedPlayerModal(realLeaders.pichichiFeatured)
                     }
-                    className="group relative cursor-pointer bg-[#121215] hover:border-red-500/50 border border-zinc-800/90 rounded-2xl p-4 pr-20 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
+                    className="group relative cursor-pointer bg-[#121215] hover:border-red-500/50 border border-zinc-800/90 rounded-2xl p-4 pr-24 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
                   >
                     {realLeaders.pichichiFeatured && (
-                      <img
-                        src={getPlayerImage(realLeaders.pichichiFeatured.id)}
-                        alt={realLeaders.pichichiFeatured.name}
-                        className="absolute -top-4 right-1 w-20 h-28 object-contain object-bottom drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] pointer-events-none group-hover:scale-105 transition-transform duration-300"
-                      />
+                      <div
+                        className="absolute -top-4 right-1 w-24 h-28 overflow-hidden pointer-events-none"
+                        style={{
+                          WebkitMaskImage:
+                            'linear-gradient(to bottom, black 62%, transparent 96%)',
+                          maskImage:
+                            'linear-gradient(to bottom, black 62%, transparent 96%)',
+                        }}
+                      >
+                        <img
+                          src={getPlayerImage(realLeaders.pichichiFeatured.id)}
+                          alt={realLeaders.pichichiFeatured.name}
+                          className="w-full h-[185%] max-w-none object-cover object-[50%_6%] scale-125 origin-top drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] group-hover:scale-[1.32] transition-transform duration-300"
+                        />
+                      </div>
                     )}
                     <div className="relative z-10 flex items-center gap-1.5 text-zinc-400 mb-2">
                       <Goal className="w-4 h-4 text-red-500 shrink-0" />
@@ -2442,14 +2452,24 @@ export default function App() {
                       realLeaders.assisterFeatured &&
                       setSelectedPlayerModal(realLeaders.assisterFeatured)
                     }
-                    className="group relative cursor-pointer bg-[#121215] hover:border-red-500/50 border border-zinc-800/90 rounded-2xl p-4 pr-20 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
+                    className="group relative cursor-pointer bg-[#121215] hover:border-red-500/50 border border-zinc-800/90 rounded-2xl p-4 pr-24 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
                   >
                     {realLeaders.assisterFeatured && (
-                      <img
-                        src={getPlayerImage(realLeaders.assisterFeatured.id)}
-                        alt={realLeaders.assisterFeatured.name}
-                        className="absolute -top-4 right-1 w-20 h-28 object-contain object-bottom drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] pointer-events-none group-hover:scale-105 transition-transform duration-300"
-                      />
+                      <div
+                        className="absolute -top-4 right-1 w-24 h-28 overflow-hidden pointer-events-none"
+                        style={{
+                          WebkitMaskImage:
+                            'linear-gradient(to bottom, black 62%, transparent 96%)',
+                          maskImage:
+                            'linear-gradient(to bottom, black 62%, transparent 96%)',
+                        }}
+                      >
+                        <img
+                          src={getPlayerImage(realLeaders.assisterFeatured.id)}
+                          alt={realLeaders.assisterFeatured.name}
+                          className="w-full h-[185%] max-w-none object-cover object-[50%_6%] scale-125 origin-top drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] group-hover:scale-[1.32] transition-transform duration-300"
+                        />
+                      </div>
                     )}
                     <div className="relative z-10 flex items-center gap-1.5 text-zinc-400 mb-2">
                       <Footprints className="w-4 h-4 text-red-500 shrink-0" />
@@ -2467,14 +2487,24 @@ export default function App() {
                     onClick={() =>
                       realLeaders.mvpFeatured && setSelectedPlayerModal(realLeaders.mvpFeatured)
                     }
-                    className="group relative cursor-pointer bg-[#121215] hover:border-amber-500/50 border border-zinc-800/90 rounded-2xl p-4 pr-20 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
+                    className="group relative cursor-pointer bg-[#121215] hover:border-amber-500/50 border border-zinc-800/90 rounded-2xl p-4 pr-24 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
                   >
                     {realLeaders.mvpFeatured && (
-                      <img
-                        src={getPlayerImage(realLeaders.mvpFeatured.id)}
-                        alt={realLeaders.mvpFeatured.name}
-                        className="absolute -top-4 right-1 w-20 h-28 object-contain object-bottom drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] pointer-events-none group-hover:scale-105 transition-transform duration-300"
-                      />
+                      <div
+                        className="absolute -top-4 right-1 w-24 h-28 overflow-hidden pointer-events-none"
+                        style={{
+                          WebkitMaskImage:
+                            'linear-gradient(to bottom, black 62%, transparent 96%)',
+                          maskImage:
+                            'linear-gradient(to bottom, black 62%, transparent 96%)',
+                        }}
+                      >
+                        <img
+                          src={getPlayerImage(realLeaders.mvpFeatured.id)}
+                          alt={realLeaders.mvpFeatured.name}
+                          className="w-full h-[185%] max-w-none object-cover object-[50%_6%] scale-125 origin-top drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] group-hover:scale-[1.32] transition-transform duration-300"
+                        />
+                      </div>
                     )}
                     <div className="relative z-10 flex items-center gap-1.5 text-zinc-400 mb-2">
                       <Star className="w-4 h-4 text-amber-400 shrink-0" />
@@ -2493,14 +2523,24 @@ export default function App() {
                       realLeaders.yellowFeatured &&
                       setSelectedPlayerModal(realLeaders.yellowFeatured)
                     }
-                    className="group relative cursor-pointer bg-[#121215] hover:border-amber-400/50 border border-zinc-800/90 rounded-2xl p-4 pr-20 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
+                    className="group relative cursor-pointer bg-[#121215] hover:border-amber-400/50 border border-zinc-800/90 rounded-2xl p-4 pr-24 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
                   >
                     {realLeaders.yellowFeatured && (
-                      <img
-                        src={getPlayerImage(realLeaders.yellowFeatured.id)}
-                        alt={realLeaders.yellowFeatured.name}
-                        className="absolute -top-4 right-1 w-20 h-28 object-contain object-bottom drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] pointer-events-none group-hover:scale-105 transition-transform duration-300"
-                      />
+                      <div
+                        className="absolute -top-4 right-1 w-24 h-28 overflow-hidden pointer-events-none"
+                        style={{
+                          WebkitMaskImage:
+                            'linear-gradient(to bottom, black 62%, transparent 96%)',
+                          maskImage:
+                            'linear-gradient(to bottom, black 62%, transparent 96%)',
+                        }}
+                      >
+                        <img
+                          src={getPlayerImage(realLeaders.yellowFeatured.id)}
+                          alt={realLeaders.yellowFeatured.name}
+                          className="w-full h-[185%] max-w-none object-cover object-[50%_6%] scale-125 origin-top drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] group-hover:scale-[1.32] transition-transform duration-300"
+                        />
+                      </div>
                     )}
                     <div className="relative z-10 flex items-center gap-1.5 text-zinc-400 mb-2">
                       <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0" />
@@ -2518,14 +2558,24 @@ export default function App() {
 
                   <div
                     onClick={() => realLeaders.goalkeeper && setSelectedPlayerModal(realLeaders.goalkeeper)}
-                    className="group relative cursor-pointer bg-[#121215] hover:border-red-500/50 border border-zinc-800/90 rounded-2xl p-4 pr-20 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
+                    className="group relative cursor-pointer bg-[#121215] hover:border-red-500/50 border border-zinc-800/90 rounded-2xl p-4 pr-24 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
                   >
                     {realLeaders.goalkeeper && (
-                      <img
-                        src={getPlayerImage(realLeaders.goalkeeper.id)}
-                        alt={realLeaders.goalkeeper.name}
-                        className="absolute -top-4 right-1 w-20 h-28 object-contain object-bottom drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] pointer-events-none group-hover:scale-105 transition-transform duration-300"
-                      />
+                      <div
+                        className="absolute -top-4 right-1 w-24 h-28 overflow-hidden pointer-events-none"
+                        style={{
+                          WebkitMaskImage:
+                            'linear-gradient(to bottom, black 62%, transparent 96%)',
+                          maskImage:
+                            'linear-gradient(to bottom, black 62%, transparent 96%)',
+                        }}
+                      >
+                        <img
+                          src={getPlayerImage(realLeaders.goalkeeper.id)}
+                          alt={realLeaders.goalkeeper.name}
+                          className="w-full h-[185%] max-w-none object-cover object-[50%_6%] scale-125 origin-top drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] group-hover:scale-[1.32] transition-transform duration-300"
+                        />
+                      </div>
                     )}
                     <div className="relative z-10 flex items-center gap-1.5 text-zinc-400 mb-2">
                       <Shield className="w-4 h-4 text-red-500 shrink-0" />
