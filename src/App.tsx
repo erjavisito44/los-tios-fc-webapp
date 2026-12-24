@@ -1740,8 +1740,6 @@ export default function App() {
       return [...list].sort((a, b) => {
         const gaDiff = b.goals + b.assists - (a.goals + a.assists);
         if (gaDiff !== 0) return gaDiff;
-        const mvpDiff = b.mvp - a.mvp;
-        if (mvpDiff !== 0) return mvpDiff;
         return b.pj - a.pj;
       })[0];
     };
