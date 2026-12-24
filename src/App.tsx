@@ -1338,6 +1338,27 @@ export default function App() {
     return playersData.find((p) => p.id === mvpEntry.playerId) || null;
   }, [latestOurPlayedMatch]);
 
+  const latestOurPlayedMatchSummary = useMemo(() => {
+    if (!latestOurPlayedMatch) return { scorers: 'Sin goles', assisters: 'Sin asistencias' };
+    const stats = playerMatchStatsData[latestOurPlayedMatch.id] || [];
+    const scorers = stats
+      .filter((s) => s.goals > 0)
+      .map((s) => {
+        const name = playersData.find((p) => p.id === s.playerId)?.name || 'Jugador';
+        return `${name} (${s.goals})`;
+      });
+    const assisters = stats
+      .filter((s) => s.assists > 0)
+      .map((s) => {
+        const name = playersData.find((p) => p.id === s.playerId)?.name || 'Jugador';
+        return `${name} (${s.assists})`;
+      });
+    return {
+      scorers: scorers.length ? scorers.join(', ') : 'Sin goles',
+      assisters: assisters.length ? assisters.join(', ') : 'Sin asistencias',
+    };
+  }, [latestOurPlayedMatch]);
+
   const getTeamPlayedMatches = (teamId) => {
     return matchesData
       .filter((m) => m.played && (m.homeId === teamId || m.awayId === teamId))
@@ -1714,17 +1735,32 @@ export default function App() {
   }, [standings, historicalStandingsByMatchday]);
 
   const realLeaders = useMemo(() => {
+    const pickBestLeader = (list = []) => {
+      if (!list.length) return null;
+      return [...list].sort((a, b) => {
+        const gaDiff = b.goals + b.assists - (a.goals + a.assists);
+        if (gaDiff !== 0) return gaDiff;
+        const mvpDiff = b.mvp - a.mvp;
+        if (mvpDiff !== 0) return mvpDiff;
+        return b.pj - a.pj;
+      })[0];
+    };
+
     const maxGoals = Math.max(...playersData.map((p) => p.goals));
     const pichichis = playersData.filter((p) => p.goals === maxGoals && maxGoals > 0);
+    const pichichiFeatured = pickBestLeader(pichichis);
 
     const maxAssists = Math.max(...playersData.map((p) => p.assists));
     const topAssisters = playersData.filter((p) => p.assists === maxAssists && maxAssists > 0);
+    const assisterFeatured = pickBestLeader(topAssisters);
 
     const maxMvp = Math.max(...playersData.map((p) => p.mvp));
     const topMvps = playersData.filter((p) => p.mvp === maxMvp && maxMvp > 0);
+    const mvpFeatured = pickBestLeader(topMvps);
 
     const maxYellow = Math.max(...playersData.map((p) => p.yellowCards));
     const topYellow = playersData.filter((p) => p.yellowCards === maxYellow && maxYellow > 0);
+    const yellowFeatured = pickBestLeader(topYellow);
 
     const goalkeeper =
       playersData.find((p) => p.role === 'Portero' && p.pj > 0) ||
@@ -1734,12 +1770,16 @@ export default function App() {
     return {
       maxGoals,
       pichichis,
+      pichichiFeatured,
       maxAssists,
       topAssisters,
+      assisterFeatured,
       maxMvp,
       topMvps,
+      mvpFeatured,
       maxYellow,
       topYellow,
+      yellowFeatured,
       goalkeeper,
     };
   }, []);
@@ -2073,7 +2113,7 @@ export default function App() {
 
                     <div className="mt-3 pt-3 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="text-zinc-400">
-                        Goles: <strong className="text-zinc-200">Javier (1), Mario (1)</strong> · Asist.: <strong className="text-zinc-200">Antonio (1)</strong>
+                        Goles: <strong className="text-zinc-200">{latestOurPlayedMatchSummary.scorers}</strong> · Asist.: <strong className="text-zinc-200">{latestOurPlayedMatchSummary.assisters}</strong>
                       </span>
                       <button
                         type="button"
@@ -2209,13 +2249,13 @@ export default function App() {
                       </button>
                     )}
 
-                    {/* Partidos disputados pulsables */}
+                    {/* Partidos disputados pulsables (solo los 3 últimos) */}
                     <div>
                       <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">
-                        Partidos disputados (pulsa en uno para ver ficha e informe POSTPARTIDO)
+                        Últimos 3 partidos disputados (pulsa en uno para ver ficha e informe POSTPARTIDO)
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {recentOurMatches.map((rm) => {
+                        {recentOurMatches.slice(-3).reverse().map((rm) => {
                           const isHome = rm.homeId === 't1';
                           const rivalName = isHome ? getTeamName(rm.awayId) : getTeamName(rm.homeId);
                           const ourG = isHome ? rm.homeGoals : rm.awayGoals;
@@ -2309,7 +2349,9 @@ export default function App() {
                               <td className="py-2.5 pl-2">
                                 <span
                                   className={`inline-flex items-center justify-center w-6 h-6 rounded-md text-xs font-bold ${
-                                    team.isOurs
+                                    idx === 0
+                                      ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/30'
+                                      : team.isOurs
                                       ? 'bg-red-600 text-white'
                                       : 'bg-zinc-800/80 text-zinc-400'
                                   }`}
@@ -2371,55 +2413,106 @@ export default function App() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                  <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 flex flex-col justify-between">
-                    <div className="flex items-center justify-between text-zinc-400 mb-2">
+                  <div
+                    onClick={() =>
+                      realLeaders.pichichiFeatured &&
+                      setSelectedPlayerModal(realLeaders.pichichiFeatured)
+                    }
+                    className="group relative cursor-pointer bg-[#121215] hover:border-red-500/50 border border-zinc-800/90 rounded-2xl p-4 pr-20 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
+                  >
+                    {realLeaders.pichichiFeatured && (
+                      <img
+                        src={getPlayerImage(realLeaders.pichichiFeatured.id)}
+                        alt={realLeaders.pichichiFeatured.name}
+                        className="absolute -top-4 right-1 w-20 h-28 object-contain object-bottom drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] pointer-events-none group-hover:scale-105 transition-transform duration-300"
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center gap-1.5 text-zinc-400 mb-2">
+                      <Goal className="w-4 h-4 text-red-500 shrink-0" />
                       <span className="text-xs font-bold uppercase">Pichichi</span>
-                      <Goal className="w-4 h-4 text-red-500" />
                     </div>
-                    <div>
+                    <div className="relative z-10">
                       <p className="text-2xl font-black text-white">{realLeaders.maxGoals} Goles</p>
-                      <p className="text-xs text-red-400 font-semibold mt-1">
+                      <p className="text-xs text-red-400 font-semibold mt-1 leading-tight">
                         {realLeaders.pichichis.map((p) => p.name).join(' · ')}
                       </p>
                     </div>
                   </div>
 
-                  <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 flex flex-col justify-between">
-                    <div className="flex items-center justify-between text-zinc-400 mb-2">
-                      <span className="text-xs font-bold uppercase">Máx. Asistente</span>
-                      <Footprints className="w-4 h-4 text-red-500" />
+                  <div
+                    onClick={() =>
+                      realLeaders.assisterFeatured &&
+                      setSelectedPlayerModal(realLeaders.assisterFeatured)
+                    }
+                    className="group relative cursor-pointer bg-[#121215] hover:border-red-500/50 border border-zinc-800/90 rounded-2xl p-4 pr-20 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
+                  >
+                    {realLeaders.assisterFeatured && (
+                      <img
+                        src={getPlayerImage(realLeaders.assisterFeatured.id)}
+                        alt={realLeaders.assisterFeatured.name}
+                        className="absolute -top-4 right-1 w-20 h-28 object-contain object-bottom drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] pointer-events-none group-hover:scale-105 transition-transform duration-300"
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center gap-1.5 text-zinc-400 mb-2">
+                      <Footprints className="w-4 h-4 text-red-500 shrink-0" />
+                      <span className="text-xs font-bold uppercase">Asist.</span>
                     </div>
-                    <div>
+                    <div className="relative z-10">
                       <p className="text-2xl font-black text-white">{realLeaders.maxAssists} Asist.</p>
-                      <p className="text-xs text-red-400 font-semibold mt-1">
+                      <p className="text-xs text-red-400 font-semibold mt-1 leading-tight">
                         {realLeaders.topAssisters.map((p) => p.name).join(' · ')}
                       </p>
                     </div>
                   </div>
 
-                  <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 flex flex-col justify-between">
-                    <div className="flex items-center justify-between text-zinc-400 mb-2">
+                  <div
+                    onClick={() =>
+                      realLeaders.mvpFeatured && setSelectedPlayerModal(realLeaders.mvpFeatured)
+                    }
+                    className="group relative cursor-pointer bg-[#121215] hover:border-amber-500/50 border border-zinc-800/90 rounded-2xl p-4 pr-20 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
+                  >
+                    {realLeaders.mvpFeatured && (
+                      <img
+                        src={getPlayerImage(realLeaders.mvpFeatured.id)}
+                        alt={realLeaders.mvpFeatured.name}
+                        className="absolute -top-4 right-1 w-20 h-28 object-contain object-bottom drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] pointer-events-none group-hover:scale-105 transition-transform duration-300"
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center gap-1.5 text-zinc-400 mb-2">
+                      <Star className="w-4 h-4 text-amber-400 shrink-0" />
                       <span className="text-xs font-bold uppercase">Más MVP</span>
-                      <Star className="w-4 h-4 text-amber-400" />
                     </div>
-                    <div>
+                    <div className="relative z-10">
                       <p className="text-2xl font-black text-white">{realLeaders.maxMvp} MVP</p>
-                      <p className="text-xs text-amber-400 font-semibold mt-1">
+                      <p className="text-xs text-amber-400 font-semibold mt-1 leading-tight">
                         {realLeaders.topMvps.map((p) => p.name).join(' · ')}
                       </p>
                     </div>
                   </div>
 
-                  <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 flex flex-col justify-between">
-                    <div className="flex items-center justify-between text-zinc-400 mb-2">
+                  <div
+                    onClick={() =>
+                      realLeaders.yellowFeatured &&
+                      setSelectedPlayerModal(realLeaders.yellowFeatured)
+                    }
+                    className="group relative cursor-pointer bg-[#121215] hover:border-amber-400/50 border border-zinc-800/90 rounded-2xl p-4 pr-20 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
+                  >
+                    {realLeaders.yellowFeatured && (
+                      <img
+                        src={getPlayerImage(realLeaders.yellowFeatured.id)}
+                        alt={realLeaders.yellowFeatured.name}
+                        className="absolute -top-4 right-1 w-20 h-28 object-contain object-bottom drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] pointer-events-none group-hover:scale-105 transition-transform duration-300"
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center gap-1.5 text-zinc-400 mb-2">
+                      <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0" />
                       <span className="text-xs font-bold uppercase">Tarjetas</span>
-                      <AlertTriangle className="w-4 h-4 text-amber-300" />
                     </div>
-                    <div>
+                    <div className="relative z-10">
                       <p className="text-2xl font-black text-white">
                         {realLeaders.maxYellow} Amarillas
                       </p>
-                      <p className="text-xs text-zinc-300 font-semibold mt-1">
+                      <p className="text-xs text-zinc-300 font-semibold mt-1 leading-tight">
                         {realLeaders.topYellow.map((p) => p.name).join(' · ')}
                       </p>
                     </div>
@@ -2427,17 +2520,24 @@ export default function App() {
 
                   <div
                     onClick={() => realLeaders.goalkeeper && setSelectedPlayerModal(realLeaders.goalkeeper)}
-                    className="cursor-pointer bg-[#121215] hover:border-red-500/40 border border-zinc-800/90 rounded-2xl p-4 flex flex-col justify-between transition-colors"
+                    className="group relative cursor-pointer bg-[#121215] hover:border-red-500/50 border border-zinc-800/90 rounded-2xl p-4 pr-20 flex flex-col justify-between transition-all min-h-[104px] overflow-visible"
                   >
-                    <div className="flex items-center justify-between text-zinc-400 mb-2">
+                    {realLeaders.goalkeeper && (
+                      <img
+                        src={getPlayerImage(realLeaders.goalkeeper.id)}
+                        alt={realLeaders.goalkeeper.name}
+                        className="absolute -top-4 right-1 w-20 h-28 object-contain object-bottom drop-shadow-[0_8px_14px_rgba(0,0,0,0.85)] pointer-events-none group-hover:scale-105 transition-transform duration-300"
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center gap-1.5 text-zinc-400 mb-2">
+                      <Shield className="w-4 h-4 text-red-500 shrink-0" />
                       <span className="text-xs font-bold uppercase">Portería</span>
-                      <Shield className="w-4 h-4 text-red-500" />
                     </div>
-                    <div>
+                    <div className="relative z-10">
                       <p className="text-2xl font-black text-white">
                         {realLeaders.goalkeeper?.conceded ?? 0} Enc.
                       </p>
-                      <p className="text-xs text-zinc-300 font-semibold mt-1">
+                      <p className="text-xs text-zinc-300 font-semibold mt-1 leading-tight">
                         {realLeaders.goalkeeper?.name} ({realLeaders.goalkeeper?.pj ?? 0} PJ)
                       </p>
                     </div>
@@ -4191,7 +4291,9 @@ export default function App() {
                               <td className="py-3 pl-3">
                                 <span
                                   className={`inline-flex items-center justify-center w-6 h-6 rounded-md text-xs font-bold ${
-                                    team.isOurs
+                                    index === 0
+                                      ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/30'
+                                      : team.isOurs
                                       ? 'bg-red-600 text-white'
                                       : 'bg-zinc-800 text-zinc-400'
                                   }`}
