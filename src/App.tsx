@@ -193,18 +193,18 @@ const matchesData = [
 // 14 jugadores reales (fuente única de verdad: solo datos fijos del jugador;
 // todas las estadísticas se calculan automáticamente desde playerMatchStatsData)
 const rawPlayersData = [
-  { id: 'p1', name: 'José', role: 'Portero' },
-  { id: 'p2', name: 'Esteban', role: 'Delantero' },
-  { id: 'p3', name: 'Antonio', role: 'Medio' },
-  { id: 'p4', name: 'Isra', role: 'Delantero' },
-  { id: 'p5', name: 'Héctor', role: 'Defensa' },
-  { id: 'p6', name: 'Javier', role: 'Medio' },
-  { id: 'p7', name: 'Alejandro', role: 'Defensa' },
-  { id: 'p8', name: 'Mario', role: 'Medio' },
-  { id: 'p9', name: 'David', role: 'Defensa' },
-  { id: 'p10', name: 'Raúl', role: 'Defensa' },
-  { id: 'p11', name: 'Rafa', role: 'Delantero' },
-  { id: 'p12', name: 'Iván', role: 'Portero' },
+  { id: 'p1', name: 'José', role: 'Portero', number: 31 },
+  { id: 'p2', name: 'Esteban', role: 'Delantero', number: 14 },
+  { id: 'p3', name: 'Antonio', role: 'Medio', number: 5 },
+  { id: 'p4', name: 'Isra', role: 'Delantero', number: 10 },
+  { id: 'p5', name: 'Héctor', role: 'Defensa', number: 24 },
+  { id: 'p6', name: 'Javier', role: 'Medio', number: 4 },
+  { id: 'p7', name: 'Alejandro', role: 'Defensa', number: 11 },
+  { id: 'p8', name: 'Mario', role: 'Medio', number: 69 },
+  { id: 'p9', name: 'David', role: 'Defensa', number: 16 },
+  { id: 'p10', name: 'Raúl', role: 'Defensa', number: 7 },
+  { id: 'p11', name: 'Rafa', role: 'Delantero', number: 9 },
+  { id: 'p12', name: 'Iván', role: 'Portero', number: 1 },
   { id: 'p13', name: 'Silva', role: 'Medio' },
   { id: 'p14', name: 'Dani', role: 'Medio' },
 ];
@@ -330,12 +330,12 @@ const playerMatchStatsData = {
   ],
   'j4-tios-orden': [
     { playerId: 'p1', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 2 },
-    { playerId: 'p2', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p2', goals: 0, assists: 0, mvp: false, yellow: 1, red: false, saves: 0, conceded: 0 },
     { playerId: 'p3', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p4', goals: 2, assists: 0, mvp: true, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p5', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p6', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
-    { playerId: 'p8', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
+    { playerId: 'p8', goals: 0, assists: 0, mvp: false, yellow: 1, red: false, saves: 0, conceded: 0 },
   ],
   'j5-bdp-tios': [
     { playerId: 'p12', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 4 },
@@ -923,6 +923,15 @@ function computeStreakMetrics(formArray = []) {
 // 3. ESCUDO DE "LOS TIOS FC", INCRUSTACIÓN INSTAGRAM Y GRÁFICA DE EVOLUCIÓN
 // ============================================================================
 
+const teamCrests = {
+  t1: '/escudo-los-tios.png',
+  t2: '/balompedica.webp',
+  t3: '/la-orden-fs.webp',
+  t5: '/goat-fc.webp',
+  t6: '/batmovil-fc.webp',
+  t7: '/deportivo-de-triana.webp',
+};
+
 function LosTiosCrest({ className = 'w-11 h-11' }) {
   return (
     <img
@@ -930,6 +939,26 @@ function LosTiosCrest({ className = 'w-11 h-11' }) {
       alt="Escudo LOS TIOS FC"
       className={`${className} rounded-full object-contain shrink-0 select-none`}
     />
+  );
+}
+
+function TeamCrest({ teamId, name = 'Equipo', className = 'w-12 h-12', fallbackLabel = '' }) {
+  const src = teamCrests[teamId];
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt={`Escudo ${name}`}
+        className={`${className} rounded-full object-contain shrink-0 select-none`}
+      />
+    );
+  }
+  return (
+    <div
+      className={`${className} rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-200 text-xs shrink-0`}
+    >
+      {fallbackLabel}
+    </div>
   );
 }
 
@@ -2006,13 +2035,12 @@ export default function App() {
                   <div className="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 sm:p-5 relative">
                     <div className="flex items-center justify-between gap-3 text-center">
                       <div className="flex-1 flex flex-col items-center gap-2">
-                        {latestOurPlayedMatch.homeId === 't1' ? (
-                          <LosTiosCrest className="w-12 h-12 sm:w-14 sm:h-14" />
-                        ) : (
-                          <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-200 text-xs">
-                            {getTeamPosition(latestOurPlayedMatch.homeId)}º
-                          </div>
-                        )}
+                        <TeamCrest
+                          teamId={latestOurPlayedMatch.homeId}
+                          name={getTeamName(latestOurPlayedMatch.homeId)}
+                          className="w-12 h-12 sm:w-14 sm:h-14"
+                          fallbackLabel={`${getTeamPosition(latestOurPlayedMatch.homeId)}º`}
+                        />
                         <p
                           className={`text-sm sm:text-base font-black ${
                             latestOurPlayedMatch.homeId === 't1' ? 'text-red-400' : 'text-white'
@@ -2027,13 +2055,12 @@ export default function App() {
                       </div>
 
                       <div className="flex-1 flex flex-col items-center gap-2">
-                        {latestOurPlayedMatch.awayId === 't1' ? (
-                          <LosTiosCrest className="w-12 h-12 sm:w-14 sm:h-14" />
-                        ) : (
-                          <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-200 text-xs">
-                            {getTeamPosition(latestOurPlayedMatch.awayId)}º
-                          </div>
-                        )}
+                        <TeamCrest
+                          teamId={latestOurPlayedMatch.awayId}
+                          name={getTeamName(latestOurPlayedMatch.awayId)}
+                          className="w-12 h-12 sm:w-14 sm:h-14"
+                          fallbackLabel={`${getTeamPosition(latestOurPlayedMatch.awayId)}º`}
+                        />
                         <p
                           className={`text-sm sm:text-base font-black ${
                             latestOurPlayedMatch.awayId === 't1' ? 'text-red-400' : 'text-white'
@@ -2090,13 +2117,12 @@ export default function App() {
                     <div className="bg-zinc-950/90 border border-zinc-800/80 rounded-2xl p-5 mb-4">
                       <div className="flex items-center justify-between gap-3 text-center">
                         <div className="flex-1 flex flex-col items-center gap-2">
-                          {nextMatch?.homeId === 't1' ? (
-                            <LosTiosCrest className="w-14 h-14" />
-                          ) : (
-                            <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-300 text-xs">
-                              {getTeamPosition(nextMatch?.homeId)}º
-                            </div>
-                          )}
+                          <TeamCrest
+                            teamId={nextMatch?.homeId}
+                            name={getTeamName(nextMatch?.homeId)}
+                            className="w-14 h-14"
+                            fallbackLabel={`${getTeamPosition(nextMatch?.homeId)}º`}
+                          />
                           <div>
                             <p
                               className={`text-sm sm:text-base font-black ${
@@ -2116,13 +2142,12 @@ export default function App() {
                         </div>
 
                         <div className="flex-1 flex flex-col items-center gap-2">
-                          {nextMatch?.awayId === 't1' ? (
-                            <LosTiosCrest className="w-14 h-14" />
-                          ) : (
-                            <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-300 text-xs">
-                              {getTeamPosition(nextMatch?.awayId)}º
-                            </div>
-                          )}
+                          <TeamCrest
+                            teamId={nextMatch?.awayId}
+                            name={getTeamName(nextMatch?.awayId)}
+                            className="w-14 h-14"
+                            fallbackLabel={`${getTeamPosition(nextMatch?.awayId)}º`}
+                          />
                           <div>
                             <p
                               className={`text-sm sm:text-base font-black ${
@@ -2294,7 +2319,9 @@ export default function App() {
                               </td>
                               <td className="py-2.5 truncate max-w-[175px]">
                                 <div className="flex items-center gap-2">
-                                  {team.isOurs && <LosTiosCrest className="w-5 h-5" />}
+                                  {teamCrests[team.id] && (
+                                    <TeamCrest teamId={team.id} name={team.name} className="w-5 h-5" />
+                                  )}
                                   <span className="truncate">{team.name}</span>
                                 </div>
                               </td>
@@ -2504,13 +2531,12 @@ export default function App() {
                 <div className="bg-zinc-950/95 border border-zinc-800 rounded-2xl p-5">
                   <div className="flex items-center justify-between gap-4 text-center">
                     <div className="flex-1 flex flex-col items-center gap-2">
-                      {activePostMatchAnalysis.matchObj.homeId === 't1' ? (
-                        <LosTiosCrest className="w-16 h-16" />
-                      ) : (
-                        <div className="w-14 h-14 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-200 text-sm">
-                          {getTeamPosition(activePostMatchAnalysis.matchObj.homeId)}º
-                        </div>
-                      )}
+                      <TeamCrest
+                        teamId={activePostMatchAnalysis.matchObj.homeId}
+                        name={getTeamName(activePostMatchAnalysis.matchObj.homeId)}
+                        className="w-16 h-16"
+                        fallbackLabel={`${getTeamPosition(activePostMatchAnalysis.matchObj.homeId)}º`}
+                      />
                       <div>
                         <p
                           className={`text-sm sm:text-lg font-black ${
@@ -2531,13 +2557,12 @@ export default function App() {
                     </div>
 
                     <div className="flex-1 flex flex-col items-center gap-2">
-                      {activePostMatchAnalysis.matchObj.awayId === 't1' ? (
-                        <LosTiosCrest className="w-16 h-16" />
-                      ) : (
-                        <div className="w-14 h-14 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-zinc-200 text-sm">
-                          {getTeamPosition(activePostMatchAnalysis.matchObj.awayId)}º
-                        </div>
-                      )}
+                      <TeamCrest
+                        teamId={activePostMatchAnalysis.matchObj.awayId}
+                        name={getTeamName(activePostMatchAnalysis.matchObj.awayId)}
+                        className="w-16 h-16"
+                        fallbackLabel={`${getTeamPosition(activePostMatchAnalysis.matchObj.awayId)}º`}
+                      />
                       <div>
                         <p
                           className={`text-sm sm:text-lg font-black ${
@@ -2919,7 +2944,16 @@ export default function App() {
                           onClick={() => setSelectedPlayerModal(item.player)}
                           className="hover:bg-zinc-900/70 cursor-pointer transition-colors"
                         >
-                          <td className="py-3 pl-3 font-bold text-white">{item.player.name}</td>
+                          <td className="py-3 pl-3 font-bold text-white">
+                            <div className="flex items-center gap-2">
+                              {item.player.number != null && (
+                                <span className="inline-flex items-center justify-center min-w-[26px] px-1.5 py-0.5 rounded-md bg-zinc-900 border border-zinc-700 text-[11px] font-black text-red-400">
+                                  #{item.player.number}
+                                </span>
+                              )}
+                              <span>{item.player.name}</span>
+                            </div>
+                          </td>
                           <td className="py-3">
                             <span
                               className={`inline-block px-2 py-0.5 rounded text-[11px] font-bold border ${getRoleBadgeStyle(
@@ -4167,7 +4201,9 @@ export default function App() {
                               </td>
                               <td className="py-3 font-medium">
                                 <div className="flex items-center gap-2.5">
-                                  {team.isOurs && <LosTiosCrest className="w-6 h-6" />}
+                                  {teamCrests[team.id] && (
+                                    <TeamCrest teamId={team.id} name={team.name} className="w-6 h-6" />
+                                  )}
                                   <span>{team.name}</span>
                                   {teamInstagramLinks[team.id] && (
                                     <a
@@ -4524,6 +4560,11 @@ export default function App() {
                       onClick={() => setSelectedPlayerModal(player)}
                       className="group relative bg-gradient-to-b from-zinc-900/90 via-[#121215] to-[#0d0d10] border border-zinc-800/90 hover:border-red-500/70 rounded-2xl pt-24 sm:pt-28 pb-3 px-3 cursor-pointer transition-all hover:-translate-y-1 shadow-lg hover:shadow-red-950/25 flex flex-col justify-between"
                     >
+                      {player.number != null && (
+                        <div className="absolute top-3 right-4 z-20 text-white text-4xl sm:text-5xl font-black tracking-tighter leading-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] select-none">
+                          {player.number}
+                        </div>
+                      )}
                       <div
                         className="absolute -top-14 left-1/2 -translate-x-1/2 w-[150px] sm:w-[172px] h-[155px] sm:h-[175px] pointer-events-none flex items-start justify-center overflow-hidden"
                         style={{
@@ -4764,7 +4805,18 @@ export default function App() {
                             className="hover:bg-zinc-900/80 cursor-pointer transition-colors"
                           >
                             <td className="py-3.5 pl-4">
-                              <p className="font-bold text-white">{player.name}</p>
+                              <div className="flex items-center gap-2">
+                                {player.number != null ? (
+                                  <span className="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md bg-zinc-900 border border-zinc-700 text-[11px] font-black text-red-400">
+                                    #{player.number}
+                                  </span>
+                                ) : (
+                                  <span className="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md bg-zinc-950 border border-zinc-800/60 text-[11px] font-bold text-zinc-600">
+                                    —
+                                  </span>
+                                )}
+                                <p className="font-bold text-white">{player.name}</p>
+                              </div>
                             </td>
                             <td className="py-3.5">
                               <span
@@ -4943,13 +4995,12 @@ export default function App() {
             >
               <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
                 <div className="flex items-center gap-3 min-w-0">
-                  {standing.isOurs ? (
-                    <LosTiosCrest className="w-14 h-14" />
-                  ) : (
-                    <div className="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center font-black text-lg text-white shrink-0">
-                      {standing.position}º
-                    </div>
-                  )}
+                  <TeamCrest
+                    teamId={standing.id}
+                    name={standing.name}
+                    className="w-14 h-14"
+                    fallbackLabel={`${standing.position}º`}
+                  />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <h4 className="text-xl font-black text-white truncate">{standing.name}</h4>
@@ -5197,6 +5248,11 @@ export default function App() {
                         className="flex flex-wrap items-center justify-between gap-3 bg-zinc-950/90 hover:bg-zinc-900 border border-zinc-800/80 rounded-xl px-4 py-3 cursor-pointer transition-colors"
                       >
                         <div className="flex items-center gap-3 min-w-0">
+                          {pl.number != null && (
+                            <span className="inline-flex items-center justify-center min-w-[28px] px-1.5 py-0.5 rounded-md bg-zinc-900 border border-zinc-700 text-[11px] font-black text-red-400 shrink-0">
+                              #{pl.number}
+                            </span>
+                          )}
                           <div>
                             <p className="font-bold text-sm text-white">{pl.name}</p>
                             <span
@@ -5356,9 +5412,16 @@ export default function App() {
                     />
                   </div>
                   <div className="min-w-0 pb-1">
-                    <h4 className="text-xl sm:text-2xl font-black text-white truncate">
-                      {selectedPlayerModal.name}
-                    </h4>
+                    <div className="flex items-center gap-2.5">
+                      {!isCoach && selectedPlayerModal.number != null && (
+                        <span className="text-white text-3xl sm:text-4xl font-black tracking-tighter leading-none drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] shrink-0">
+                          {selectedPlayerModal.number}
+                        </span>
+                      )}
+                      <h4 className="text-xl sm:text-2xl font-black text-white truncate">
+                        {selectedPlayerModal.name}
+                      </h4>
+                    </div>
                     <div className="flex flex-wrap items-center gap-2 mt-1">
                       <span
                         className={`inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border ${
