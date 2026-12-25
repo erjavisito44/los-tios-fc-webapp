@@ -1215,11 +1215,11 @@ const TACTICAL_SYSTEMS = {
     label: 'Rombo (1-1-2-1)',
     shortLabel: 'Rombo',
     slots: [
-      { id: 'por', label: 'POR', roleName: 'Portero', x: 50, y: 86 },
-      { id: 'cie', label: 'CIE', roleName: 'Cierre', x: 50, y: 66 },
-      { id: 'ala_i', label: 'ALA', roleName: 'Ala Izq.', x: 20, y: 44 },
-      { id: 'ala_d', label: 'ALA', roleName: 'Ala Der.', x: 80, y: 44 },
-      { id: 'piv', label: 'PIV', roleName: 'Pívot', x: 50, y: 21 },
+      { id: 'slot1', label: 'POR', roleName: 'Portero', x: 50, y: 86 },
+      { id: 'slot2', label: 'CIE', roleName: 'Cierre', x: 50, y: 66 },
+      { id: 'slot3', label: 'ALA', roleName: 'Ala Izq.', x: 20, y: 44 },
+      { id: 'slot4', label: 'ALA', roleName: 'Ala Der.', x: 80, y: 44 },
+      { id: 'slot5', label: 'PIV', roleName: 'Pívot', x: 50, y: 21 },
     ],
   },
   caja: {
@@ -1227,23 +1227,11 @@ const TACTICAL_SYSTEMS = {
     label: 'Caja (1-2-2)',
     shortLabel: 'Caja',
     slots: [
-      { id: 'por', label: 'POR', roleName: 'Portero', x: 50, y: 86 },
-      { id: 'cie_i', label: 'CIE', roleName: 'Cierre Izq.', x: 28, y: 62 },
-      { id: 'cie_d', label: 'CIE', roleName: 'Cierre Der.', x: 72, y: 62 },
-      { id: 'ala_i', label: 'ALA', roleName: 'Ala/Pívot Izq.', x: 28, y: 26 },
-      { id: 'ala_d', label: 'ALA', roleName: 'Ala/Pívot Der.', x: 72, y: 26 },
-    ],
-  },
-  juego5: {
-    id: 'juego5',
-    label: 'Juego de 5 (1-3-1)',
-    shortLabel: 'Juego 5',
-    slots: [
-      { id: 'por', label: 'PJ', roleName: 'Portero-Jugador', x: 50, y: 62 },
-      { id: 'ala_i', label: 'ALA', roleName: 'Ala Izq.', x: 18, y: 38 },
-      { id: 'eje', label: 'EJE', roleName: 'Eje', x: 50, y: 38 },
-      { id: 'ala_d', label: 'ALA', roleName: 'Ala Der.', x: 82, y: 38 },
-      { id: 'piv', label: 'PIV', roleName: 'Pívot', x: 50, y: 18 },
+      { id: 'slot1', label: 'POR', roleName: 'Portero', x: 50, y: 86 },
+      { id: 'slot2', label: 'CIE', roleName: 'Cierre Izq.', x: 28, y: 62 },
+      { id: 'slot3', label: 'CIE', roleName: 'Cierre Der.', x: 72, y: 62 },
+      { id: 'slot4', label: 'ALA', roleName: 'Ala/Pívot Izq.', x: 28, y: 26 },
+      { id: 'slot5', label: 'ALA', roleName: 'Ala/Pívot Der.', x: 72, y: 26 },
     ],
   },
 };
@@ -1251,8 +1239,8 @@ const TACTICAL_SYSTEMS = {
 function FutsalFutCard({
   player,
   slotLabel,
-  isTotw = false,
-  compact = false,
+  isMvp = false,
+  responsive = false,
   inPitchBadge = null,
   onClick,
 }) {
@@ -1260,16 +1248,16 @@ function FutsalFutCard({
     clipPath: 'polygon(14% 0%, 86% 0%, 100% 10%, 100% 82%, 50% 100%, 0% 82%, 0% 10%)',
   };
 
+  const sizeClass = responsive
+    ? 'w-[clamp(74px,13.5vw,122px)] h-[clamp(96px,17.5vw,158px)]'
+    : 'w-[76px] h-[100px] sm:w-[90px] sm:h-[118px]';
+
   if (!player) {
     return (
       <button
         type="button"
         onClick={onClick}
-        className={`group relative flex flex-col items-center justify-center transition-transform active:scale-95 hover:scale-105 cursor-pointer ${
-          compact
-            ? 'w-[72px] h-[94px] md:w-[104px] md:h-[136px]'
-            : 'w-[76px] h-[100px] sm:w-[90px] sm:h-[118px]'
-        }`}
+        className={`group relative flex flex-col items-center justify-center transition-transform active:scale-95 hover:scale-105 cursor-pointer ${sizeClass}`}
       >
         <div
           style={clipStyle}
@@ -1294,17 +1282,13 @@ function FutsalFutCard({
     <button
       type="button"
       onClick={onClick}
-      className={`group relative flex flex-col items-center transition-transform active:scale-95 hover:scale-105 cursor-pointer select-none ${
-        compact
-          ? 'w-[72px] h-[94px] md:w-[104px] md:h-[136px]'
-          : 'w-[76px] h-[100px] sm:w-[90px] sm:h-[118px]'
-      }`}
+      className={`group relative flex flex-col items-center transition-transform active:scale-95 hover:scale-105 cursor-pointer select-none ${sizeClass}`}
     >
       {/* Borde exterior metálico */}
       <div
         style={clipStyle}
         className={`w-full h-full p-[2px] shadow-[0_8px_20px_rgba(0,0,0,0.65)] ${
-          isTotw
+          isMvp
             ? 'bg-gradient-to-b from-amber-300 via-yellow-500 to-amber-700'
             : 'bg-gradient-to-b from-yellow-400 via-amber-500 to-yellow-700'
         }`}
@@ -1313,13 +1297,13 @@ function FutsalFutCard({
         <div
           style={clipStyle}
           className={`relative w-full h-full flex flex-col justify-between overflow-hidden ${
-            isTotw
+            isMvp
               ? 'bg-gradient-to-br from-[#09090b] via-[#18181b] to-[#27272a]'
               : 'bg-gradient-to-b from-[#7f1d1d] via-[#450a0a] to-[#09090b]'
           }`}
         >
-          {/* Brillo diagonal sutil para carta TOTW */}
-          {isTotw && (
+          {/* Brillo diagonal sutil para carta MVP */}
+          {isMvp && (
             <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-amber-400/20 to-transparent pointer-events-none" />
           )}
 
@@ -1327,48 +1311,65 @@ function FutsalFutCard({
           <div className="absolute top-1.5 left-1.5 md:top-2 md:left-2 z-20 flex flex-col items-center leading-none">
             <span
               className={`text-[11px] md:text-[15px] font-black drop-shadow ${
-                isTotw ? 'text-yellow-300' : 'text-yellow-400'
+                isMvp ? 'text-yellow-300' : 'text-yellow-400'
               }`}
             >
               {player.number != null ? player.number : '—'}
             </span>
             <span
               className={`text-[7px] md:text-[8.5px] font-black tracking-tight uppercase mt-0.5 ${
-                isTotw ? 'text-amber-200' : 'text-yellow-200/90'
+                isMvp ? 'text-amber-200' : 'text-yellow-200/90'
               }`}
             >
               {slotLabel}
             </span>
           </div>
 
-          {/* Etiqueta TOTW exclusiva del último MVP */}
-          {isTotw && (
+          {/* Etiqueta MVP exclusiva del último MVP */}
+          {isMvp && (
             <span className="absolute top-1.5 right-1.5 md:top-2 md:right-2 z-20 px-1 py-0.5 rounded bg-yellow-400 text-zinc-950 text-[6px] md:text-[7.5px] font-black leading-none tracking-tight">
-              TOTW
+              MVP
             </span>
           )}
 
           {/* Foto del jugador */}
-          <div className="relative flex-1 w-full flex items-end justify-center pt-1 overflow-hidden pointer-events-none">
-            <img
-              src={getPlayerImage(player.id)}
-              alt={player.name}
-              className="w-[92%] h-[108%] object-contain object-top translate-y-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.85)]"
-            />
-          </div>
+          {isMvp ? (
+            <div className="relative flex-1 w-full flex items-end justify-center pt-1 overflow-hidden pointer-events-none">
+              <img
+                src={getPlayerImage(player.id)}
+                alt={player.name}
+                className="w-[92%] h-[108%] object-contain object-top translate-y-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.85)]"
+              />
+            </div>
+          ) : (
+            <div
+              className="relative flex-1 w-full flex items-start justify-center pt-1 overflow-hidden pointer-events-none"
+              style={{
+                WebkitMaskImage:
+                  'linear-gradient(to bottom, black 56%, transparent 94%)',
+                maskImage: 'linear-gradient(to bottom, black 56%, transparent 94%)',
+              }}
+            >
+              <img
+                src={getPlayerImage(player.id)}
+                alt={player.name}
+                className="w-[100%] h-[185%] max-w-none object-cover object-[50%_10%] scale-125 origin-top drop-shadow-[0_4px_8px_rgba(0,0,0,0.85)]"
+              />
+            </div>
+          )}
 
           {/* Base con nombre en mayúsculas y micro-estadísticas en escritorio */}
           <div
             className={`relative z-20 w-full px-1 pb-2 md:pb-2.5 pt-1 text-center ${
-              isTotw
+              isMvp
                 ? 'bg-gradient-to-t from-black via-black/95 to-transparent'
                 : 'bg-gradient-to-t from-black via-black/90 to-transparent'
             }`}
           >
             <p
               className={`font-black uppercase truncate leading-none tracking-tight ${
-                compact ? 'text-[8px] md:text-[10.5px]' : 'text-[8.5px] sm:text-[10px]'
-              } ${isTotw ? 'text-yellow-300' : 'text-yellow-100'}`}
+                responsive ? 'text-[clamp(8px,1.2vw,11px)]' : 'text-[8.5px] sm:text-[10px]'
+              } ${isMvp ? 'text-yellow-300' : 'text-yellow-100'}`}
             >
               {player.name}
             </p>
@@ -1431,16 +1432,72 @@ export default function App() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState('Todos');
-  const [sortConfig, setSortConfig] = useState({ key: 'ga', direction: 'desc' });
-  const [squadViewMode, setSquadViewMode] = useState('cards'); // 'cards' | 'table' | 'board'
-
-  // Estado del Simulador de Alineación (Pizarra Táctica 5v5)
-  const [tacticalSystem, setTacticalSystem] = useState('rombo'); // 'rombo' | 'caja' | 'juego5'
+  const [sortConfig, setSortConfig] = useState({ key: 'goals', direction: 'desc' });
+  const [squadViewMode, setSquadViewMode] = useState('cards');
+  // Estado del Simulador de Campo (Pizarra Táctica 5v5)
+  const [tacticalSystem, setTacticalSystem] = useState('rombo'); // 'rombo' | 'caja'
   const [activeQuintet, setActiveQuintet] = useState(1); // 1 | 2
-  const [boardAssignments, setBoardAssignments] = useState({
-    1: { por: 'p1', cie: 'p5', ala_i: 'p3', ala_d: 'p4', piv: 'p2' },
-    2: { por: 'p12', cie: 'p7', ala_i: 'p6', ala_d: 'p8', piv: 'p11' },
+  const [boardAssignments, setBoardAssignments] = useState(() => {
+    const sortByStats = (a, b) => {
+      if (b.goals !== a.goals) return b.goals - a.goals;
+      if (b.assists !== a.assists) return b.assists - a.assists;
+      return b.pj - a.pj;
+    };
+
+    const gks = [...playersData]
+      .filter((p) => p.role === 'Portero')
+      .sort((a, b) => {
+        if (b.pj !== a.pj) return b.pj - a.pj;
+        return sortByStats(a, b);
+      });
+
+    const defenders = [...playersData]
+      .filter((p) => p.role === 'Defensa')
+      .sort(sortByStats);
+
+    const midfielders = [...playersData]
+      .filter((p) => p.role === 'Medio')
+      .sort(sortByStats);
+
+    const forwards = [...playersData]
+      .filter((p) => p.role === 'Delantero')
+      .sort(sortByStats);
+
+    // Control de ya asignados para cubrir cualquier hueco con el siguiente mejor disponible sin repetir
+    const pickNext = (pool, used) => {
+      const found = pool.find((p) => !used.has(p.id));
+      if (found) {
+        used.add(found.id);
+        return found.id;
+      }
+      return undefined;
+    };
+
+    const usedQ1 = new Set();
+    const q1 = {
+      slot1: pickNext(gks, usedQ1),
+      slot2: pickNext(defenders, usedQ1),
+      slot3: pickNext(midfielders, usedQ1),
+      slot4: pickNext(midfielders, usedQ1),
+      slot5: pickNext(forwards, usedQ1),
+    };
+
+    const usedQ2 = new Set(usedQ1);
+    const allOutfield = [...defenders, ...midfielders, ...forwards].sort(sortByStats);
+    const q2 = {
+      slot1: pickNext(gks, usedQ2) || gks[0]?.id,
+      slot2: pickNext(defenders, usedQ2) || pickNext(allOutfield, usedQ2),
+      slot3: pickNext(midfielders, usedQ2) || pickNext(allOutfield, usedQ2),
+      slot4: pickNext(midfielders, usedQ2) || pickNext(allOutfield, usedQ2),
+      slot5: pickNext(forwards, usedQ2) || pickNext(allOutfield, usedQ2),
+    };
+
+    return { 1: q1, 2: q2 };
   });
+  const [customSlotPositions, setCustomSlotPositions] = useState({ 1: {}, 2: {} });
+  const [draggingSlotId, setDraggingSlotId] = useState(null);
+  const dragMovedRef = React.useRef(false);
+  const pitchRef = React.useRef(null);
   const [selectedBoardSlot, setSelectedBoardSlot] = useState(null);
   const [boardCopied, setBoardCopied] = useState(false);
 
@@ -2178,6 +2235,39 @@ export default function App() {
 
   const handleClearQuintet = () => {
     setBoardAssignments((prev) => ({ ...prev, [activeQuintet]: {} }));
+    setCustomSlotPositions((prev) => ({ ...prev, [activeQuintet]: {} }));
+  };
+
+  const handleChangeTacticalSystem = (sysId) => {
+    setTacticalSystem(sysId);
+    setCustomSlotPositions((prev) => ({ ...prev, [activeQuintet]: {} }));
+  };
+
+  const handleSlotPointerDown = (e, slotId) => {
+    if (!pitchRef.current) return;
+    dragMovedRef.current = false;
+    setDraggingSlotId(slotId);
+  };
+
+  const handlePitchPointerMove = (e) => {
+    if (!draggingSlotId || !pitchRef.current) return;
+    const rect = pitchRef.current.getBoundingClientRect();
+    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+    const clampedX = Math.max(8, Math.min(92, xPct));
+    const clampedY = Math.max(8, Math.min(92, yPct));
+    dragMovedRef.current = true;
+    setCustomSlotPositions((prev) => ({
+      ...prev,
+      [activeQuintet]: {
+        ...(prev[activeQuintet] || {}),
+        [draggingSlotId]: { x: clampedX, y: clampedY },
+      },
+    }));
+  };
+
+  const handlePitchPointerUp = () => {
+    setDraggingSlotId(null);
   };
 
   const handleCopyLineup = async () => {
@@ -2425,84 +2515,20 @@ export default function App() {
                         <Clock className="w-3.5 h-3.5 text-red-500" />
                         {nextMatch?.obs} {nextMatch?.date} · {nextMatch?.time}
                       </span>
-                    </div>
 
-                    <div className="bg-zinc-950/90 border border-zinc-800/80 rounded-2xl p-5 mb-4">
-                      <div className="flex items-center justify-between gap-3 text-center">
-                        <div className="flex-1 flex flex-col items-center gap-2">
-                          <TeamCrest
-                            teamId={nextMatch?.homeId}
-                            name={getTeamName(nextMatch?.homeId)}
-                            className="w-14 h-14"
-                            fallbackLabel={`${getTeamPosition(nextMatch?.homeId)}º`}
-                          />
-                          <div>
-                            <p
-                              className={`text-sm sm:text-base font-black ${
-                                nextMatch?.homeId === 't1' ? 'text-red-400' : 'text-white'
-                              }`}
-                            >
-                              {getTeamName(nextMatch?.homeId)}
-                            </p>
-                            <span className="text-[11px] text-zinc-500 uppercase tracking-wider">
-                              Local ({getTeamPosition(nextMatch?.homeId)}º)
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-black text-sm text-zinc-300">
-                          VS
-                        </div>
-
-                        <div className="flex-1 flex flex-col items-center gap-2">
-                          <TeamCrest
-                            teamId={nextMatch?.awayId}
-                            name={getTeamName(nextMatch?.awayId)}
-                            className="w-14 h-14"
-                            fallbackLabel={`${getTeamPosition(nextMatch?.awayId)}º`}
-                          />
-                          <div>
-                            <p
-                              className={`text-sm sm:text-base font-black ${
-                                nextMatch?.awayId === 't1' ? 'text-red-400' : 'text-white'
-                              }`}
-                            >
-                              {getTeamName(nextMatch?.awayId)}
-                            </p>
-                            <span className="text-[11px] text-zinc-500 uppercase tracking-wider">
-                              Visitante ({getTeamPosition(nextMatch?.awayId)}º)
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-center gap-1.5 text-xs text-zinc-300 text-center">
-                        <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-                        <span>{nextMatch?.venue}</span>
-                      </div>
-                    </div>
-
-                    {/* Acceso destacado al Dossier del Próximo Rival */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-zinc-950/70 border border-red-500/30 rounded-2xl p-3.5 mb-4">
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-white flex items-center gap-1.5">
-                          <Crosshair className="w-4 h-4 text-red-500 shrink-0" />
-                          <span>Scouting & Simulador · {getTeamName(nextRivalId)}</span>
-                        </p>
-                        <p className="text-[11px] text-zinc-400 truncate">
-                          Racha, rivales comunes, comparativa directa, estimación y tabla simulada
-                        </p>
-                      </div>
                       <button
                         type="button"
                         onClick={() => {
-                          setDossierSection('overview');
-                          setActiveTab('dossier');
+                          setActiveTab('squad');
+                          setSquadViewMode('board');
                         }}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-black tracking-wide shadow-lg shadow-red-600/25 transition-all shrink-0 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gradient-to-r from-amber-500/20 to-red-600/25 hover:from-amber-500/35 hover:to-red-600/40 text-amber-200 border border-amber-400/50 shadow-md shadow-amber-950/20 transition-all cursor-pointer"
                       >
-                        <Crosshair className="w-4 h-4" />
-                        <span>ANALIZAR PRÓXIMO RIVAL</span>
+                        <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                        <span>Simulador de Campo</span>
+                        <span className="px-1.5 py-0.5 rounded bg-yellow-400 text-zinc-950 text-[9px] font-black leading-none">
+                          NUEVO
+                        </span>
                       </button>
                     </div>
 
@@ -2520,6 +2546,54 @@ export default function App() {
                         </span>
                         <span className="shrink-0 text-amber-300">Ver →</span>
                       </button>
+                    )}
+
+                    {/* Escudos y VS del próximo partido */}
+                    {nextMatch && (
+                      <div className="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 sm:p-5 mb-4">
+                        <div className="flex items-center justify-between gap-3 text-center">
+                          <div className="flex-1 flex flex-col items-center gap-2">
+                            <TeamCrest
+                              teamId={nextMatch.homeId}
+                              name={getTeamName(nextMatch.homeId)}
+                              className="w-12 h-12 sm:w-14 sm:h-14"
+                              fallbackLabel={`${getTeamPosition(nextMatch.homeId)}º`}
+                            />
+                            <p
+                              className={`text-sm sm:text-base font-black ${
+                                nextMatch.homeId === 't1' ? 'text-red-400' : 'text-white'
+                              }`}
+                            >
+                              {getTeamName(nextMatch.homeId)}
+                            </p>
+                          </div>
+
+                          <div className="px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-700 font-black text-xl sm:text-2xl text-zinc-400">
+                            VS
+                          </div>
+
+                          <div className="flex-1 flex flex-col items-center gap-2">
+                            <TeamCrest
+                              teamId={nextMatch.awayId}
+                              name={getTeamName(nextMatch.awayId)}
+                              className="w-12 h-12 sm:w-14 sm:h-14"
+                              fallbackLabel={`${getTeamPosition(nextMatch.awayId)}º`}
+                            />
+                            <p
+                              className={`text-sm sm:text-base font-black ${
+                                nextMatch.awayId === 't1' ? 'text-red-400' : 'text-white'
+                              }`}
+                            >
+                              {getTeamName(nextMatch.awayId)}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="mt-3 pt-3 border-t border-zinc-800/80 flex items-center justify-center gap-1.5 text-xs text-zinc-400 text-center">
+                          <MapPin className="w-3.5 h-3.5 text-red-500 shrink-0" />
+                          <span>{nextMatch.venue}</span>
+                        </div>
+                      </div>
                     )}
 
                     {/* Partidos disputados pulsables (solo los 3 últimos) */}
@@ -4945,13 +5019,17 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setSquadViewMode('board')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer border ${
                       squadViewMode === 'board'
-                        ? 'bg-red-600 text-white shadow'
-                        : 'text-zinc-400 hover:text-white'
+                        ? 'bg-gradient-to-r from-amber-500 to-red-600 text-white border-amber-300/70 shadow-lg shadow-red-600/30'
+                        : 'bg-gradient-to-r from-amber-500/15 to-red-600/15 text-amber-200 border-amber-500/40 hover:border-amber-400 hover:text-white'
                     }`}
                   >
-                    Pizarra
+                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                    <span>Simulador de Campo</span>
+                    <span className="px-1.5 py-0.5 rounded bg-yellow-400 text-zinc-950 text-[9px] font-black leading-none">
+                      NUEVO
+                    </span>
                   </button>
                 </div>
                 <span className="text-[11px] text-zinc-500 font-semibold">
@@ -5005,8 +5083,8 @@ export default function App() {
                           <button
                             key={sys.id}
                             type="button"
-                            onClick={() => setTacticalSystem(sys.id)}
-                            className={`px-2 py-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all cursor-pointer ${
+                            onClick={() => handleChangeTacticalSystem(sys.id)}
+                            className={`px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all cursor-pointer ${
                               tacticalSystem === sys.id
                                 ? 'bg-blue-600 text-white shadow'
                                 : 'bg-zinc-900 text-zinc-400 hover:text-white'
@@ -5035,16 +5113,6 @@ export default function App() {
 
                         <button
                           type="button"
-                          onClick={handleCopyLineup}
-                          title="Copiar alineación para WhatsApp"
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-[10px] sm:text-xs font-bold cursor-pointer"
-                        >
-                          <Copy className="w-3 h-3" />
-                          <span className="hidden sm:inline">{boardCopied ? 'Copiado' : 'Copiar'}</span>
-                        </button>
-
-                        <button
-                          type="button"
                           onClick={handleClearQuintet}
                           title="Limpiar quinteto"
                           className="inline-flex items-center justify-center p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 cursor-pointer"
@@ -5054,8 +5122,14 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Campo Oficial de Fútbol Sala 40x20 vertical (Cero scroll en móvil) */}
-                    <div className="relative w-full h-[calc(100dvh-165px)] md:h-[calc(100vh-140px)] min-h-[460px] rounded-2xl overflow-hidden border-2 border-white/80 shadow-2xl bg-gradient-to-b from-[#1e40af] via-[#1d4ed8] to-[#1e3a8a]">
+                    {/* Campo Oficial de Fútbol Sala 40x20 vertical (Arrastre libre) */}
+                    <div
+                      ref={pitchRef}
+                      onPointerMove={handlePitchPointerMove}
+                      onPointerUp={handlePitchPointerUp}
+                      onPointerCancel={handlePitchPointerUp}
+                      className="relative w-full h-[calc(100dvh-165px)] md:h-[calc(100vh-140px)] min-h-[460px] rounded-2xl overflow-hidden border-2 border-white/80 shadow-2xl bg-gradient-to-b from-[#1e40af] via-[#1d4ed8] to-[#1e3a8a] touch-none select-none"
+                    >
                       {/* Líneas oficiales blancas SVG (40x20 vertical -> viewBox 200x400) */}
                       <svg
                         viewBox="0 0 200 400"
@@ -5100,30 +5174,41 @@ export default function App() {
                         <circle cx="100" cy="294" r="2.6" fill="#ffffff" />
                       </svg>
 
-                      {/* Las 5 posiciones con cartas estilo FUT */}
+                      {/* Las 5 posiciones con cartas estilo FUT (arrastrables libremente) */}
                       {currentSystemConfig.slots.map((slot) => {
                         const playerId = currentQuintetMap[slot.id];
                         const player = playersData.find((p) => p.id === playerId) || null;
-                        const isTotw = Boolean(
+                        const isMvp = Boolean(
                           player &&
                             latestOurPlayedMatchMvp &&
                             player.id === latestOurPlayedMatchMvp.id
                         );
+                        const customPos = (customSlotPositions[activeQuintet] || {})[slot.id];
+                        const posX = customPos ? customPos.x : slot.x;
+                        const posY = customPos ? customPos.y : slot.y;
+                        const isDragging = draggingSlotId === slot.id;
                         return (
                           <div
                             key={slot.id}
+                            onPointerDown={(e) => handleSlotPointerDown(e, slot.id)}
                             style={{
-                              left: `${slot.x}%`,
-                              top: `${slot.y}%`,
+                              left: `${posX}%`,
+                              top: `${posY}%`,
                             }}
-                            className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
+                            className={`absolute -translate-x-1/2 -translate-y-1/2 touch-none ${
+                              isDragging ? 'z-30 cursor-grabbing scale-105' : 'z-10 cursor-grab'
+                            }`}
                           >
                             <FutsalFutCard
                               player={player}
                               slotLabel={slot.label}
-                              isTotw={isTotw}
-                              compact
-                              onClick={() => setSelectedBoardSlot(slot.id)}
+                              isMvp={isMvp}
+                              responsive
+                              onClick={() => {
+                                if (!dragMovedRef.current) {
+                                  setSelectedBoardSlot(slot.id);
+                                }
+                              }}
                             />
                           </div>
                         );
@@ -5166,7 +5251,7 @@ export default function App() {
                     {latestOurPlayedMatchMvp && (
                       <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs space-y-1">
                         <span className="text-[10px] font-black uppercase text-amber-300 block">
-                          Carta TOTW Activa
+                          Carta MVP Activa
                         </span>
                         <p className="text-zinc-200 font-bold">
                           ★ {latestOurPlayedMatchMvp.name}
@@ -5177,14 +5262,9 @@ export default function App() {
                       </div>
                     )}
 
-                    <button
-                      type="button"
-                      onClick={handleCopyLineup}
-                      className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black cursor-pointer"
-                    >
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>{boardCopied ? 'Alineación copiada' : 'Copiar para WhatsApp'}</span>
-                    </button>
+                    <p className="text-[11px] text-zinc-400 leading-relaxed">
+                      Arrastra cualquier carta libremente por el campo para ajustar tu pizarra. Al cambiar de sistema (Rombo/Caja) los jugadores vuelven a recolocarse solos.
+                    </p>
                   </aside>
                 </div>
               ) : squadViewMode === 'cards' ? (
@@ -6377,7 +6457,7 @@ export default function App() {
                   const assignedSlotLabel = assignedSlotId
                     ? currentSystemConfig.slots.find((s) => s.id === assignedSlotId)?.label || 'PISTA'
                     : null;
-                  const isTotw = Boolean(
+                  const isMvp = Boolean(
                     latestOurPlayedMatchMvp && pl.id === latestOurPlayedMatchMvp.id
                   );
                   return (
@@ -6393,7 +6473,7 @@ export default function App() {
                           ? 'ALA'
                           : 'PIV'
                       }
-                      isTotw={isTotw}
+                      isMvp={isMvp}
                       inPitchBadge={assignedSlotLabel}
                       onClick={() => handleAssignPlayerToSlot(pl.id)}
                     />
