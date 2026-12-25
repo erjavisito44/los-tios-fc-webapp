@@ -2400,7 +2400,7 @@ export default function App() {
           </div>
         </header>
 
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 space-y-6">
+        <main className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 ${activeTab === 'squad' && squadViewMode === 'board' ? 'pt-2 md:pt-6 space-y-2 md:space-y-6' : 'pt-6 space-y-6'}`}>
           {/* ==============================================================
               1. INICIO
           ============================================================== */}
@@ -5128,7 +5128,7 @@ export default function App() {
                       onPointerMove={handlePitchPointerMove}
                       onPointerUp={handlePitchPointerUp}
                       onPointerCancel={handlePitchPointerUp}
-                      className="relative w-full h-[calc(100dvh-165px)] md:h-[calc(100vh-140px)] min-h-[460px] rounded-2xl overflow-hidden border-2 border-white/80 shadow-2xl bg-gradient-to-b from-[#1e40af] via-[#1d4ed8] to-[#1e3a8a] touch-none select-none"
+                      className="relative w-full h-[calc(100dvh-225px)] sm:h-[calc(100dvh-190px)] md:h-[calc(100vh-140px)] min-h-[360px] md:min-h-[460px] rounded-2xl overflow-hidden border-2 border-white/80 shadow-2xl bg-gradient-to-b from-[#1e40af] via-[#1d4ed8] to-[#1e3a8a] touch-none select-none"
                     >
                       {/* Líneas oficiales blancas SVG (40x20 vertical -> viewBox 200x400) */}
                       <svg
