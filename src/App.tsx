@@ -5552,23 +5552,23 @@ export default function App() {
               className="relative w-full max-w-2xl bg-[#121215] border border-zinc-800 rounded-2xl shadow-2xl p-5 sm:p-6 pt-6 sm:pt-7 space-y-5 my-auto"
             >
               {/* Cabecera con foto grande que sobresale hacia arriba */}
-              <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4 relative">
-                <div className="flex items-end gap-4 sm:gap-5 min-w-0">
-                  <div className="relative -mt-28 sm:-mt-36 w-36 h-40 sm:w-48 sm:h-52 flex items-start justify-center shrink-0 overflow-hidden pointer-events-none">
+              <div className="flex items-start justify-between gap-3 sm:gap-4 border-b border-zinc-800 pb-4 relative">
+                <div className="flex items-end gap-3 sm:gap-5 min-w-0 flex-1">
+                  <div className="relative -mt-24 sm:-mt-36 w-28 h-32 sm:w-44 sm:h-48 flex items-start justify-center shrink-0 overflow-hidden pointer-events-none">
                     <img
                       src={getPlayerImage(selectedPlayerModal.id)}
                       alt={selectedPlayerModal.name}
                       className="w-[115%] h-[134%] max-w-none object-contain object-top drop-shadow-[0_14px_20px_rgba(0,0,0,0.9)] pointer-events-none"
                     />
                   </div>
-                  <div className="min-w-0 pb-1">
-                    <div className="flex items-center gap-2.5">
+                  <div className="min-w-0 flex-1 pb-1">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                       {!isCoach && selectedPlayerModal.number != null && (
-                        <span className="text-white text-3xl sm:text-4xl font-black tracking-tighter leading-none drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] shrink-0">
+                        <span className="text-white text-2xl sm:text-4xl font-black tracking-tighter leading-none drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] shrink-0">
                           {selectedPlayerModal.number}
                         </span>
                       )}
-                      <h4 className="text-xl sm:text-2xl font-black text-white truncate">
+                      <h4 className="text-lg sm:text-2xl font-black text-white leading-tight break-words">
                         {selectedPlayerModal.name}
                       </h4>
                     </div>
