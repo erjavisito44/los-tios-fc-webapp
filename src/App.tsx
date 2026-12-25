@@ -30,6 +30,8 @@ import {
   ClipboardCheck,
   Mic,
   Quote,
+  Copy,
+  RotateCcw,
 } from 'lucide-react';
 
 // ============================================================================
@@ -1207,6 +1209,192 @@ function MatchdayEvolutionChart({
 // 4. COMPONENTE PRINCIPAL DE LA APLICACIÓN
 // ============================================================================
 
+const TACTICAL_SYSTEMS = {
+  rombo: {
+    id: 'rombo',
+    label: 'Rombo (1-1-2-1)',
+    shortLabel: 'Rombo',
+    slots: [
+      { id: 'por', label: 'POR', roleName: 'Portero', x: 50, y: 86 },
+      { id: 'cie', label: 'CIE', roleName: 'Cierre', x: 50, y: 66 },
+      { id: 'ala_i', label: 'ALA', roleName: 'Ala Izq.', x: 20, y: 44 },
+      { id: 'ala_d', label: 'ALA', roleName: 'Ala Der.', x: 80, y: 44 },
+      { id: 'piv', label: 'PIV', roleName: 'Pívot', x: 50, y: 21 },
+    ],
+  },
+  caja: {
+    id: 'caja',
+    label: 'Caja (1-2-2)',
+    shortLabel: 'Caja',
+    slots: [
+      { id: 'por', label: 'POR', roleName: 'Portero', x: 50, y: 86 },
+      { id: 'cie_i', label: 'CIE', roleName: 'Cierre Izq.', x: 28, y: 62 },
+      { id: 'cie_d', label: 'CIE', roleName: 'Cierre Der.', x: 72, y: 62 },
+      { id: 'ala_i', label: 'ALA', roleName: 'Ala/Pívot Izq.', x: 28, y: 26 },
+      { id: 'ala_d', label: 'ALA', roleName: 'Ala/Pívot Der.', x: 72, y: 26 },
+    ],
+  },
+  juego5: {
+    id: 'juego5',
+    label: 'Juego de 5 (1-3-1)',
+    shortLabel: 'Juego 5',
+    slots: [
+      { id: 'por', label: 'PJ', roleName: 'Portero-Jugador', x: 50, y: 62 },
+      { id: 'ala_i', label: 'ALA', roleName: 'Ala Izq.', x: 18, y: 38 },
+      { id: 'eje', label: 'EJE', roleName: 'Eje', x: 50, y: 38 },
+      { id: 'ala_d', label: 'ALA', roleName: 'Ala Der.', x: 82, y: 38 },
+      { id: 'piv', label: 'PIV', roleName: 'Pívot', x: 50, y: 18 },
+    ],
+  },
+};
+
+function FutsalFutCard({
+  player,
+  slotLabel,
+  isTotw = false,
+  compact = false,
+  inPitchBadge = null,
+  onClick,
+}) {
+  const clipStyle = {
+    clipPath: 'polygon(14% 0%, 86% 0%, 100% 10%, 100% 82%, 50% 100%, 0% 82%, 0% 10%)',
+  };
+
+  if (!player) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className={`group relative flex flex-col items-center justify-center transition-transform active:scale-95 hover:scale-105 cursor-pointer ${
+          compact
+            ? 'w-[72px] h-[94px] md:w-[104px] md:h-[136px]'
+            : 'w-[76px] h-[100px] sm:w-[90px] sm:h-[118px]'
+        }`}
+      >
+        <div
+          style={clipStyle}
+          className="w-full h-full bg-zinc-950/75 border-2 border-dashed border-white/60 hover:border-yellow-400 flex flex-col items-center justify-center gap-1 shadow-xl backdrop-blur-xs"
+        >
+          <span className="text-lg md:text-2xl font-black text-white/80 leading-none">+</span>
+          <span className="text-[9px] md:text-[11px] font-black tracking-wider text-yellow-300 uppercase">
+            {slotLabel}
+          </span>
+        </div>
+      </button>
+    );
+  }
+
+  const isGk = player.role === 'Portero';
+  const stat1Label = isGk ? 'PAR' : 'GOL';
+  const stat1Val = isGk ? player.saves : player.goals;
+  const stat2Label = isGk ? 'ENC' : 'ASI';
+  const stat2Val = isGk ? player.conceded : player.assists;
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`group relative flex flex-col items-center transition-transform active:scale-95 hover:scale-105 cursor-pointer select-none ${
+        compact
+          ? 'w-[72px] h-[94px] md:w-[104px] md:h-[136px]'
+          : 'w-[76px] h-[100px] sm:w-[90px] sm:h-[118px]'
+      }`}
+    >
+      {/* Borde exterior metálico */}
+      <div
+        style={clipStyle}
+        className={`w-full h-full p-[2px] shadow-[0_8px_20px_rgba(0,0,0,0.65)] ${
+          isTotw
+            ? 'bg-gradient-to-b from-amber-300 via-yellow-500 to-amber-700'
+            : 'bg-gradient-to-b from-yellow-400 via-amber-500 to-yellow-700'
+        }`}
+      >
+        {/* Fondo interior de la carta */}
+        <div
+          style={clipStyle}
+          className={`relative w-full h-full flex flex-col justify-between overflow-hidden ${
+            isTotw
+              ? 'bg-gradient-to-br from-[#09090b] via-[#18181b] to-[#27272a]'
+              : 'bg-gradient-to-b from-[#7f1d1d] via-[#450a0a] to-[#09090b]'
+          }`}
+        >
+          {/* Brillo diagonal sutil para carta TOTW */}
+          {isTotw && (
+            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-amber-400/20 to-transparent pointer-events-none" />
+          )}
+
+          {/* Dorsal y sigla de posición arriba a la izquierda */}
+          <div className="absolute top-1.5 left-1.5 md:top-2 md:left-2 z-20 flex flex-col items-center leading-none">
+            <span
+              className={`text-[11px] md:text-[15px] font-black drop-shadow ${
+                isTotw ? 'text-yellow-300' : 'text-yellow-400'
+              }`}
+            >
+              {player.number != null ? player.number : '—'}
+            </span>
+            <span
+              className={`text-[7px] md:text-[8.5px] font-black tracking-tight uppercase mt-0.5 ${
+                isTotw ? 'text-amber-200' : 'text-yellow-200/90'
+              }`}
+            >
+              {slotLabel}
+            </span>
+          </div>
+
+          {/* Etiqueta TOTW exclusiva del último MVP */}
+          {isTotw && (
+            <span className="absolute top-1.5 right-1.5 md:top-2 md:right-2 z-20 px-1 py-0.5 rounded bg-yellow-400 text-zinc-950 text-[6px] md:text-[7.5px] font-black leading-none tracking-tight">
+              TOTW
+            </span>
+          )}
+
+          {/* Foto del jugador */}
+          <div className="relative flex-1 w-full flex items-end justify-center pt-1 overflow-hidden pointer-events-none">
+            <img
+              src={getPlayerImage(player.id)}
+              alt={player.name}
+              className="w-[92%] h-[108%] object-contain object-top translate-y-1 drop-shadow-[0_4px_8px_rgba(0,0,0,0.85)]"
+            />
+          </div>
+
+          {/* Base con nombre en mayúsculas y micro-estadísticas en escritorio */}
+          <div
+            className={`relative z-20 w-full px-1 pb-2 md:pb-2.5 pt-1 text-center ${
+              isTotw
+                ? 'bg-gradient-to-t from-black via-black/95 to-transparent'
+                : 'bg-gradient-to-t from-black via-black/90 to-transparent'
+            }`}
+          >
+            <p
+              className={`font-black uppercase truncate leading-none tracking-tight ${
+                compact ? 'text-[8px] md:text-[10.5px]' : 'text-[8.5px] sm:text-[10px]'
+              } ${isTotw ? 'text-yellow-300' : 'text-yellow-100'}`}
+            >
+              {player.name}
+            </p>
+            <div className="hidden md:flex items-center justify-center gap-2 mt-1 text-[8px] font-bold leading-none text-amber-300/95">
+              <span>
+                {stat1Val} {stat1Label}
+              </span>
+              <span className="opacity-40">|</span>
+              <span>
+                {stat2Val} {stat2Label}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Indicador en cajón selector si ya está en pista */}
+      {inPitchBadge && (
+        <span className="absolute -bottom-1.5 z-30 px-1.5 py-0.5 rounded-full bg-emerald-500 text-zinc-950 text-[8px] font-black shadow border border-zinc-950">
+          {inPitchBadge}
+        </span>
+      )}
+    </button>
+  );
+}
+
 export default function App() {
   const latestOurMatchInitial = useMemo(
     () =>
@@ -1244,7 +1432,18 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState('Todos');
   const [sortConfig, setSortConfig] = useState({ key: 'ga', direction: 'desc' });
-  const [squadViewMode, setSquadViewMode] = useState('cards'); // 'cards' | 'table'
+  const [squadViewMode, setSquadViewMode] = useState('cards'); // 'cards' | 'table' | 'board'
+
+  // Estado del Simulador de Alineación (Pizarra Táctica 5v5)
+  const [tacticalSystem, setTacticalSystem] = useState('rombo'); // 'rombo' | 'caja' | 'juego5'
+  const [activeQuintet, setActiveQuintet] = useState(1); // 1 | 2
+  const [boardAssignments, setBoardAssignments] = useState({
+    1: { por: 'p1', cie: 'p5', ala_i: 'p3', ala_d: 'p4', piv: 'p2' },
+    2: { por: 'p12', cie: 'p7', ala_i: 'p6', ala_d: 'p8', piv: 'p11' },
+  });
+  const [selectedBoardSlot, setSelectedBoardSlot] = useState(null);
+  const [boardCopied, setBoardCopied] = useState(false);
+
   // Cargar y procesar embeds de Instagram cada vez que el usuario entra en 'Social'
   useEffect(() => {
     if (activeTab !== 'social') return;
@@ -1942,6 +2141,82 @@ export default function App() {
     }
     return matchesData.filter((m) => m.matchday === selectedMatchday);
   }, [selectedMatchday, onlyOurMatches]);
+
+  // Helpers del Simulador de Pizarra Táctica 5v5
+  const currentSystemConfig = TACTICAL_SYSTEMS[tacticalSystem] || TACTICAL_SYSTEMS.rombo;
+  const currentQuintetMap = boardAssignments[activeQuintet] || {};
+
+  const handleAssignPlayerToSlot = (playerId) => {
+    if (!selectedBoardSlot) return;
+    setBoardAssignments((prev) => {
+      const nextQuintet = { ...(prev[activeQuintet] || {}) };
+      const existingSlotId = Object.keys(nextQuintet).find(
+        (key) => nextQuintet[key] === playerId
+      );
+      const displacedPlayerId = nextQuintet[selectedBoardSlot] || null;
+      if (existingSlotId && existingSlotId !== selectedBoardSlot) {
+        if (displacedPlayerId) {
+          nextQuintet[existingSlotId] = displacedPlayerId;
+        } else {
+          delete nextQuintet[existingSlotId];
+        }
+      }
+      nextQuintet[selectedBoardSlot] = playerId;
+      return { ...prev, [activeQuintet]: nextQuintet };
+    });
+    setSelectedBoardSlot(null);
+  };
+
+  const handleClearSlot = (slotId) => {
+    setBoardAssignments((prev) => {
+      const nextQuintet = { ...(prev[activeQuintet] || {}) };
+      delete nextQuintet[slotId];
+      return { ...prev, [activeQuintet]: nextQuintet };
+    });
+    setSelectedBoardSlot(null);
+  };
+
+  const handleClearQuintet = () => {
+    setBoardAssignments((prev) => ({ ...prev, [activeQuintet]: {} }));
+  };
+
+  const handleCopyLineup = async () => {
+    const lines = [
+      `LOS TIOS FC · Quinteto ${activeQuintet} (${currentSystemConfig.label})`,
+      ...currentSystemConfig.slots.map((slot) => {
+        const pid = currentQuintetMap[slot.id];
+        const pl = playersData.find((p) => p.id === pid);
+        if (!pl) return `• ${slot.label}: (vacío)`;
+        const dorsal = pl.number != null ? `#${pl.number} ` : '';
+        return `• ${slot.label}: ${dorsal}${pl.name}`;
+      }),
+    ];
+    const text = lines.join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setBoardCopied(true);
+    window.setTimeout(() => setBoardCopied(false), 1800);
+  };
+
+  const quintetMetrics = useMemo(() => {
+    const assignedPlayers = currentSystemConfig.slots
+      .map((s) => playersData.find((p) => p.id === currentQuintetMap[s.id]))
+      .filter(Boolean);
+    return {
+      count: assignedPlayers.length,
+      goals: assignedPlayers.reduce((sum, p) => sum + p.goals, 0),
+      assists: assignedPlayers.reduce((sum, p) => sum + p.assists, 0),
+      mvps: assignedPlayers.reduce((sum, p) => sum + p.mvp, 0),
+    };
+  }, [currentSystemConfig, currentQuintetMap]);
 
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col md:flex-row font-sans selection:bg-red-600 selection:text-white">
@@ -4605,42 +4880,44 @@ export default function App() {
               5. PLANTILLA (14 JUGADORES REALES)
           ============================================================== */}
           {activeTab === 'squad' && (
-            <div className="space-y-5">
-              {/* Resumen disciplinario (tarjetas amarillas y rojas) */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-                <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4">
-                  <span className="text-[11px] font-bold uppercase text-zinc-500 block">
-                    Goles / Asist.
-                  </span>
-                  <p className="text-xl font-black text-white mt-1">
-                    {squadTotals.goals} / {squadTotals.assists}
-                  </p>
+            <div className={squadViewMode === 'board' ? 'space-y-2' : 'space-y-5'}>
+              {/* Resumen disciplinario (oculto en modo Pizarra) */}
+              {squadViewMode !== 'board' && (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                  <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4">
+                    <span className="text-[11px] font-bold uppercase text-zinc-500 block">
+                      Goles / Asist.
+                    </span>
+                    <p className="text-xl font-black text-white mt-1">
+                      {squadTotals.goals} / {squadTotals.assists}
+                    </p>
+                  </div>
+                  <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4">
+                    <span className="text-[11px] font-bold uppercase text-zinc-500 block">
+                      MVPs Totales
+                    </span>
+                    <p className="text-xl font-black text-amber-400 mt-1">{squadTotals.mvp}</p>
+                  </div>
+                  <div className="bg-[#121215] border border-amber-500/30 rounded-2xl p-4">
+                    <span className="text-[11px] font-bold uppercase text-amber-300 block">
+                      Tarjetas Amarillas
+                    </span>
+                    <p className="text-xl font-black text-amber-300 mt-1">
+                      🟨 {squadTotals.yellowCards}
+                    </p>
+                  </div>
+                  <div className="bg-[#121215] border border-red-500/30 rounded-2xl p-4">
+                    <span className="text-[11px] font-bold uppercase text-red-400 block">
+                      Tarjetas Rojas
+                    </span>
+                    <p className="text-xl font-black text-red-400 mt-1">
+                      🟥 {squadTotals.redCards}
+                    </p>
+                  </div>
                 </div>
-                <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4">
-                  <span className="text-[11px] font-bold uppercase text-zinc-500 block">
-                    MVPs Totales
-                  </span>
-                  <p className="text-xl font-black text-amber-400 mt-1">{squadTotals.mvp}</p>
-                </div>
-                <div className="bg-[#121215] border border-amber-500/30 rounded-2xl p-4">
-                  <span className="text-[11px] font-bold uppercase text-amber-300 block">
-                    Tarjetas Amarillas
-                  </span>
-                  <p className="text-xl font-black text-amber-300 mt-1">
-                    🟨 {squadTotals.yellowCards}
-                  </p>
-                </div>
-                <div className="bg-[#121215] border border-red-500/30 rounded-2xl p-4">
-                  <span className="text-[11px] font-bold uppercase text-red-400 block">
-                    Tarjetas Rojas
-                  </span>
-                  <p className="text-xl font-black text-red-400 mt-1">
-                    🟥 {squadTotals.redCards}
-                  </p>
-                </div>
-              </div>
+              )}
 
-              {/* Selector Vista general (por defecto) / Tabla */}
+              {/* Selector Vista general (por defecto) / Tabla / Pizarra */}
               <div className="flex items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-1 bg-[#121215] p-1 rounded-xl border border-zinc-800">
                   <button
@@ -4665,44 +4942,252 @@ export default function App() {
                   >
                     Tabla
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setSquadViewMode('board')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                      squadViewMode === 'board'
+                        ? 'bg-red-600 text-white shadow'
+                        : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    Pizarra
+                  </button>
                 </div>
                 <span className="text-[11px] text-zinc-500 font-semibold">
-                  {filteredAndSortedPlayers.length} jugadores
+                  {squadViewMode === 'board'
+                    ? `${quintetMetrics.count}/5 en pista`
+                    : `${filteredAndSortedPlayers.length} jugadores`}
                 </span>
               </div>
 
-              {/* Buscador y filtros */}
-              <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-                <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Buscar jugador por nombre..."
-                    className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-500 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
-                  />
-                </div>
+              {/* Buscador y filtros (oculto en modo Pizarra) */}
+              {squadViewMode !== 'board' && (
+                <div className="bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                  <div className="relative flex-1">
+                    <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Buscar jugador por nombre..."
+                      className="w-full bg-zinc-950 border border-zinc-800 focus:border-red-500 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                    />
+                  </div>
 
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-                  {['Todos', 'Portero', 'Defensa', 'Medio', 'Delantero'].map((role) => (
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                    {['Todos', 'Portero', 'Defensa', 'Medio', 'Delantero'].map((role) => (
+                      <button
+                        key={role}
+                        type="button"
+                        onClick={() => setRoleFilter(role)}
+                        className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                          roleFilter === role
+                            ? 'bg-red-600 text-white'
+                            : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
+                        }`}
+                      >
+                        {role}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {squadViewMode === 'board' ? (
+                <div className="flex flex-col lg:flex-row gap-3 items-stretch justify-center">
+                  {/* Columna Principal: Barra compacta + Campo Azul Oficial 40x20 */}
+                  <div className="w-full md:max-w-2xl mx-auto flex flex-col gap-2">
+                    {/* Barra superior ultracompacta */}
+                    <div className="bg-[#121215] border border-zinc-800/90 rounded-xl p-1.5 flex flex-wrap items-center justify-between gap-1.5">
+                      <div className="flex items-center gap-1">
+                        {Object.values(TACTICAL_SYSTEMS).map((sys) => (
+                          <button
+                            key={sys.id}
+                            type="button"
+                            onClick={() => setTacticalSystem(sys.id)}
+                            className={`px-2 py-1 rounded-lg text-[10px] sm:text-xs font-bold transition-all cursor-pointer ${
+                              tacticalSystem === sys.id
+                                ? 'bg-blue-600 text-white shadow'
+                                : 'bg-zinc-900 text-zinc-400 hover:text-white'
+                            }`}
+                          >
+                            {sys.shortLabel}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-1">
+                        {[1, 2].map((q) => (
+                          <button
+                            key={q}
+                            type="button"
+                            onClick={() => setActiveQuintet(q)}
+                            className={`px-2 py-1 rounded-lg text-[10px] sm:text-xs font-black border transition-all cursor-pointer ${
+                              activeQuintet === q
+                                ? 'bg-red-600 text-white border-red-500'
+                                : 'bg-zinc-950 text-zinc-400 border-zinc-800 hover:text-white'
+                            }`}
+                          >
+                            Q{q}
+                          </button>
+                        ))}
+
+                        <button
+                          type="button"
+                          onClick={handleCopyLineup}
+                          title="Copiar alineación para WhatsApp"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-[10px] sm:text-xs font-bold cursor-pointer"
+                        >
+                          <Copy className="w-3 h-3" />
+                          <span className="hidden sm:inline">{boardCopied ? 'Copiado' : 'Copiar'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleClearQuintet}
+                          title="Limpiar quinteto"
+                          className="inline-flex items-center justify-center p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 cursor-pointer"
+                        >
+                          <RotateCcw className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Campo Oficial de Fútbol Sala 40x20 vertical (Cero scroll en móvil) */}
+                    <div className="relative w-full h-[calc(100dvh-165px)] md:h-[calc(100vh-140px)] min-h-[460px] rounded-2xl overflow-hidden border-2 border-white/80 shadow-2xl bg-gradient-to-b from-[#1e40af] via-[#1d4ed8] to-[#1e3a8a]">
+                      {/* Líneas oficiales blancas SVG (40x20 vertical -> viewBox 200x400) */}
+                      <svg
+                        viewBox="0 0 200 400"
+                        preserveAspectRatio="none"
+                        className="absolute inset-0 w-full h-full pointer-events-none"
+                        aria-hidden="true"
+                      >
+                        {/* Perímetro */}
+                        <rect x="6" y="6" width="188" height="388" fill="none" stroke="#ffffff" strokeWidth="2.5" />
+                        {/* Línea de medio campo */}
+                        <line x1="6" y1="200" x2="194" y2="200" stroke="#ffffff" strokeWidth="2.2" />
+                        {/* Círculo central */}
+                        <circle cx="100" cy="200" r="30" fill="none" stroke="#ffffff" strokeWidth="2.2" />
+                        <circle cx="100" cy="200" r="2.8" fill="#ffffff" />
+
+                        {/* Portería superior */}
+                        <rect x="85" y="1" width="30" height="5" fill="none" stroke="#ffffff" strokeWidth="2.2" />
+                        {/* Área de penalti superior (arco 6m) */}
+                        <path
+                          d="M 28 6 A 60 60 0 0 0 85 66 L 115 66 A 60 60 0 0 0 172 6"
+                          fill="none"
+                          stroke="#ffffff"
+                          strokeWidth="2.2"
+                        />
+                        {/* Punto de penalti 6m superior */}
+                        <circle cx="100" cy="66" r="2.6" fill="#ffffff" />
+                        {/* Punto doble penalti 10m superior */}
+                        <circle cx="100" cy="106" r="2.6" fill="#ffffff" />
+
+                        {/* Portería inferior */}
+                        <rect x="85" y="394" width="30" height="5" fill="none" stroke="#ffffff" strokeWidth="2.2" />
+                        {/* Área de penalti inferior (arco 6m) */}
+                        <path
+                          d="M 28 394 A 60 60 0 0 1 85 334 L 115 334 A 60 60 0 0 1 172 394"
+                          fill="none"
+                          stroke="#ffffff"
+                          strokeWidth="2.2"
+                        />
+                        {/* Punto de penalti 6m inferior */}
+                        <circle cx="100" cy="334" r="2.6" fill="#ffffff" />
+                        {/* Punto doble penalti 10m inferior */}
+                        <circle cx="100" cy="294" r="2.6" fill="#ffffff" />
+                      </svg>
+
+                      {/* Las 5 posiciones con cartas estilo FUT */}
+                      {currentSystemConfig.slots.map((slot) => {
+                        const playerId = currentQuintetMap[slot.id];
+                        const player = playersData.find((p) => p.id === playerId) || null;
+                        const isTotw = Boolean(
+                          player &&
+                            latestOurPlayedMatchMvp &&
+                            player.id === latestOurPlayedMatchMvp.id
+                        );
+                        return (
+                          <div
+                            key={slot.id}
+                            style={{
+                              left: `${slot.x}%`,
+                              top: `${slot.y}%`,
+                            }}
+                            className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
+                          >
+                            <FutsalFutCard
+                              player={player}
+                              slotLabel={slot.label}
+                              isTotw={isTotw}
+                              compact
+                              onClick={() => setSelectedBoardSlot(slot.id)}
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Panel lateral compacto en escritorio con métricas del quinteto */}
+                  <aside className="hidden lg:flex lg:flex-col lg:w-60 bg-[#121215] border border-zinc-800/90 rounded-2xl p-4 space-y-4 self-start">
+                    <div>
+                      <span className="text-[10px] font-black uppercase tracking-wider text-red-400">
+                        Quinteto {activeQuintet} · {currentSystemConfig.shortLabel}
+                      </span>
+                      <h4 className="text-sm font-black text-white mt-0.5">
+                        Métricas del Quinteto
+                      </h4>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-center">
+                      <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                        <span className="text-[10px] text-zinc-500 block">Goles</span>
+                        <span className="text-lg font-black text-emerald-400">
+                          {quintetMetrics.goals}
+                        </span>
+                      </div>
+                      <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                        <span className="text-[10px] text-zinc-500 block">Asist.</span>
+                        <span className="text-lg font-black text-sky-400">
+                          {quintetMetrics.assists}
+                        </span>
+                      </div>
+                      <div className="col-span-2 bg-zinc-950 border border-zinc-800 rounded-xl p-2.5">
+                        <span className="text-[10px] text-zinc-500 block">MVPs Acumulados</span>
+                        <span className="text-lg font-black text-amber-400">
+                          ★ {quintetMetrics.mvps}
+                        </span>
+                      </div>
+                    </div>
+
+                    {latestOurPlayedMatchMvp && (
+                      <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs space-y-1">
+                        <span className="text-[10px] font-black uppercase text-amber-300 block">
+                          Carta TOTW Activa
+                        </span>
+                        <p className="text-zinc-200 font-bold">
+                          ★ {latestOurPlayedMatchMvp.name}
+                        </p>
+                        <p className="text-[11px] text-zinc-400">
+                          MVP en la última jornada disputada
+                        </p>
+                      </div>
+                    )}
+
                     <button
-                      key={role}
                       type="button"
-                      onClick={() => setRoleFilter(role)}
-                      className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
-                        roleFilter === role
-                          ? 'bg-red-600 text-white'
-                          : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
-                      }`}
+                      onClick={handleCopyLineup}
+                      className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black cursor-pointer"
                     >
-                      {role}
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>{boardCopied ? 'Alineación copiada' : 'Copiar para WhatsApp'}</span>
                     </button>
-                  ))}
+                  </aside>
                 </div>
-              </div>
-
-              {squadViewMode === 'cards' ? (
+              ) : squadViewMode === 'cards' ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-20 pt-14">
                   {filteredAndSortedPlayers.map((player) => (
                     <div
@@ -5835,6 +6320,85 @@ export default function App() {
                 >
                   Cerrar
                 </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* ====================================================================
+          BOTTOM SHEET: SELECTOR DE JUGADORES PARA LA PIZARRA 5v5
+      ==================================================================== */}
+      {selectedBoardSlot && (() => {
+        const slotInfo = currentSystemConfig.slots.find((s) => s.id === selectedBoardSlot);
+        return (
+          <div
+            onClick={() => setSelectedBoardSlot(null)}
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full sm:max-w-2xl max-h-[82vh] flex flex-col bg-[#121215] border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden"
+            >
+              <div className="p-4 border-b border-zinc-800 flex items-center justify-between gap-3">
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-wider text-red-400">
+                    Quinteto {activeQuintet} · {currentSystemConfig.shortLabel}
+                  </span>
+                  <h4 className="text-base font-black text-white">
+                    Elegir jugador para {slotInfo?.roleName || selectedBoardSlot} ({slotInfo?.label})
+                  </h4>
+                </div>
+                <div className="flex items-center gap-2">
+                  {currentQuintetMap[selectedBoardSlot] && (
+                    <button
+                      type="button"
+                      onClick={() => handleClearSlot(selectedBoardSlot)}
+                      className="px-2.5 py-1.5 rounded-xl bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 text-xs font-bold cursor-pointer"
+                    >
+                      Quitar
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedBoardSlot(null)}
+                    className="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-4 overflow-y-auto grid grid-cols-4 sm:grid-cols-5 gap-3 justify-items-center">
+                {playersData.map((pl) => {
+                  const assignedSlotId = Object.keys(currentQuintetMap).find(
+                    (key) => currentQuintetMap[key] === pl.id
+                  );
+                  const assignedSlotLabel = assignedSlotId
+                    ? currentSystemConfig.slots.find((s) => s.id === assignedSlotId)?.label || 'PISTA'
+                    : null;
+                  const isTotw = Boolean(
+                    latestOurPlayedMatchMvp && pl.id === latestOurPlayedMatchMvp.id
+                  );
+                  return (
+                    <FutsalFutCard
+                      key={pl.id}
+                      player={pl}
+                      slotLabel={
+                        pl.role === 'Portero'
+                          ? 'POR'
+                          : pl.role === 'Defensa'
+                          ? 'CIE'
+                          : pl.role === 'Medio'
+                          ? 'ALA'
+                          : 'PIV'
+                      }
+                      isTotw={isTotw}
+                      inPitchBadge={assignedSlotLabel}
+                      onClick={() => handleAssignPlayerToSlot(pl.id)}
+                    />
+                  );
+                })}
               </div>
             </div>
           </div>
