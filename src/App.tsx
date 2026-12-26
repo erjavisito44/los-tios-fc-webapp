@@ -324,7 +324,6 @@ const playerMatchStatsData = {
     { playerId: 'p1', goals: 0, assists: 0, mvp: true, yellow: 0, red: false, saves: 10, conceded: 1 },
     { playerId: 'p2', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p3', goals: 0, assists: 1, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
-    { playerId: 'p4', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p5', goals: 0, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p6', goals: 1, assists: 0, mvp: false, yellow: 0, red: false, saves: 0, conceded: 0 },
     { playerId: 'p8', goals: 0, assists: 0, mvp: false, yellow: 1, red: false, saves: 0, conceded: 0 },
@@ -1500,6 +1499,21 @@ export default function App() {
   const pitchRef = React.useRef(null);
   const [selectedBoardSlot, setSelectedBoardSlot] = useState(null);
   const [boardCopied, setBoardCopied] = useState(false);
+
+  // Control automático de scroll al cambiar de sección o abrir el Simulador de Campo
+  useEffect(() => {
+    if (activeTab === 'squad' && squadViewMode === 'board') {
+      const timer = window.setTimeout(() => {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'auto',
+        });
+      }, 0);
+      return () => window.clearTimeout(timer);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [activeTab, squadViewMode]);
 
   // Cargar y procesar embeds de Instagram cada vez que el usuario entra en 'Social'
   useEffect(() => {
